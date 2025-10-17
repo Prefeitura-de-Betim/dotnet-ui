@@ -210,8 +210,10 @@ Complex components use composition:
 ```razor
 <DEmpty
     Title="No results found"
-    Description="Try adjusting your search criteria"
-    IconContent="@((RenderFragment)(@<div>🔍</div>))">
+    Description="Try adjusting your search criteria">
+    <IconContent>
+        <div class="text-6xl">🔍</div>
+    </IconContent>
     <ActionContent>
         <DButton>Clear Filters</DButton>
     </ActionContent>
@@ -223,11 +225,13 @@ Complex components use composition:
 <DSidebar Variant="DSidebarVariant.Sidebar" @bind-IsCollapsed="collapsed">
     <DSidebarContent>
         <DSidebarGroup Title="Navigation">
-            <DSidebarItem IsActive="true" IconContent="@homeIcon">
-                Home
+            <DSidebarItem IsActive="true">
+                <IconContent><span>🏠</span></IconContent>
+                <ChildContent>Home</ChildContent>
             </DSidebarItem>
-            <DSidebarItem IconContent="@settingsIcon">
-                Settings
+            <DSidebarItem>
+                <IconContent><span>⚙️</span></IconContent>
+                <ChildContent>Settings</ChildContent>
             </DSidebarItem>
         </DSidebarGroup>
     </DSidebarContent>

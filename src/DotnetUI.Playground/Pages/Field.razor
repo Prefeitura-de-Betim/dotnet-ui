@@ -1,0 +1,336 @@
+@page "/field"
+
+<PageTitle>Field - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Field</h1>
+        <p class="text-xl text-muted-foreground">
+            Form field wrapper with label, description, and error message support.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <!-- Basic Field -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Basic</h2>
+            <p class="text-muted-foreground mb-4">Simple field with label and input.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="max-w-md mx-auto p-4">
+                    <DField Label="Email" For="email">
+                        <DInput Id="email" Type="email" Placeholder="Enter your email" />
+                    </DField>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- With Description -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">With Description</h2>
+            <p class="text-muted-foreground mb-4">Add helpful description text below the label.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="max-w-md mx-auto p-4">
+                    <DField
+                        Label="Username"
+                        Description="This will be your public display name."
+                        For="username">
+                        <DInput Id="username" Placeholder="john.doe" />
+                    </DField>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- With Error -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">With Error</h2>
+            <p class="text-muted-foreground mb-4">Display validation error messages.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="max-w-md mx-auto p-4 space-y-4">
+                    <DField
+                        Label="Email"
+                        Description="We'll never share your email."
+                        ErrorMessage="Please enter a valid email address."
+                        For="email-error">
+                        <DInput Id="email-error" Type="email" Value="invalid-email" />
+                    </DField>
+
+                    <DField
+                        Label="Password"
+                        ErrorMessage="Password must be at least 8 characters."
+                        For="password-error">
+                        <DInput Id="password-error" Type="password" Value="123" />
+                    </DField>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Different Input Types -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Different Input Types</h2>
+            <p class="text-muted-foreground mb-4">Field works with various input components.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="max-w-md mx-auto p-4 space-y-6">
+                    <DField
+                        Label="Bio"
+                        Description="Tell us about yourself."
+                        For="bio">
+                        <DTextarea Id="bio" Placeholder="I am a..." Rows="4" />
+                    </DField>
+
+                    <DField
+                        Label="Receive notifications"
+                        Description="Get email updates about your account."
+                        For="notifications">
+                        <div class="flex items-center space-x-2">
+                            <DCheckbox Id="notifications" />
+                            <DLabel For="notifications" Class="text-sm font-normal">
+                                Yes, send me email notifications
+                            </DLabel>
+                        </div>
+                    </DField>
+
+                    <DField
+                        Label="Account Type"
+                        Description="Choose your account tier."
+                        For="account-type">
+                        <DSelect>
+                            <option>Personal</option>
+                            <option>Professional</option>
+                            <option>Enterprise</option>
+                        </DSelect>
+                    </DField>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Form Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Complete Form</h2>
+            <p class="text-muted-foreground mb-4">Multiple fields in a form layout.</p>
+        </div>
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Create Account</DCardTitle>
+                <DCardDescription>Fill in your information to get started.</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <DField Label="First Name" For="firstname">
+                            <DInput Id="firstname" Placeholder="John" />
+                        </DField>
+
+                        <DField Label="Last Name" For="lastname">
+                            <DInput Id="lastname" Placeholder="Doe" />
+                        </DField>
+                    </div>
+
+                    <DField
+                        Label="Email Address"
+                        Description="We'll use this for account recovery."
+                        For="form-email">
+                        <DInput Id="form-email" Type="email" Placeholder="john.doe@example.com" />
+                    </DField>
+
+                    <DField
+                        Label="Password"
+                        Description="Must be at least 8 characters with uppercase, lowercase, and numbers."
+                        For="form-password">
+                        <DInput Id="form-password" Type="password" />
+                    </DField>
+
+                    <DField
+                        Label="Confirm Password"
+                        For="form-confirm">
+                        <DInput Id="form-confirm" Type="password" />
+                    </DField>
+
+                    <DField For="form-terms">
+                        <div class="flex items-center space-x-2">
+                            <DCheckbox Id="form-terms" />
+                            <DLabel For="form-terms" Class="text-sm font-normal">
+                                I agree to the terms and conditions
+                            </DLabel>
+                        </div>
+                    </DField>
+                </div>
+            </DCardContent>
+            <DCardFooter>
+                <DButton Class="w-full">Create Account</DButton>
+            </DCardFooter>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Interactive Validation -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Interactive Validation</h2>
+            <p class="text-muted-foreground mb-4">Real-time validation example.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="max-w-md mx-auto p-4 space-y-4">
+                    <DField
+                        Label="Email"
+                        Description="Enter a valid email address."
+                        ErrorMessage="@emailError"
+                        For="validate-email">
+                        <DInput
+                            Id="validate-email"
+                            Type="email"
+                            @bind-Value="email"
+                            @oninput="ValidateEmail" />
+                    </DField>
+
+                    <DField
+                        Label="Password"
+                        Description="Minimum 8 characters."
+                        ErrorMessage="@passwordError"
+                        For="validate-password">
+                        <DInput
+                            Id="validate-password"
+                            Type="password"
+                            @bind-Value="password"
+                            @oninput="ValidatePassword" />
+                    </DField>
+
+                    <DButton Class="w-full" Disabled="@(!IsFormValid())">
+                        Submit
+                    </DButton>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Props -->
+    <div class="space-y-4">
+        <h2 class="text-2xl font-semibold tracking-tight">Props</h2>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">Label</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">string?</code>
+                            - The label text for the form field.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">Description</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">string?</code>
+                            - Optional helper text displayed below the label.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">ErrorMessage</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">string?</code>
+                            - Error message to display when validation fails.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">ShowError</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">bool</code>
+                            - Controls whether error message is displayed. Default is true.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">For</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">string?</code>
+                            - The ID of the associated input element for accessibility.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">ChildContent</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">RenderFragment</code>
+                            - The input component or form control to wrap.
+                        </p>
+                    </div>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    private string email = "";
+    private string password = "";
+    private string? emailError = null;
+    private string? passwordError = null;
+
+    private void ValidateEmail(ChangeEventArgs e)
+    {
+        email = e.Value?.ToString() ?? "";
+        if (string.IsNullOrEmpty(email))
+        {
+            emailError = "Email is required.";
+        }
+        else if (!email.Contains("@"))
+        {
+            emailError = "Please enter a valid email address.";
+        }
+        else
+        {
+            emailError = null;
+        }
+    }
+
+    private void ValidatePassword(ChangeEventArgs e)
+    {
+        password = e.Value?.ToString() ?? "";
+        if (string.IsNullOrEmpty(password))
+        {
+            passwordError = "Password is required.";
+        }
+        else if (password.Length < 8)
+        {
+            passwordError = "Password must be at least 8 characters.";
+        }
+        else
+        {
+            passwordError = null;
+        }
+    }
+
+    private bool IsFormValid()
+    {
+        return !string.IsNullOrEmpty(email) &&
+               !string.IsNullOrEmpty(password) &&
+               emailError == null &&
+               passwordError == null;
+    }
+}

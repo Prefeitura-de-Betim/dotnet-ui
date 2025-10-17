@@ -1,0 +1,251 @@
+@page "/empty"
+
+<PageTitle>Empty - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Empty State</h1>
+        <p class="text-xl text-muted-foreground">
+            Display meaningful empty states when no data or content is available.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <!-- Default -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Default</h2>
+            <p class="text-muted-foreground mb-4">Basic empty state with title and description.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <DEmpty
+                    Title="No results found"
+                    Description="Try adjusting your search or filter criteria" />
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- With Icon -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">With Icon</h2>
+            <p class="text-muted-foreground mb-4">Add visual context with an icon or emoji.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <DEmpty
+                    Title="No messages"
+                    Description="You don't have any messages yet">
+                    <IconContent>
+                        <div class="text-6xl">📭</div>
+                    </IconContent>
+                </DEmpty>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- With Action -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">With Action</h2>
+            <p class="text-muted-foreground mb-4">Provide a call-to-action to help users proceed.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <DEmpty
+                    Title="No projects found"
+                    Description="Get started by creating your first project">
+                    <IconContent>
+                        <div class="text-6xl">📁</div>
+                    </IconContent>
+                    <ActionContent>
+                        <DButton>Create Project</DButton>
+                    </ActionContent>
+                </DEmpty>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Search Results -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Search Results</h2>
+            <p class="text-muted-foreground mb-4">Empty state for search with no matches.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <DEmpty
+                    Title="No results for \"@searchQuery\""
+                    Description="Try searching with different keywords or check your spelling">
+                    <IconContent>
+                        <div class="text-6xl">🔍</div>
+                    </IconContent>
+                    <ActionContent>
+                        <DButton Variant="DButtonVariant.Outline" @onclick="ClearSearch">Clear Search</DButton>
+                    </ActionContent>
+                </DEmpty>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- No Items in List -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Empty List</h2>
+            <p class="text-muted-foreground mb-4">When a list or collection has no items.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <DEmpty
+                    Title="No tasks yet"
+                    Description="Create your first task to get started with your to-do list">
+                    <IconContent>
+                        <div class="text-6xl">✓</div>
+                    </IconContent>
+                    <ActionContent>
+                        <DButton>Add Task</DButton>
+                    </ActionContent>
+                </DEmpty>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- No Data -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">No Data Available</h2>
+            <p class="text-muted-foreground mb-4">Generic no data state.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <DEmpty
+                    Title="No data available"
+                    Description="There is currently no data to display">
+                    <IconContent>
+                        <div class="text-6xl">📊</div>
+                    </IconContent>
+                </DEmpty>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Error State -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Error State</h2>
+            <p class="text-muted-foreground mb-4">Use empty state to communicate errors.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <DEmpty
+                    Title="Failed to load data"
+                    Description="We couldn't load the data. Please try again later">
+                    <IconContent>
+                        <div class="text-6xl text-destructive">⚠️</div>
+                    </IconContent>
+                    <ActionContent>
+                        <DButton Variant="DButtonVariant.Outline">Retry</DButton>
+                    </ActionContent>
+                </DEmpty>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Multiple Actions -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Multiple Actions</h2>
+            <p class="text-muted-foreground mb-4">Provide multiple action options.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <DEmpty
+                    Title="No files uploaded"
+                    Description="Upload your first file or import from cloud storage">
+                    <IconContent>
+                        <div class="text-6xl">☁️</div>
+                    </IconContent>
+                    <ActionContent>
+                        <div class="flex gap-2">
+                            <DButton>Upload File</DButton>
+                            <DButton Variant="DButtonVariant.Outline">Import from Cloud</DButton>
+                        </div>
+                    </ActionContent>
+                </DEmpty>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Props -->
+    <div class="space-y-4">
+        <h2 class="text-2xl font-semibold tracking-tight">Props</h2>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">IconContent</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">RenderFragment?</code>
+                            - Optional icon or emoji to display above the title.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">Title</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">string?</code>
+                            - Main heading text for the empty state.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">Description</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">string?</code>
+                            - Descriptive text explaining the empty state.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">ActionContent</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">RenderFragment?</code>
+                            - Optional action buttons or controls to help users proceed.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">Class</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.3rem] font-mono text-sm">string?</code>
+                            - Additional CSS classes to apply to the container.
+                        </p>
+                    </div>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    private string searchQuery = "blazor components";
+
+    private void ClearSearch()
+    {
+        searchQuery = "";
+    }
+}

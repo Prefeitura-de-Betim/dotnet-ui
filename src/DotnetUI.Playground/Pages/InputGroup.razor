@@ -1,0 +1,263 @@
+@page "/input-group"
+
+<PageTitle>Input Group - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Input Group</h1>
+        <p class="text-xl text-muted-foreground">
+            Group input elements together with consistent spacing and alignment.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <!-- Basic Group -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Basic</h2>
+            <p class="text-muted-foreground mb-4">Simple input grouping with consistent spacing.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="max-w-md mx-auto p-4">
+                    <DInputGroup>
+                        <DInput Placeholder="First Name" />
+                        <DInput Placeholder="Last Name" />
+                    </DInputGroup>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- With Labels -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">With Labels</h2>
+            <p class="text-muted-foreground mb-4">Add labels to grouped inputs.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="max-w-md mx-auto p-4 space-y-4">
+                    <div>
+                        <DLabel>Full Name</DLabel>
+                        <DInputGroup>
+                            <DInput Placeholder="First Name" />
+                            <DInput Placeholder="Last Name" />
+                        </DInputGroup>
+                    </div>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- With Button -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">With Button</h2>
+            <p class="text-muted-foreground mb-4">Combine input with action button.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="max-w-md mx-auto p-4 space-y-4">
+                    <div>
+                        <DLabel>Newsletter</DLabel>
+                        <DInputGroup>
+                            <DInput Type="email" Placeholder="Enter your email" Class="flex-1" />
+                            <DButton>Subscribe</DButton>
+                        </DInputGroup>
+                    </div>
+
+                    <div>
+                        <DLabel>Search</DLabel>
+                        <DInputGroup>
+                            <DInput Placeholder="Search..." Class="flex-1" />
+                            <DButton Variant="DButtonVariant.Secondary">
+                                <span>🔍</span>
+                            </DButton>
+                        </DInputGroup>
+                    </div>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Multiple Inputs -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Multiple Inputs</h2>
+            <p class="text-muted-foreground mb-4">Group three or more inputs together.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="max-w-2xl mx-auto p-4 space-y-4">
+                    <div>
+                        <DLabel>Date of Birth</DLabel>
+                        <DInputGroup>
+                            <DInput Type="number" Placeholder="Day" Min="1" Max="31" />
+                            <DInput Type="number" Placeholder="Month" Min="1" Max="12" />
+                            <DInput Type="number" Placeholder="Year" Min="1900" Max="2024" />
+                        </DInputGroup>
+                    </div>
+
+                    <div>
+                        <DLabel>Credit Card</DLabel>
+                        <DInputGroup>
+                            <DInput Placeholder="0000" MaxLength="4" Class="flex-1" />
+                            <DInput Placeholder="0000" MaxLength="4" Class="flex-1" />
+                            <DInput Placeholder="0000" MaxLength="4" Class="flex-1" />
+                            <DInput Placeholder="0000" MaxLength="4" Class="flex-1" />
+                        </DInputGroup>
+                    </div>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- With Select -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">With Select</h2>
+            <p class="text-muted-foreground mb-4">Mix different input types.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="max-w-md mx-auto p-4 space-y-4">
+                    <div>
+                        <DLabel>Phone Number</DLabel>
+                        <DInputGroup>
+                            <DSelect Class="w-32">
+                                <option>+1</option>
+                                <option>+44</option>
+                                <option>+55</option>
+                            </DSelect>
+                            <DInput Type="tel" Placeholder="Phone number" Class="flex-1" />
+                        </DInputGroup>
+                    </div>
+
+                    <div>
+                        <DLabel>Price</DLabel>
+                        <DInputGroup>
+                            <DSelect Class="w-24">
+                                <option>USD</option>
+                                <option>EUR</option>
+                                <option>GBP</option>
+                            </DSelect>
+                            <DInput Type="number" Placeholder="0.00" Class="flex-1" />
+                        </DInputGroup>
+                    </div>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Complex Form -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Complex Form</h2>
+            <p class="text-muted-foreground mb-4">Real-world form with multiple input groups.</p>
+        </div>
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Shipping Information</DCardTitle>
+                <DCardDescription>Enter your shipping details.</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="space-y-4">
+                    <div>
+                        <DLabel>Full Name</DLabel>
+                        <DInputGroup>
+                            <DInput Placeholder="First Name" />
+                            <DInput Placeholder="Last Name" />
+                        </DInputGroup>
+                    </div>
+
+                    <div>
+                        <DLabel>Address</DLabel>
+                        <DInput Placeholder="Street Address" />
+                    </div>
+
+                    <DInputGroup>
+                        <div class="flex-1">
+                            <DLabel>City</DLabel>
+                            <DInput Placeholder="City" />
+                        </div>
+                        <div class="w-32">
+                            <DLabel>State</DLabel>
+                            <DSelect>
+                                <option>CA</option>
+                                <option>NY</option>
+                                <option>TX</option>
+                            </DSelect>
+                        </div>
+                        <div class="w-32">
+                            <DLabel>ZIP</DLabel>
+                            <DInput Placeholder="00000" />
+                        </div>
+                    </DInputGroup>
+
+                    <div>
+                        <DLabel>Phone</DLabel>
+                        <DInputGroup>
+                            <DSelect Class="w-32">
+                                <option>+1 US</option>
+                                <option>+44 UK</option>
+                                <option>+55 BR</option>
+                            </DSelect>
+                            <DInput Type="tel" Placeholder="(555) 000-0000" Class="flex-1" />
+                        </DInputGroup>
+                    </div>
+                </div>
+            </DCardContent>
+            <DCardFooter>
+                <DButton Class="w-full">Continue to Payment</DButton>
+            </DCardFooter>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Props -->
+    <div class="space-y-4">
+        <h2 class="text-2xl font-semibold tracking-tight">Props</h2>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">ChildContent</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">RenderFragment</code>
+                            - The input elements to group together. Can include DInput, DSelect, DButton, or any form controls.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">Class</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">string?</code>
+                            - Additional CSS classes to apply to the input group container.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">Usage Tips</h3>
+                        <ul class="text-sm text-muted-foreground list-disc list-inside space-y-1">
+                            <li>Use <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-xs">Class="flex-1"</code> on inputs to make them grow equally.</li>
+                            <li>Use fixed width classes like <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-xs">w-32</code> for specific sizing.</li>
+                            <li>Combine with DLabel for proper accessibility.</li>
+                            <li>Works great with DField for complete form field composition.</li>
+                        </ul>
+                    </div>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>

@@ -1,0 +1,372 @@
+@page "/sidebar"
+
+<PageTitle>Sidebar - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Sidebar</h1>
+        <p class="text-xl text-muted-foreground">
+            Composable sidebar navigation with collapsible support and multiple variants.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <!-- Default Sidebar -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Default</h2>
+            <p class="text-muted-foreground mb-4">Basic sidebar with navigation items.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="h-[400px] border rounded-lg overflow-hidden">
+                    <DSidebar Variant="DSidebarVariant.Sidebar">
+                        <DSidebarContent>
+                            <DSidebarGroup Title="Navigation">
+                                <DSidebarItem IsActive="true" >
+                                    <IconContent><span>🏠</span></IconContent>
+                                    <ChildContent>
+                                    Home
+                                </ChildContent>
+                                </DSidebarItem>
+                                <DSidebarItem >
+                                    <IconContent><span>📊</span></IconContent>
+                                    <ChildContent>
+                                    Dashboard
+                                </ChildContent>
+                                </DSidebarItem>
+                                <DSidebarItem >
+                                    <IconContent><span>⚙️</span></IconContent>
+                                    <ChildContent>
+                                    Settings
+                                </ChildContent>
+                                </DSidebarItem>
+                            </DSidebarGroup>
+                        </DSidebarContent>
+                    </DSidebar>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Collapsible Sidebar -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Collapsible</h2>
+            <p class="text-muted-foreground mb-4">Sidebar that can be collapsed to save space.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="space-y-4">
+                    <DButton Variant="DButtonVariant.Outline" @onclick="ToggleSidebar1">
+                        @(isCollapsed1 ? "Expand" : "Collapse") Sidebar
+                    </DButton>
+                    <div class="h-[400px] border rounded-lg overflow-hidden">
+                        <DSidebar Variant="DSidebarVariant.Sidebar" Collapsible="true" @bind-IsCollapsed="isCollapsed1">
+                            <DSidebarContent>
+                                <DSidebarGroup Title="Menu">
+                                    <DSidebarItem IsActive="true" >
+                                    <IconContent><span>🏠</span></IconContent>
+                                    <ChildContent>
+                                        Home
+                                    </ChildContent>
+                                </DSidebarItem>
+                                    <DSidebarItem >
+                                    <IconContent><span>📄</span></IconContent>
+                                    <ChildContent>
+                                        Projects
+                                    </ChildContent>
+                                </DSidebarItem>
+                                    <DSidebarItem >
+                                    <IconContent><span>👥</span></IconContent>
+                                    <ChildContent>
+                                        Team
+                                    </ChildContent>
+                                </DSidebarItem>
+                                    <DSidebarItem >
+                                    <IconContent><span>⚙️</span></IconContent>
+                                    <ChildContent>
+                                        Settings
+                                    </ChildContent>
+                                </DSidebarItem>
+                                </DSidebarGroup>
+                            </DSidebarContent>
+                        </DSidebar>
+                    </div>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Floating Variant -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Floating</h2>
+            <p class="text-muted-foreground mb-4">Floating sidebar with shadow and rounded corners.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="h-[400px] border rounded-lg overflow-hidden p-4 bg-muted/20">
+                    <DSidebar Variant="DSidebarVariant.Floating">
+                        <DSidebarContent>
+                            <DSidebarGroup Title="Quick Access">
+                                <DSidebarItem IsActive="true" >
+                                    <IconContent><span>⚡</span></IconContent>
+                                    <ChildContent>
+                                    Quick Start
+                                </ChildContent>
+                                </DSidebarItem>
+                                <DSidebarItem >
+                                    <IconContent><span>📚</span></IconContent>
+                                    <ChildContent>
+                                    Documentation
+                                </ChildContent>
+                                </DSidebarItem>
+                                <DSidebarItem >
+                                    <IconContent><span>💬</span></IconContent>
+                                    <ChildContent>
+                                    Support
+                                </ChildContent>
+                                </DSidebarItem>
+                            </DSidebarGroup>
+                        </DSidebarContent>
+                    </DSidebar>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Inset Variant -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Inset</h2>
+            <p class="text-muted-foreground mb-4">Inset sidebar with subtle background.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="h-[400px] border rounded-lg overflow-hidden">
+                    <DSidebar Variant="DSidebarVariant.Inset">
+                        <DSidebarContent>
+                            <DSidebarGroup Title="Workspace">
+                                <DSidebarItem IsActive="true" >
+                                    <IconContent><span>📁</span></IconContent>
+                                    <ChildContent>
+                                    Files
+                                </ChildContent>
+                                </DSidebarItem>
+                                <DSidebarItem >
+                                    <IconContent><span>🔍</span></IconContent>
+                                    <ChildContent>
+                                    Search
+                                </ChildContent>
+                                </DSidebarItem>
+                                <DSidebarItem >
+                                    <IconContent><span>📌</span></IconContent>
+                                    <ChildContent>
+                                    Favorites
+                                </ChildContent>
+                                </DSidebarItem>
+                            </DSidebarGroup>
+                        </DSidebarContent>
+                    </DSidebar>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Multiple Groups -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Multiple Groups</h2>
+            <p class="text-muted-foreground mb-4">Organize navigation with multiple groups.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="h-[500px] border rounded-lg overflow-hidden">
+                    <DSidebar Variant="DSidebarVariant.Sidebar">
+                        <DSidebarContent>
+                            <DSidebarGroup Title="General">
+                                <DSidebarItem IsActive="true" >
+                                    <IconContent><span>🏠</span></IconContent>
+                                    <ChildContent>
+                                    Home
+                                </ChildContent>
+                                </DSidebarItem>
+                                <DSidebarItem >
+                                    <IconContent><span>📊</span></IconContent>
+                                    <ChildContent>
+                                    Dashboard
+                                </ChildContent>
+                                </DSidebarItem>
+                            </DSidebarGroup>
+
+                            <DSidebarGroup Title="Content">
+                                <DSidebarItem >
+                                    <IconContent><span>📄</span></IconContent>
+                                    <ChildContent>
+                                    Posts
+                                </ChildContent>
+                                </DSidebarItem>
+                                <DSidebarItem >
+                                    <IconContent><span>📷</span></IconContent>
+                                    <ChildContent>
+                                    Media
+                                </ChildContent>
+                                </DSidebarItem>
+                                <DSidebarItem >
+                                    <IconContent><span>💬</span></IconContent>
+                                    <ChildContent>
+                                    Comments
+                                </ChildContent>
+                                </DSidebarItem>
+                            </DSidebarGroup>
+
+                            <DSidebarGroup Title="Settings">
+                                <DSidebarItem >
+                                    <IconContent><span>👤</span></IconContent>
+                                    <ChildContent>
+                                    Profile
+                                </ChildContent>
+                                </DSidebarItem>
+                                <DSidebarItem >
+                                    <IconContent><span>⚙️</span></IconContent>
+                                    <ChildContent>
+                                    Preferences
+                                </ChildContent>
+                                </DSidebarItem>
+                            </DSidebarGroup>
+                        </DSidebarContent>
+                    </DSidebar>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- With Badges -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">With Badges</h2>
+            <p class="text-muted-foreground mb-4">Add badges to show counts or status.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="h-[400px] border rounded-lg overflow-hidden">
+                    <DSidebar Variant="DSidebarVariant.Sidebar">
+                        <DSidebarContent>
+                            <DSidebarGroup Title="Notifications">
+                                <DSidebarItem IsActive="true">
+                                    <IconContent><span>📧</span></IconContent>
+                                    <BadgeContent><DBadge>12</DBadge></BadgeContent>
+                                    <ChildContent>Inbox</ChildContent>
+                                </DSidebarItem>
+                                <DSidebarItem >
+                                    <IconContent><span>📤</span></IconContent>
+                                    <ChildContent>
+                                    Sent
+                                </ChildContent>
+                                </DSidebarItem>
+                                <DSidebarItem>
+                                    <IconContent><span>⭐</span></IconContent>
+                                    <BadgeContent><DBadge Variant="DBadgeVariant.Secondary">3</DBadge></BadgeContent>
+                                    <ChildContent>Starred</ChildContent>
+                                </DSidebarItem>
+                                <DSidebarItem >
+                                    <IconContent><span>🗑️</span></IconContent>
+                                    <ChildContent>
+                                    Trash
+                                </ChildContent>
+                                </DSidebarItem>
+                            </DSidebarGroup>
+                        </DSidebarContent>
+                    </DSidebar>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Props -->
+    <div class="space-y-4">
+        <h2 class="text-2xl font-semibold tracking-tight">Props</h2>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="font-semibold mb-2">DSidebar</h3>
+                        <div class="space-y-2">
+                            <p class="text-sm text-muted-foreground">
+                                <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">Variant</code>
+                                - Style variant: Sidebar (default), Floating, Inset.
+                            </p>
+                            <p class="text-sm text-muted-foreground">
+                                <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">Side</code>
+                                - Position: Left (default), Right.
+                            </p>
+                            <p class="text-sm text-muted-foreground">
+                                <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">Collapsible</code>
+                                - Whether sidebar can be collapsed.
+                            </p>
+                            <p class="text-sm text-muted-foreground">
+                                <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">IsCollapsed</code>
+                                - Current collapsed state (use @@bind-IsCollapsed for two-way binding).
+                            </p>
+                        </div>
+                    </div>
+
+                    <DSeparator />
+
+                    <div>
+                        <h3 class="font-semibold mb-2">DSidebarGroup</h3>
+                        <div class="space-y-2">
+                            <p class="text-sm text-muted-foreground">
+                                <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">Title</code>
+                                - Group heading text.
+                            </p>
+                        </div>
+                    </div>
+
+                    <DSeparator />
+
+                    <div>
+                        <h3 class="font-semibold mb-2">DSidebarItem</h3>
+                        <div class="space-y-2">
+                            <p class="text-sm text-muted-foreground">
+                                <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">IsActive</code>
+                                - Whether this item is currently active/selected.
+                            </p>
+                            <p class="text-sm text-muted-foreground">
+                                <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">IconContent</code>
+                                - Icon or emoji to display before the label.
+                            </p>
+                            <p class="text-sm text-muted-foreground">
+                                <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">BadgeContent</code>
+                                - Badge to display after the label (e.g., notification count).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    private bool isCollapsed1 = false;
+
+    private void ToggleSidebar1()
+    {
+        isCollapsed1 = !isCollapsed1;
+    }
+}
