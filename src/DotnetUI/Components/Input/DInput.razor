@@ -2,10 +2,15 @@
 @inherits DInputBase
 
 <input @attributes="AdditionalAttributes"
+       id="@Id"
+       name="@Name"
        type="@Type"
        class="@ComputedClass"
        value="@Value"
        placeholder="@Placeholder"
        disabled="@Disabled"
        readonly="@ReadOnly"
+       maxlength="@MaxLength"
+       min="@Min"
+       max="@Max"
        @oninput="HandleInput" />
