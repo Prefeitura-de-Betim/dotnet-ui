@@ -1,0 +1,42 @@
+@namespace DotnetUI.Components
+@inherits DComponent
+
+@switch (Variant)
+{
+    case DTypographyVariant.H1:
+        <h1 class="@GetElementClass()" style="@Style" @attributes="UserAttributes">@ChildContent</h1>
+        break;
+    case DTypographyVariant.H2:
+        <h2 class="@GetElementClass()" style="@Style" @attributes="UserAttributes">@ChildContent</h2>
+        break;
+    case DTypographyVariant.H3:
+        <h3 class="@GetElementClass()" style="@Style" @attributes="UserAttributes">@ChildContent</h3>
+        break;
+    case DTypographyVariant.H4:
+        <h4 class="@GetElementClass()" style="@Style" @attributes="UserAttributes">@ChildContent</h4>
+        break;
+    case DTypographyVariant.P:
+        <p class="@GetElementClass()" style="@Style" @attributes="UserAttributes">@ChildContent</p>
+        break;
+    case DTypographyVariant.Blockquote:
+        <blockquote class="@GetElementClass()" style="@Style" @attributes="UserAttributes">@ChildContent</blockquote>
+        break;
+    case DTypographyVariant.InlineCode:
+        <code class="@GetElementClass()" style="@Style" @attributes="UserAttributes">@ChildContent</code>
+        break;
+    case DTypographyVariant.Lead:
+        <p class="@GetElementClass()" style="@Style" @attributes="UserAttributes">@ChildContent</p>
+        break;
+    case DTypographyVariant.Large:
+        <div class="@GetElementClass()" style="@Style" @attributes="UserAttributes">@ChildContent</div>
+        break;
+    case DTypographyVariant.Small:
+        <small class="@GetElementClass()" style="@Style" @attributes="UserAttributes">@ChildContent</small>
+        break;
+    case DTypographyVariant.Muted:
+        <p class="@GetElementClass()" style="@Style" @attributes="UserAttributes">@ChildContent</p>
+        break;
+    default:
+        <p class="@GetElementClass()" style="@Style" @attributes="UserAttributes">@ChildContent</p>
+        break;
+}

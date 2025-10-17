@@ -1,0 +1,12 @@
+@namespace DotnetUI.Components
+@inherits DComponent
+
+<div class="@GetElementClass()" style="@Style" @attributes="UserAttributes">
+    @if (!string.IsNullOrEmpty(Title))
+    {
+        <div class="px-3 py-2">
+            <h2 class="mb-2 px-2 text-lg font-semibold tracking-tight">@Title</h2>
+        </div>
+    }
+    @ChildContent
+</div>
