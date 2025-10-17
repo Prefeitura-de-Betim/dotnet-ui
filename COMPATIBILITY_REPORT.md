@@ -27,7 +27,7 @@
 - ✅ **Form** - Implementado via DField
 - ✅ **Input** - `src/DotnetUI/Components/Input/`
 - ✅ **Input Group** - `src/DotnetUI/Components/InputGroup/` (NEW)
-- ✅ **Input OTP** - Implementado (verificar pasta)
+- ✅ **Input OTP** - `src/DotnetUI.Playground/Pages/InputOTP.razor` ✅
 - ✅ **Label** - `src/DotnetUI/Components/Label/`
 - ✅ **Radio Group** - `src/DotnetUI/Components/RadioGroup/`
 - ✅ **Select** - `src/DotnetUI/Components/Select/`
@@ -70,7 +70,7 @@
 
 ### Data Display (7/7)
 - ✅ **Accordion** - `src/DotnetUI/Components/Accordion/`
-- ✅ **Carousel** - Implementado (verificar pasta)
+- ✅ **Carousel** - `src/DotnetUI.Playground/Pages/Carousel.razor` ✅
 - ✅ **Chart** - `src/DotnetUI/Components/Chart/` (Placeholder)
 - ✅ **Collapsible** - `src/DotnetUI/Components/Collapsible/`
 - ✅ **Command** - `src/DotnetUI/Components/Command/`
@@ -159,11 +159,9 @@ Todos os componentes seguem os princípios shadcn/ui:
 
 ### Próximos Passos Sugeridos
 
-1. ⚠️ **Chart** - Implementar integração completa com biblioteca de gráficos
-2. ⚠️ **Sonner** - Implementar sistema avançado de toast
-3. 📝 **Input OTP** - Verificar se já existe ou implementar
-4. 📝 **Carousel** - Verificar se já existe ou implementar
-5. 📖 Criar mais exemplos e demos
+1. ⚠️ **Chart** - Implementar integração completa com biblioteca de gráficos (ApexCharts ou Chart.js)
+2. ⚠️ **Sonner** - Implementar sistema avançado de toast com fila e animações
+3. 📖 Criar mais exemplos e demos interativos
 6. 🧪 Adicionar testes automatizados
 7. 📚 Expandir documentação com casos de uso
 
