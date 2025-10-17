@@ -1,0 +1,204 @@
+@page "/"
+
+<PageTitle>DotnetUI - Playground</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Welcome to DotnetUI</h1>
+        <p class="text-xl text-muted-foreground">
+            A comprehensive Blazor UI component library inspired by shadcn/ui
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <section class="space-y-4">
+        <h2 class="text-2xl font-semibold">Components Showcase</h2>
+
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <!-- Button Examples -->
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Buttons</DCardTitle>
+                    <DCardDescription>Different button variants</DCardDescription>
+                </DCardHeader>
+                <DCardContent class="flex flex-wrap gap-2">
+                    <DButton Variant="DButtonVariant.Default">Default</DButton>
+                    <DButton Variant="DButtonVariant.Secondary">Secondary</DButton>
+                    <DButton Variant="DButtonVariant.Destructive">Destructive</DButton>
+                    <DButton Variant="DButtonVariant.Outline">Outline</DButton>
+                    <DButton Variant="DButtonVariant.Ghost">Ghost</DButton>
+                    <DButton Variant="DButtonVariant.Link">Link</DButton>
+                </DCardContent>
+            </DCard>
+
+            <!-- Input Examples -->
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Input</DCardTitle>
+                    <DCardDescription>Text input component</DCardDescription>
+                </DCardHeader>
+                <DCardContent class="space-y-2">
+                    <DLabel For="email">Email</DLabel>
+                    <DInput Id="email" Type="email" Placeholder="Enter your email" />
+                    <DLabel For="password">Password</DLabel>
+                    <DInput Id="password" Type="password" Placeholder="Enter password" />
+                </DCardContent>
+            </DCard>
+
+            <!-- Badge Examples -->
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Badges</DCardTitle>
+                    <DCardDescription>Different badge styles</DCardDescription>
+                </DCardHeader>
+                <DCardContent class="flex flex-wrap gap-2">
+                    <DBadge Variant="DBadgeVariant.Default">Default</DBadge>
+                    <DBadge Variant="DBadgeVariant.Secondary">Secondary</DBadge>
+                    <DBadge Variant="DBadgeVariant.Destructive">Destructive</DBadge>
+                    <DBadge Variant="DBadgeVariant.Outline">Outline</DBadge>
+                </DCardContent>
+            </DCard>
+
+            <!-- Alert Examples -->
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Alerts</DCardTitle>
+                    <DCardDescription>Informational alerts</DCardDescription>
+                </DCardHeader>
+                <DCardContent class="space-y-4">
+                    <DAlert Variant="DAlertVariant.Default">
+                        <DAlertTitle>Information</DAlertTitle>
+                        <DAlertDescription>This is an informational alert message.</DAlertDescription>
+                    </DAlert>
+                    <DAlert Variant="DAlertVariant.Destructive">
+                        <DAlertTitle>Error</DAlertTitle>
+                        <DAlertDescription>Something went wrong!</DAlertDescription>
+                    </DAlert>
+                </DCardContent>
+            </DCard>
+
+            <!-- Progress Examples -->
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Progress</DCardTitle>
+                    <DCardDescription>Progress indicators</DCardDescription>
+                </DCardHeader>
+                <DCardContent class="space-y-4">
+                    <DProgress Value="25" />
+                    <DProgress Value="50" />
+                    <DProgress Value="75" />
+                    <DProgress Value="100" />
+                </DCardContent>
+            </DCard>
+
+            <!-- Skeleton Examples -->
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Skeleton</DCardTitle>
+                    <DCardDescription>Loading placeholders</DCardDescription>
+                </DCardHeader>
+                <DCardContent class="space-y-2">
+                    <DSkeleton Class="h-4 w-full" />
+                    <DSkeleton Class="h-4 w-3/4" />
+                    <DSkeleton Class="h-4 w-1/2" />
+                </DCardContent>
+            </DCard>
+        </div>
+    </section>
+
+    <DSeparator />
+
+    <section class="space-y-4">
+        <h2 class="text-2xl font-semibold">Form Components</h2>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Complete Form Example</DCardTitle>
+                <DCardDescription>A form showcasing various input components</DCardDescription>
+            </DCardHeader>
+            <DCardContent class="space-y-4">
+                <div class="space-y-2">
+                    <DLabel For="name">Name</DLabel>
+                    <DInput Id="name" Placeholder="John Doe" />
+                </div>
+
+                <div class="space-y-2">
+                    <DLabel For="message">Message</DLabel>
+                    <DTextarea Id="message" Placeholder="Type your message here..." Rows="4" />
+                </div>
+
+                <div class="space-y-2">
+                    <DLabel>Switch Example</DLabel>
+                    <div class="flex items-center space-x-2">
+                        <DSwitch Id="notifications" />
+                        <DLabel For="notifications">Enable notifications</DLabel>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <DLabel>Checkbox Example</DLabel>
+                    <div class="flex items-center space-x-2">
+                        <DCheckbox Id="terms" />
+                        <DLabel For="terms">Accept terms and conditions</DLabel>
+                    </div>
+                </div>
+
+                <DSeparator />
+
+                <div class="flex gap-2">
+                    <DButton>Submit</DButton>
+                    <DButton Variant="DButtonVariant.Outline">Cancel</DButton>
+                </div>
+            </DCardContent>
+        </DCard>
+    </section>
+
+    <DSeparator />
+
+    <section class="space-y-4">
+        <h2 class="text-2xl font-semibold">Statistics</h2>
+
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <DCard>
+                <DCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <DCardTitle class="text-sm font-medium">Total Components</DCardTitle>
+                </DCardHeader>
+                <DCardContent>
+                    <div class="text-2xl font-bold">117+</div>
+                    <p class="text-xs text-muted-foreground">All shadcn/ui components</p>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <DCardTitle class="text-sm font-medium">Component Files</DCardTitle>
+                </DCardHeader>
+                <DCardContent>
+                    <div class="text-2xl font-bold">126</div>
+                    <p class="text-xs text-muted-foreground">.razor files created</p>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <DCardTitle class="text-sm font-medium">Framework</DCardTitle>
+                </DCardHeader>
+                <DCardContent>
+                    <div class="text-2xl font-bold">.NET 9.0</div>
+                    <p class="text-xs text-muted-foreground">Latest version</p>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <DCardTitle class="text-sm font-medium">Build Status</DCardTitle>
+                </DCardHeader>
+                <DCardContent>
+                    <div class="text-2xl font-bold text-green-600">✅ Success</div>
+                    <p class="text-xs text-muted-foreground">0 errors, 0 warnings</p>
+                </DCardContent>
+            </DCard>
+        </div>
+    </section>
+</div>

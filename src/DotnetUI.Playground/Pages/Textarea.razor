@@ -1,0 +1,377 @@
+@page "/textarea"
+
+<PageTitle>Textarea - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Textarea</h1>
+        <p class="text-xl text-muted-foreground">
+            Displays a form textarea for longer multi-line text input
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-8">
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Default</h2>
+            <p class="text-sm text-muted-foreground">
+                A basic textarea component with default styling
+            </p>
+            <div class="max-w-lg space-y-2">
+                <DLabel For="basic">Message</DLabel>
+                <DTextarea @bind-Value="@basicText" Id="basic" Placeholder="Type your message here..." />
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">With Character Count</h2>
+            <p class="text-sm text-muted-foreground">
+                Display a character count to help users track their input length
+            </p>
+            <div class="max-w-lg space-y-2">
+                <DLabel For="count">Bio</DLabel>
+                <DTextarea @bind-Value="@bioText" Id="count" Placeholder="Tell us about yourself..." Rows="4" />
+                <p class="text-sm text-muted-foreground text-right">
+                    @(bioText?.Length ?? 0) / 160 characters
+                </p>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Custom Rows</h2>
+            <p class="text-sm text-muted-foreground">
+                Control the initial height by setting the number of rows
+            </p>
+            <div class="max-w-lg space-y-4">
+                <div class="space-y-2">
+                    <DLabel For="small">Small (2 rows)</DLabel>
+                    <DTextarea @bind-Value="@smallText" Id="small" Placeholder="Small textarea..." Rows="2" />
+                </div>
+                <div class="space-y-2">
+                    <DLabel For="medium">Medium (4 rows)</DLabel>
+                    <DTextarea @bind-Value="@mediumText" Id="medium" Placeholder="Medium textarea..." Rows="4" />
+                </div>
+                <div class="space-y-2">
+                    <DLabel For="large">Large (8 rows)</DLabel>
+                    <DTextarea @bind-Value="@largeText" Id="large" Placeholder="Large textarea..." Rows="8" />
+                </div>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Disabled State</h2>
+            <p class="text-sm text-muted-foreground">
+                Textarea that is disabled and cannot be interacted with
+            </p>
+            <div class="max-w-lg space-y-2">
+                <DLabel For="disabled">Disabled</DLabel>
+                <DTextarea @bind-Value="@disabledText" Id="disabled" Disabled Placeholder="This textarea is disabled" />
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Read-only State</h2>
+            <p class="text-sm text-muted-foreground">
+                Textarea that displays content but cannot be edited
+            </p>
+            <div class="max-w-lg space-y-2">
+                <DLabel For="readonly">Terms and Conditions</DLabel>
+                <DTextarea @bind-Value="@readonlyText" Id="readonly" ReadOnly Rows="5" />
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Form Example</h2>
+            <p class="text-sm text-muted-foreground">
+                Complete form using textarea components with validation feedback
+            </p>
+            <div class="rounded-lg border p-6 space-y-6 max-w-2xl">
+                <div class="space-y-2">
+                    <h3 class="text-lg font-medium">Contact Us</h3>
+                    <p class="text-sm text-muted-foreground">
+                        Send us a message and we'll get back to you as soon as possible
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <DLabel For="name">Name</DLabel>
+                        <DInput @bind-Value="@formName" Id="name" Placeholder="Your name" />
+                    </div>
+
+                    <div class="space-y-2">
+                        <DLabel For="email">Email</DLabel>
+                        <DInput @bind-Value="@formEmail" Id="email" Type="email" Placeholder="your.email@example.com" />
+                    </div>
+
+                    <div class="space-y-2">
+                        <DLabel For="subject">Subject</DLabel>
+                        <DInput @bind-Value="@formSubject" Id="subject" Placeholder="What is this about?" />
+                    </div>
+
+                    <div class="space-y-2">
+                        <DLabel For="message">Message</DLabel>
+                        <DTextarea @bind-Value="@formMessage" Id="message" Placeholder="Your message..." Rows="6" />
+                        <p class="text-sm text-muted-foreground">
+                            Please provide as much detail as possible
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2">
+                    <DButton ColorVariant="DButtonColorVariant.Outline" OnClick="@ClearForm">Cancel</DButton>
+                    <DButton OnClick="@SubmitForm">Send message</DButton>
+                </div>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Feedback Form</h2>
+            <p class="text-sm text-muted-foreground">
+                Multiple textarea fields for collecting structured feedback
+            </p>
+            <div class="rounded-lg border p-6 space-y-6 max-w-2xl">
+                <div class="space-y-2">
+                    <h3 class="text-lg font-medium">Product Feedback</h3>
+                    <p class="text-sm text-muted-foreground">
+                        Help us improve by sharing your thoughts
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <DLabel For="feedback-like">What do you like?</DLabel>
+                        <DTextarea @bind-Value="@feedbackLike" Id="feedback-like" Placeholder="Tell us what you enjoy..." Rows="3" />
+                    </div>
+
+                    <div class="space-y-2">
+                        <DLabel For="feedback-improve">What could be improved?</DLabel>
+                        <DTextarea @bind-Value="@feedbackImprove" Id="feedback-improve" Placeholder="Suggest improvements..." Rows="3" />
+                    </div>
+
+                    <div class="space-y-2">
+                        <DLabel For="feedback-features">Any feature requests?</DLabel>
+                        <DTextarea @bind-Value="@feedbackFeatures" Id="feedback-features" Placeholder="Features you'd like to see..." Rows="3" />
+                    </div>
+
+                    <div class="space-y-2">
+                        <DLabel For="feedback-additional">Additional comments</DLabel>
+                        <DTextarea @bind-Value="@feedbackAdditional" Id="feedback-additional" Placeholder="Anything else you'd like to share..." Rows="4" />
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2">
+                    <DButton ColorVariant="DButtonColorVariant.Outline">Cancel</DButton>
+                    <DButton>Submit feedback</DButton>
+                </div>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">With Validation</h2>
+            <p class="text-sm text-muted-foreground">
+                Textarea with character limits and validation messages
+            </p>
+            <div class="rounded-lg border p-6 space-y-6 max-w-lg">
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <DLabel For="review-title">Review Title</DLabel>
+                        <DInput @bind-Value="@reviewTitle" Id="review-title" Placeholder="Summarize your review" />
+                        @if (!string.IsNullOrEmpty(reviewTitle) && reviewTitle.Length < 10)
+                        {
+                            <p class="text-sm text-destructive">Title must be at least 10 characters</p>
+                        }
+                    </div>
+
+                    <div class="space-y-2">
+                        <DLabel For="review-text">Your Review</DLabel>
+                        <DTextarea @bind-Value="@reviewText" Id="review-text" Placeholder="Share your experience..." Rows="5" />
+                        <div class="flex justify-between text-sm">
+                            <span class="@(reviewText?.Length >= 50 ? "text-muted-foreground" : "text-destructive")">
+                                @if (reviewText?.Length < 50)
+                                {
+                                    <text>Minimum 50 characters required</text>
+                                }
+                                else
+                                {
+                                    <text>Looks good!</text>
+                                }
+                            </span>
+                            <span class="@(reviewText?.Length <= 500 ? "text-muted-foreground" : "text-destructive")">
+                                @(reviewText?.Length ?? 0) / 500
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <DLabel For="review-pros">Pros</DLabel>
+                        <DTextarea @bind-Value="@reviewPros" Id="review-pros" Placeholder="What did you like?" Rows="3" />
+                    </div>
+
+                    <div class="space-y-2">
+                        <DLabel For="review-cons">Cons</DLabel>
+                        <DTextarea @bind-Value="@reviewCons" Id="review-cons" Placeholder="What could be better?" Rows="3" />
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2">
+                    <DButton ColorVariant="DButtonColorVariant.Outline">Cancel</DButton>
+                    <DButton Disabled="@(!IsReviewValid)">Submit review</DButton>
+                </div>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Card Layout</h2>
+            <p class="text-sm text-muted-foreground">
+                Textarea components in a card-based layout
+            </p>
+            <div class="grid gap-4 md:grid-cols-2 max-w-3xl">
+                <div class="rounded-lg border p-4 space-y-3">
+                    <div class="space-y-1">
+                        <h4 class="text-sm font-semibold">Quick Note</h4>
+                        <p class="text-sm text-muted-foreground">
+                            Jot down a quick thought
+                        </p>
+                    </div>
+                    <DTextarea @bind-Value="@quickNote" Placeholder="Type here..." Rows="3" />
+                </div>
+
+                <div class="rounded-lg border p-4 space-y-3">
+                    <div class="space-y-1">
+                        <h4 class="text-sm font-semibold">Todo List</h4>
+                        <p class="text-sm text-muted-foreground">
+                            List your tasks
+                        </p>
+                    </div>
+                    <DTextarea @bind-Value="@todoList" Placeholder="- Task 1&#10;- Task 2" Rows="3" />
+                </div>
+
+                <div class="rounded-lg border p-4 space-y-3">
+                    <div class="space-y-1">
+                        <h4 class="text-sm font-semibold">Code Snippet</h4>
+                        <p class="text-sm text-muted-foreground">
+                            Share a code example
+                        </p>
+                    </div>
+                    <DTextarea @bind-Value="@codeSnippet" Placeholder="// Your code here" Rows="3" Class="font-mono text-xs" />
+                </div>
+
+                <div class="rounded-lg border p-4 space-y-3">
+                    <div class="space-y-1">
+                        <h4 class="text-sm font-semibold">Description</h4>
+                        <p class="text-sm text-muted-foreground">
+                            Add a description
+                        </p>
+                    </div>
+                    <DTextarea @bind-Value="@description" Placeholder="Describe in detail..." Rows="3" />
+                </div>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Current State</h2>
+            <p class="text-sm text-muted-foreground">
+                View the current state of textarea values on this page
+            </p>
+            <div class="rounded-lg border p-4 space-y-2 max-w-2xl font-mono text-sm">
+                <div class="space-y-2">
+                    <div>
+                        <span class="text-muted-foreground">Basic Text:</span>
+                        <div class="mt-1 p-2 bg-muted rounded text-xs">@(string.IsNullOrEmpty(basicText) ? "(empty)" : basicText)</div>
+                    </div>
+                    <div>
+                        <span class="text-muted-foreground">Bio Text:</span>
+                        <div class="mt-1 p-2 bg-muted rounded text-xs">@(string.IsNullOrEmpty(bioText) ? "(empty)" : bioText)</div>
+                    </div>
+                    <div>
+                        <span class="text-muted-foreground">Form Message:</span>
+                        <div class="mt-1 p-2 bg-muted rounded text-xs">@(string.IsNullOrEmpty(formMessage) ? "(empty)" : formMessage)</div>
+                    </div>
+                    <div>
+                        <span class="text-muted-foreground">Review Text:</span>
+                        <div class="mt-1 p-2 bg-muted rounded text-xs">@(string.IsNullOrEmpty(reviewText) ? "(empty)" : reviewText)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    // Basic examples
+    private string? basicText;
+    private string? bioText;
+
+    // Custom rows
+    private string? smallText;
+    private string? mediumText;
+    private string? largeText;
+
+    // Disabled and readonly
+    private string? disabledText = "This content cannot be edited";
+    private string? readonlyText = "By using this service, you agree to our Terms and Conditions. These terms govern your use of our website and services. Please read them carefully before proceeding. Your continued use of the service constitutes acceptance of these terms.";
+
+    // Form example
+    private string? formName;
+    private string? formEmail;
+    private string? formSubject;
+    private string? formMessage;
+
+    // Feedback form
+    private string? feedbackLike;
+    private string? feedbackImprove;
+    private string? feedbackFeatures;
+    private string? feedbackAdditional;
+
+    // Validation example
+    private string? reviewTitle;
+    private string? reviewText;
+    private string? reviewPros;
+    private string? reviewCons;
+
+    // Card layout
+    private string? quickNote;
+    private string? todoList;
+    private string? codeSnippet;
+    private string? description;
+
+    private bool IsReviewValid =>
+        !string.IsNullOrEmpty(reviewTitle) &&
+        reviewTitle.Length >= 10 &&
+        !string.IsNullOrEmpty(reviewText) &&
+        reviewText.Length >= 50 &&
+        reviewText.Length <= 500;
+
+    private void ClearForm()
+    {
+        formName = null;
+        formEmail = null;
+        formSubject = null;
+        formMessage = null;
+    }
+
+    private void SubmitForm()
+    {
+        // Handle form submission
+    }
+}

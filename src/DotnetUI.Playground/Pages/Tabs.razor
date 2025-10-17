@@ -1,0 +1,530 @@
+@page "/tabs"
+
+<PageTitle>Tabs - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Tabs</h1>
+        <p class="text-xl text-muted-foreground">
+            A set of layered sections of content, known as tab panels, that are displayed one at a time.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-8">
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Basic Tabs</h2>
+                <p class="text-sm text-muted-foreground">
+                    Simple tabs with content panels. Click each tab to switch between different content.
+                </p>
+            </div>
+            <DTabs @bind-Value="basicTab" Class="w-[400px]">
+                <DTabsList>
+                    <DTabsTrigger Value="account">Account</DTabsTrigger>
+                    <DTabsTrigger Value="password">Password</DTabsTrigger>
+                </DTabsList>
+                <DTabsContent Value="account">
+                    <div class="space-y-2">
+                        <p class="text-sm">
+                            Make changes to your account here. Click save when you're done.
+                        </p>
+                        <div class="space-y-4 pt-4">
+                            <div class="space-y-2">
+                                <DLabel For="name">Name</DLabel>
+                                <DInput Id="name" Value="Pedro Duarte" />
+                            </div>
+                            <div class="space-y-2">
+                                <DLabel For="username">Username</DLabel>
+                                <DInput Id="username" Value="pedrodu" />
+                            </div>
+                            <DButton>Save changes</DButton>
+                        </div>
+                    </div>
+                </DTabsContent>
+                <DTabsContent Value="password">
+                    <div class="space-y-2">
+                        <p class="text-sm">
+                            Change your password here. After saving, you'll be logged out.
+                        </p>
+                        <div class="space-y-4 pt-4">
+                            <div class="space-y-2">
+                                <DLabel For="current">Current password</DLabel>
+                                <DInput Id="current" Type="password" />
+                            </div>
+                            <div class="space-y-2">
+                                <DLabel For="new">New password</DLabel>
+                                <DInput Id="new" Type="password" />
+                            </div>
+                            <DButton>Save password</DButton>
+                        </div>
+                    </div>
+                </DTabsContent>
+            </DTabs>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Tabs with Icons</h2>
+                <p class="text-sm text-muted-foreground">
+                    Enhance tabs with icons for better visual communication.
+                </p>
+            </div>
+            <DTabs @bind-Value="iconTab" Class="w-[500px]">
+                <DTabsList class="grid w-full grid-cols-3">
+                    <DTabsTrigger Value="profile">
+                        <LuUser class="mr-2 h-4 w-4" />
+                        Profile
+                    </DTabsTrigger>
+                    <DTabsTrigger Value="settings">
+                        <LuSettings class="mr-2 h-4 w-4" />
+                        Settings
+                    </DTabsTrigger>
+                    <DTabsTrigger Value="notifications">
+                        <LuBell class="mr-2 h-4 w-4" />
+                        Notifications
+                    </DTabsTrigger>
+                </DTabsList>
+                <DTabsContent Value="profile">
+                    <div class="rounded-lg border p-6 space-y-2">
+                        <h3 class="text-lg font-semibold">Profile Information</h3>
+                        <p class="text-sm text-muted-foreground">
+                            View and manage your profile settings and personal information.
+                        </p>
+                        <div class="space-y-4 pt-4">
+                            <div class="flex items-center gap-4">
+                                <div class="h-16 w-16 rounded-full bg-muted flex items-center justify-center">
+                                    <LuUser class="h-8 w-8 text-muted-foreground" />
+                                </div>
+                                <div class="space-y-1">
+                                    <p class="text-sm font-medium">Pedro Duarte</p>
+                                    <p class="text-xs text-muted-foreground">pedro@example.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </DTabsContent>
+                <DTabsContent Value="settings">
+                    <div class="rounded-lg border p-6 space-y-2">
+                        <h3 class="text-lg font-semibold">Account Settings</h3>
+                        <p class="text-sm text-muted-foreground">
+                            Configure your account preferences and security options.
+                        </p>
+                        <div class="space-y-4 pt-4">
+                            <div class="flex items-center justify-between">
+                                <div class="space-y-0.5">
+                                    <p class="text-sm font-medium">Two-factor authentication</p>
+                                    <p class="text-xs text-muted-foreground">Add an extra layer of security</p>
+                                </div>
+                                <DCheckbox />
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="space-y-0.5">
+                                    <p class="text-sm font-medium">Email notifications</p>
+                                    <p class="text-xs text-muted-foreground">Receive updates via email</p>
+                                </div>
+                                <DCheckbox />
+                            </div>
+                        </div>
+                    </div>
+                </DTabsContent>
+                <DTabsContent Value="notifications">
+                    <div class="rounded-lg border p-6 space-y-2">
+                        <h3 class="text-lg font-semibold">Notification Preferences</h3>
+                        <p class="text-sm text-muted-foreground">
+                            Manage how you receive notifications and updates.
+                        </p>
+                        <div class="space-y-4 pt-4">
+                            <div class="flex items-start gap-3">
+                                <LuBell class="h-5 w-5 text-muted-foreground mt-0.5" />
+                                <div class="space-y-1">
+                                    <p class="text-sm font-medium">Push notifications enabled</p>
+                                    <p class="text-xs text-muted-foreground">You'll receive real-time updates</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </DTabsContent>
+            </DTabs>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Vertical Tabs</h2>
+                <p class="text-sm text-muted-foreground">
+                    Tabs can be arranged vertically using custom classes for different layouts.
+                </p>
+            </div>
+            <DTabs @bind-Value="verticalTab" Class="flex gap-4 w-[600px]">
+                <DTabsList Class="flex-col h-auto items-stretch w-[180px]">
+                    <DTabsTrigger Value="overview" Class="justify-start">
+                        <LuHome class="mr-2 h-4 w-4" />
+                        Overview
+                    </DTabsTrigger>
+                    <DTabsTrigger Value="analytics" Class="justify-start">
+                        <LuLineChart class="mr-2 h-4 w-4" />
+                        Analytics
+                    </DTabsTrigger>
+                    <DTabsTrigger Value="reports" Class="justify-start">
+                        <LuFileText class="mr-2 h-4 w-4" />
+                        Reports
+                    </DTabsTrigger>
+                    <DTabsTrigger Value="integrations" Class="justify-start">
+                        <LuPlug class="mr-2 h-4 w-4" />
+                        Integrations
+                    </DTabsTrigger>
+                </DTabsList>
+                <div class="flex-1">
+                    <DTabsContent Value="overview" Class="mt-0">
+                        <div class="rounded-lg border p-6">
+                            <h3 class="text-lg font-semibold mb-2">Dashboard Overview</h3>
+                            <p class="text-sm text-muted-foreground mb-4">
+                                Get a quick snapshot of your application's performance and metrics.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="rounded-lg bg-muted p-4">
+                                    <p class="text-sm font-medium">Total Users</p>
+                                    <p class="text-2xl font-bold mt-2">1,234</p>
+                                </div>
+                                <div class="rounded-lg bg-muted p-4">
+                                    <p class="text-sm font-medium">Active Sessions</p>
+                                    <p class="text-2xl font-bold mt-2">567</p>
+                                </div>
+                            </div>
+                        </div>
+                    </DTabsContent>
+                    <DTabsContent Value="analytics" Class="mt-0">
+                        <div class="rounded-lg border p-6">
+                            <h3 class="text-lg font-semibold mb-2">Analytics Dashboard</h3>
+                            <p class="text-sm text-muted-foreground mb-4">
+                                Track user behavior and engagement metrics over time.
+                            </p>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Page Views</span>
+                                    <span class="text-sm font-medium">12,345</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Unique Visitors</span>
+                                    <span class="text-sm font-medium">3,456</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Bounce Rate</span>
+                                    <span class="text-sm font-medium">34.5%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </DTabsContent>
+                    <DTabsContent Value="reports" Class="mt-0">
+                        <div class="rounded-lg border p-6">
+                            <h3 class="text-lg font-semibold mb-2">Generated Reports</h3>
+                            <p class="text-sm text-muted-foreground mb-4">
+                                Access and download your generated reports and exports.
+                            </p>
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-3 p-3 rounded-lg bg-muted">
+                                    <LuFileText class="h-5 w-5 text-muted-foreground" />
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium">Monthly Report.pdf</p>
+                                        <p class="text-xs text-muted-foreground">Generated 2 days ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </DTabsContent>
+                    <DTabsContent Value="integrations" Class="mt-0">
+                        <div class="rounded-lg border p-6">
+                            <h3 class="text-lg font-semibold mb-2">Connected Integrations</h3>
+                            <p class="text-sm text-muted-foreground mb-4">
+                                Manage your third-party integrations and API connections.
+                            </p>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-3 rounded-lg border">
+                                    <div class="flex items-center gap-3">
+                                        <div class="h-10 w-10 rounded-lg bg-muted flex items-center justify-center">
+                                            <LuPlug class="h-5 w-5" />
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-medium">Stripe</p>
+                                            <p class="text-xs text-muted-foreground">Connected</p>
+                                        </div>
+                                    </div>
+                                    <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small">
+                                        Configure
+                                    </DButton>
+                                </div>
+                            </div>
+                        </div>
+                    </DTabsContent>
+                </div>
+            </DTabs>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Controlled Tabs</h2>
+                <p class="text-sm text-muted-foreground">
+                    Programmatically control the active tab using the Value parameter and external buttons.
+                </p>
+            </div>
+            <div class="space-y-4">
+                <div class="flex gap-2">
+                    <DButton
+                        Variant="@(controlledTab == "step1" ? DButtonVariant.Default : DButtonVariant.Outline)"
+                        SizeVariant="DButtonSizeVariant.Small"
+                        @onclick='() => controlledTab = "step1"'>
+                        Go to Step 1
+                    </DButton>
+                    <DButton
+                        Variant="@(controlledTab == "step2" ? DButtonVariant.Default : DButtonVariant.Outline)"
+                        SizeVariant="DButtonSizeVariant.Small"
+                        @onclick='() => controlledTab = "step2"'>
+                        Go to Step 2
+                    </DButton>
+                    <DButton
+                        Variant="@(controlledTab == "step3" ? DButtonVariant.Default : DButtonVariant.Outline)"
+                        SizeVariant="DButtonSizeVariant.Small"
+                        @onclick='() => controlledTab = "step3"'>
+                        Go to Step 3
+                    </DButton>
+                </div>
+                <DTabs @bind-Value="controlledTab" Class="w-[500px]">
+                    <DTabsList class="grid w-full grid-cols-3">
+                        <DTabsTrigger Value="step1">Step 1</DTabsTrigger>
+                        <DTabsTrigger Value="step2">Step 2</DTabsTrigger>
+                        <DTabsTrigger Value="step3">Step 3</DTabsTrigger>
+                    </DTabsList>
+                    <DTabsContent Value="step1">
+                        <div class="rounded-lg border p-6 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="h-10 w-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold">
+                                    1
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold">Personal Information</h3>
+                                    <p class="text-sm text-muted-foreground">Enter your basic details</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="space-y-2">
+                                    <DLabel For="firstName">First Name</DLabel>
+                                    <DInput Id="firstName" Placeholder="Enter your first name" />
+                                </div>
+                                <div class="space-y-2">
+                                    <DLabel For="lastName">Last Name</DLabel>
+                                    <DInput Id="lastName" Placeholder="Enter your last name" />
+                                </div>
+                                <div class="flex justify-end">
+                                    <DButton @onclick='() => controlledTab = "step2"'>
+                                        Next
+                                        <LuChevronRight class="ml-2 h-4 w-4" />
+                                    </DButton>
+                                </div>
+                            </div>
+                        </div>
+                    </DTabsContent>
+                    <DTabsContent Value="step2">
+                        <div class="rounded-lg border p-6 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="h-10 w-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold">
+                                    2
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold">Contact Details</h3>
+                                    <p class="text-sm text-muted-foreground">How can we reach you?</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="space-y-2">
+                                    <DLabel For="email2">Email</DLabel>
+                                    <DInput Id="email2" Type="email" Placeholder="you@example.com" />
+                                </div>
+                                <div class="space-y-2">
+                                    <DLabel For="phone">Phone</DLabel>
+                                    <DInput Id="phone" Type="tel" Placeholder="+1 (555) 000-0000" />
+                                </div>
+                                <div class="flex justify-between">
+                                    <DButton Variant="DButtonVariant.Outline" @onclick='() => controlledTab = "step1"'>
+                                        <LuChevronLeft class="mr-2 h-4 w-4" />
+                                        Previous
+                                    </DButton>
+                                    <DButton @onclick='() => controlledTab = "step3"'>
+                                        Next
+                                        <LuChevronRight class="ml-2 h-4 w-4" />
+                                    </DButton>
+                                </div>
+                            </div>
+                        </div>
+                    </DTabsContent>
+                    <DTabsContent Value="step3">
+                        <div class="rounded-lg border p-6 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="h-10 w-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold">
+                                    3
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold">Review & Submit</h3>
+                                    <p class="text-sm text-muted-foreground">Confirm your information</p>
+                                </div>
+                            </div>
+                            <div class="rounded-lg bg-muted p-4 space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <LuCheckCircle2 class="h-5 w-5 text-green-600" />
+                                    <span class="text-sm font-medium">All steps completed</span>
+                                </div>
+                                <p class="text-sm text-muted-foreground">
+                                    Review your information and click submit to complete the process.
+                                </p>
+                            </div>
+                            <div class="flex justify-between">
+                                <DButton Variant="DButtonVariant.Outline" @onclick='() => controlledTab = "step2"'>
+                                    <LuChevronLeft class="mr-2 h-4 w-4" />
+                                    Previous
+                                </DButton>
+                                <DButton>
+                                    <LuCheck class="mr-2 h-4 w-4" />
+                                    Submit
+                                </DButton>
+                            </div>
+                        </div>
+                    </DTabsContent>
+                </DTabs>
+            </div>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Full Width Tabs</h2>
+                <p class="text-sm text-muted-foreground">
+                    Tabs that span the full width of their container using grid layout.
+                </p>
+            </div>
+            <DTabs @bind-Value="fullWidthTab">
+                <DTabsList class="grid w-full grid-cols-4">
+                    <DTabsTrigger Value="general">General</DTabsTrigger>
+                    <DTabsTrigger Value="security">Security</DTabsTrigger>
+                    <DTabsTrigger Value="billing">Billing</DTabsTrigger>
+                    <DTabsTrigger Value="advanced">Advanced</DTabsTrigger>
+                </DTabsList>
+                <DTabsContent Value="general">
+                    <div class="rounded-lg border p-6">
+                        <h3 class="text-lg font-semibold mb-2">General Settings</h3>
+                        <p class="text-sm text-muted-foreground">
+                            Manage your general account settings and preferences.
+                        </p>
+                    </div>
+                </DTabsContent>
+                <DTabsContent Value="security">
+                    <div class="rounded-lg border p-6">
+                        <h3 class="text-lg font-semibold mb-2">Security Settings</h3>
+                        <p class="text-sm text-muted-foreground">
+                            Configure security options and authentication methods.
+                        </p>
+                    </div>
+                </DTabsContent>
+                <DTabsContent Value="billing">
+                    <div class="rounded-lg border p-6">
+                        <h3 class="text-lg font-semibold mb-2">Billing Information</h3>
+                        <p class="text-sm text-muted-foreground">
+                            Manage your subscription and payment methods.
+                        </p>
+                    </div>
+                </DTabsContent>
+                <DTabsContent Value="advanced">
+                    <div class="rounded-lg border p-6">
+                        <h3 class="text-lg font-semibold mb-2">Advanced Settings</h3>
+                        <p class="text-sm text-muted-foreground">
+                            Configure advanced features and developer options.
+                        </p>
+                    </div>
+                </DTabsContent>
+            </DTabs>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Tabs with Badges</h2>
+                <p class="text-sm text-muted-foreground">
+                    Display additional information using badges within tab triggers.
+                </p>
+            </div>
+            <DTabs @bind-Value="badgeTab" Class="w-[500px]">
+                <DTabsList class="grid w-full grid-cols-3">
+                    <DTabsTrigger Value="inbox">
+                        Inbox
+                        <span class="ml-2 rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground">12</span>
+                    </DTabsTrigger>
+                    <DTabsTrigger Value="unread">
+                        Unread
+                        <span class="ml-2 rounded-full bg-destructive px-2 py-0.5 text-xs text-destructive-foreground">5</span>
+                    </DTabsTrigger>
+                    <DTabsTrigger Value="archived">
+                        Archived
+                    </DTabsTrigger>
+                </DTabsList>
+                <DTabsContent Value="inbox">
+                    <div class="rounded-lg border p-6">
+                        <h3 class="text-lg font-semibold mb-2">Inbox Messages</h3>
+                        <p class="text-sm text-muted-foreground mb-4">
+                            You have 12 messages in your inbox.
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-3 p-3 rounded-lg bg-muted">
+                                <LuMail class="h-5 w-5 text-muted-foreground" />
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium">Team meeting tomorrow</p>
+                                    <p class="text-xs text-muted-foreground">Received 2 hours ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </DTabsContent>
+                <DTabsContent Value="unread">
+                    <div class="rounded-lg border p-6">
+                        <h3 class="text-lg font-semibold mb-2">Unread Messages</h3>
+                        <p class="text-sm text-muted-foreground mb-4">
+                            You have 5 unread messages requiring attention.
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-3 p-3 rounded-lg bg-destructive/10 border-destructive/20 border">
+                                <LuMailOpen class="h-5 w-5 text-destructive" />
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium">Urgent: Action required</p>
+                                    <p class="text-xs text-muted-foreground">Received 30 minutes ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </DTabsContent>
+                <DTabsContent Value="archived">
+                    <div class="rounded-lg border p-6">
+                        <h3 class="text-lg font-semibold mb-2">Archived Messages</h3>
+                        <p class="text-sm text-muted-foreground">
+                            Your archived messages are stored here.
+                        </p>
+                    </div>
+                </DTabsContent>
+            </DTabs>
+        </section>
+    </div>
+</div>
+
+@code {
+    private string basicTab = "account";
+    private string iconTab = "profile";
+    private string verticalTab = "overview";
+    private string controlledTab = "step1";
+    private string fullWidthTab = "general";
+    private string badgeTab = "inbox";
+}

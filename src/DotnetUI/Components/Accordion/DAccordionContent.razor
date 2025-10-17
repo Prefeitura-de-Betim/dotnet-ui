@@ -1,0 +1,11 @@
+@namespace DotnetUI.Components
+@inherits DAccordionContentBase
+
+@if (AccordionItem?.IsOpen == true)
+{
+    <div @attributes="AdditionalAttributes"
+         class="@ComputedClass"
+         data-state="open">
+        @ChildContent
+    </div>
+}

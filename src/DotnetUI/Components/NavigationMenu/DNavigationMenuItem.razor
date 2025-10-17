@@ -1,0 +1,8 @@
+@namespace DotnetUI.Components
+@inherits DNavigationMenuItemBase
+
+<li @attributes="AdditionalAttributes">
+    <CascadingValue Value="this">
+        @ChildContent
+    </CascadingValue>
+</li>

@@ -1,0 +1,304 @@
+@page "/alert-dialog"
+
+<PageTitle>Alert Dialog - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Alert Dialog</h1>
+        <p class="text-xl text-muted-foreground">
+            A modal dialog that interrupts the user with important content and expects a response.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Basic Alert Dialog</h2>
+            <p class="text-sm text-muted-foreground mb-4">
+                A simple alert dialog that requires user confirmation.
+            </p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <DDialog @bind-Open="showBasicDialog">
+                    <DDialogTrigger>
+                        <DButton Variant="DButtonVariant.Outline">Show Dialog</DButton>
+                    </DDialogTrigger>
+                    <DDialogContent class="sm:max-w-[425px]">
+                        <DDialogHeader>
+                            <DDialogTitle>Are you absolutely sure?</DDialogTitle>
+                            <DDialogDescription>
+                                This action cannot be undone. This will permanently delete your account
+                                and remove your data from our servers.
+                            </DDialogDescription>
+                        </DDialogHeader>
+                        <DDialogFooter class="gap-2 sm:gap-0">
+                            <DButton Variant="DButtonVariant.Outline" @onclick="() => showBasicDialog = false">
+                                Cancel
+                            </DButton>
+                            <DButton @onclick="HandleContinue">
+                                Continue
+                            </DButton>
+                        </DDialogFooter>
+                    </DDialogContent>
+                </DDialog>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Destructive Alert Dialog</h2>
+            <p class="text-sm text-muted-foreground mb-4">
+                An alert dialog with a destructive action that requires extra caution.
+            </p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <DDialog @bind-Open="showDestructiveDialog">
+                    <DDialogTrigger>
+                        <DButton Variant="DButtonVariant.Destructive">Delete Account</DButton>
+                    </DDialogTrigger>
+                    <DDialogContent class="sm:max-w-[425px]">
+                        <DDialogHeader>
+                            <DDialogTitle>Delete Account</DDialogTitle>
+                            <DDialogDescription>
+                                Are you sure you want to delete your account? This action cannot be undone.
+                                All your data will be permanently removed from our servers.
+                            </DDialogDescription>
+                        </DDialogHeader>
+                        <DDialogFooter class="gap-2 sm:gap-0">
+                            <DButton Variant="DButtonVariant.Outline" @onclick="() => showDestructiveDialog = false">
+                                Cancel
+                            </DButton>
+                            <DButton Variant="DButtonVariant.Destructive" @onclick="HandleDelete">
+                                Delete Account
+                            </DButton>
+                        </DDialogFooter>
+                    </DDialogContent>
+                </DDialog>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Confirmation Dialog</h2>
+            <p class="text-sm text-muted-foreground mb-4">
+                A confirmation dialog for user actions with clear messaging.
+            </p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <DDialog @bind-Open="showConfirmDialog">
+                    <DDialogTrigger>
+                        <DButton>Save Changes</DButton>
+                    </DDialogTrigger>
+                    <DDialogContent class="sm:max-w-[425px]">
+                        <DDialogHeader>
+                            <DDialogTitle>Save Changes?</DDialogTitle>
+                            <DDialogDescription>
+                                You have unsaved changes. Do you want to save them before leaving?
+                            </DDialogDescription>
+                        </DDialogHeader>
+                        <DDialogFooter class="gap-2 sm:gap-0">
+                            <DButton Variant="DButtonVariant.Outline" @onclick="HandleDiscard">
+                                Don't Save
+                            </DButton>
+                            <DButton @onclick="HandleSave">
+                                Save Changes
+                            </DButton>
+                        </DDialogFooter>
+                    </DDialogContent>
+                </DDialog>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Warning Dialog</h2>
+            <p class="text-sm text-muted-foreground mb-4">
+                A warning dialog with an icon to emphasize the message.
+            </p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <DDialog @bind-Open="showWarningDialog">
+                    <DDialogTrigger>
+                        <DButton Variant="DButtonVariant.Outline">
+                            <LuAlertTriangle class="mr-2 h-4 w-4" />
+                            Show Warning
+                        </DButton>
+                    </DDialogTrigger>
+                    <DDialogContent class="sm:max-w-[425px]">
+                        <DDialogHeader>
+                            <div class="flex items-center gap-2">
+                                <LuAlertTriangle class="h-5 w-5 text-yellow-500" />
+                                <DDialogTitle>Warning</DDialogTitle>
+                            </div>
+                            <DDialogDescription>
+                                This action may have consequences. Please review the information carefully
+                                before proceeding.
+                            </DDialogDescription>
+                        </DDialogHeader>
+                        <DDialogFooter class="gap-2 sm:gap-0">
+                            <DButton Variant="DButtonVariant.Outline" @onclick="() => showWarningDialog = false">
+                                Go Back
+                            </DButton>
+                            <DButton @onclick="HandleProceed">
+                                Proceed Anyway
+                            </DButton>
+                        </DDialogFooter>
+                    </DDialogContent>
+                </DDialog>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Success Confirmation</h2>
+            <p class="text-sm text-muted-foreground mb-4">
+                An informational dialog to confirm a successful action.
+            </p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <DDialog @bind-Open="showSuccessDialog">
+                    <DDialogTrigger>
+                        <DButton Variant="DButtonVariant.Outline">
+                            <LuCheckCircle2 class="mr-2 h-4 w-4" />
+                            Complete Action
+                        </DButton>
+                    </DDialogTrigger>
+                    <DDialogContent class="sm:max-w-[425px]">
+                        <DDialogHeader>
+                            <div class="flex items-center gap-2">
+                                <LuCheckCircle2 class="h-5 w-5 text-green-500" />
+                                <DDialogTitle>Action Completed</DDialogTitle>
+                            </div>
+                            <DDialogDescription>
+                                Your changes have been saved successfully. You can now continue working.
+                            </DDialogDescription>
+                        </DDialogHeader>
+                        <DDialogFooter>
+                            <DButton @onclick="() => showSuccessDialog = false">
+                                Close
+                            </DButton>
+                        </DDialogFooter>
+                    </DDialogContent>
+                </DDialog>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Multiple Actions</h2>
+            <p class="text-sm text-muted-foreground mb-4">
+                An alert dialog with multiple action buttons.
+            </p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <DDialog @bind-Open="showMultiActionDialog">
+                    <DDialogTrigger>
+                        <DButton Variant="DButtonVariant.Outline">Choose Action</DButton>
+                    </DDialogTrigger>
+                    <DDialogContent class="sm:max-w-[425px]">
+                        <DDialogHeader>
+                            <DDialogTitle>Choose Your Action</DDialogTitle>
+                            <DDialogDescription>
+                                How would you like to proceed with this document?
+                            </DDialogDescription>
+                        </DDialogHeader>
+                        <div class="flex flex-col gap-2 py-4">
+                            <DButton @onclick="HandleSaveAs" class="w-full justify-start">
+                                <LuSave class="mr-2 h-4 w-4" />
+                                Save As Copy
+                            </DButton>
+                            <DButton Variant="DButtonVariant.Outline" @onclick="HandleExport" class="w-full justify-start">
+                                <LuDownload class="mr-2 h-4 w-4" />
+                                Export
+                            </DButton>
+                            <DButton Variant="DButtonVariant.Outline" @onclick="HandleShare" class="w-full justify-start">
+                                <LuShare2 class="mr-2 h-4 w-4" />
+                                Share
+                            </DButton>
+                        </div>
+                        <DDialogFooter>
+                            <DButton Variant="DButtonVariant.Ghost" @onclick="() => showMultiActionDialog = false">
+                                Cancel
+                            </DButton>
+                        </DDialogFooter>
+                    </DDialogContent>
+                </DDialog>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    private bool showBasicDialog = false;
+    private bool showDestructiveDialog = false;
+    private bool showConfirmDialog = false;
+    private bool showWarningDialog = false;
+    private bool showSuccessDialog = false;
+    private bool showMultiActionDialog = false;
+
+    private void HandleContinue()
+    {
+        showBasicDialog = false;
+        // Handle continue action
+    }
+
+    private void HandleDelete()
+    {
+        showDestructiveDialog = false;
+        // Handle delete action
+    }
+
+    private void HandleSave()
+    {
+        showConfirmDialog = false;
+        // Handle save action
+    }
+
+    private void HandleDiscard()
+    {
+        showConfirmDialog = false;
+        // Handle discard action
+    }
+
+    private void HandleProceed()
+    {
+        showWarningDialog = false;
+        // Handle proceed action
+    }
+
+    private void HandleSaveAs()
+    {
+        showMultiActionDialog = false;
+        // Handle save as action
+    }
+
+    private void HandleExport()
+    {
+        showMultiActionDialog = false;
+        // Handle export action
+    }
+
+    private void HandleShare()
+    {
+        showMultiActionDialog = false;
+        // Handle share action
+    }
+}

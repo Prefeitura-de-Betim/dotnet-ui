@@ -1,0 +1,432 @@
+﻿@page "/alert"
+
+<PageTitle>Alert - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8 max-w-5xl">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Alert</h1>
+        <p class="text-xl text-muted-foreground">
+            Displays a callout for user attention
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <!-- Default Example -->
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Default</h2>
+            <p class="text-sm text-muted-foreground">
+                The default alert variant for general information
+            </p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <DAlert>
+                    <LuTerminal class="h-4 w-4" />
+                    <DAlertTitle>Heads up!</DAlertTitle>
+                    <DAlertDescription>
+                        You can add components to your app using the cli.
+                    </DAlertDescription>
+                </DAlert>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <pre class="text-sm bg-muted p-4 rounded-lg overflow-x-auto"><code>&lt;DAlert&gt;
+    &lt;LuTerminal class="h-4 w-4" /&gt;
+    &lt;DAlertTitle&gt;Heads up!&lt;/DAlertTitle&gt;
+    &lt;DAlertDescription&gt;
+        You can add components to your app using the cli.
+    &lt;/DAlertDescription&gt;
+&lt;/DAlert&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </section>
+
+    <!-- Destructive Example -->
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Destructive</h2>
+            <p class="text-sm text-muted-foreground">
+                Use the destructive variant for errors or critical warnings
+            </p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <DAlert Variant="DAlertVariant.Destructive">
+                    <LuCircleAlert class="h-4 w-4" />
+                    <DAlertTitle>Error</DAlertTitle>
+                    <DAlertDescription>
+                        Your session has expired. Please log in again.
+                    </DAlertDescription>
+                </DAlert>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <pre class="text-sm bg-muted p-4 rounded-lg overflow-x-auto"><code>&lt;DAlert Variant="DAlertVariant.Destructive"&gt;
+    &lt;LuCircleAlert class="h-4 w-4" /&gt;
+    &lt;DAlertTitle&gt;Error&lt;/DAlertTitle&gt;
+    &lt;DAlertDescription&gt;
+        Your session has expired. Please log in again.
+    &lt;/DAlertDescription&gt;
+&lt;/DAlert&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </section>
+
+    <!-- With Icons Example -->
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">With Icons</h2>
+            <p class="text-sm text-muted-foreground">
+                Add icons to make alerts more visually distinctive
+            </p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6 space-y-4">
+                <DAlert>
+                    <LuRocket class="h-4 w-4" />
+                    <DAlertTitle>Success!</DAlertTitle>
+                    <DAlertDescription>
+                        Your application has been deployed successfully.
+                    </DAlertDescription>
+                </DAlert>
+
+                <DAlert>
+                    <LuInfo class="h-4 w-4" />
+                    <DAlertTitle>Information</DAlertTitle>
+                    <DAlertDescription>
+                        New features are now available in your dashboard.
+                    </DAlertDescription>
+                </DAlert>
+
+                <DAlert>
+                    <LuAlertTriangle class="h-4 w-4" />
+                    <DAlertTitle>Warning</DAlertTitle>
+                    <DAlertDescription>
+                        Your free trial will expire in 3 days. Upgrade to continue using all features.
+                    </DAlertDescription>
+                </DAlert>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <pre class="text-sm bg-muted p-4 rounded-lg overflow-x-auto"><code>&lt;DAlert&gt;
+    &lt;LuRocket class="h-4 w-4" /&gt;
+    &lt;DAlertTitle&gt;Success!&lt;/DAlertTitle&gt;
+    &lt;DAlertDescription&gt;
+        Your application has been deployed successfully.
+    &lt;/DAlertDescription&gt;
+&lt;/DAlert&gt;
+
+&lt;DAlert&gt;
+    &lt;LuInfo class="h-4 w-4" /&gt;
+    &lt;DAlertTitle&gt;Information&lt;/DAlertTitle&gt;
+    &lt;DAlertDescription&gt;
+        New features are now available in your dashboard.
+    &lt;/DAlertDescription&gt;
+&lt;/DAlert&gt;
+
+&lt;DAlert&gt;
+    &lt;LuAlertTriangle class="h-4 w-4" /&gt;
+    &lt;DAlertTitle&gt;Warning&lt;/DAlertTitle&gt;
+    &lt;DAlertDescription&gt;
+        Your free trial will expire in 3 days.
+    &lt;/DAlertDescription&gt;
+&lt;/DAlert&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </section>
+
+    <!-- Without Icon Example -->
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Without Icon</h2>
+            <p class="text-sm text-muted-foreground">
+                Alerts can also be used without icons for a cleaner look
+            </p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <DAlert>
+                    <DAlertTitle>Update Available</DAlertTitle>
+                    <DAlertDescription>
+                        A new software update is available. The update includes bug fixes and performance improvements.
+                    </DAlertDescription>
+                </DAlert>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <pre class="text-sm bg-muted p-4 rounded-lg overflow-x-auto"><code>&lt;DAlert&gt;
+    &lt;DAlertTitle&gt;Update Available&lt;/DAlertTitle&gt;
+    &lt;DAlertDescription&gt;
+        A new software update is available.
+    &lt;/DAlertDescription&gt;
+&lt;/DAlert&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </section>
+
+    <!-- Usage Section -->
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Usage</h2>
+            <p class="text-sm text-muted-foreground">
+                Import the Alert components in your Razor file
+            </p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <pre class="text-sm bg-muted p-4 rounded-lg overflow-x-auto"><code>@@using DotnetUI.Components
+
+&lt;DAlert&gt;
+    &lt;DAlertTitle&gt;Title&lt;/DAlertTitle&gt;
+    &lt;DAlertDescription&gt;
+        Description content goes here.
+    &lt;/DAlertDescription&gt;
+&lt;/DAlert&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </section>
+
+    <!-- Components Section -->
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Components</h2>
+            <p class="text-sm text-muted-foreground">
+                The Alert is composed of multiple sub-components
+            </p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <code class="text-sm font-semibold">DAlert</code>
+                        <p class="text-sm text-muted-foreground">The main container component for the alert</p>
+                    </div>
+                    <DSeparator />
+                    <div class="space-y-2">
+                        <code class="text-sm font-semibold">DAlertTitle</code>
+                        <p class="text-sm text-muted-foreground">The title component for the alert heading</p>
+                    </div>
+                    <DSeparator />
+                    <div class="space-y-2">
+                        <code class="text-sm font-semibold">DAlertDescription</code>
+                        <p class="text-sm text-muted-foreground">The description component for alert content</p>
+                    </div>
+                </div>
+            </DCardContent>
+        </DCard>
+    </section>
+
+    <!-- Props Section -->
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Props</h2>
+            <p class="text-sm text-muted-foreground">
+                Available properties for the DAlert component
+            </p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="relative w-full overflow-auto">
+                    <table class="w-full caption-bottom text-sm">
+                        <thead class="border-b">
+                            <tr class="border-b transition-colors hover:bg-muted/50">
+                                <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Prop</th>
+                                <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Type</th>
+                                <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Default</th>
+                                <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody class="[&_tr:last-child]:border-0">
+                            <tr class="border-b transition-colors hover:bg-muted/50">
+                                <td class="p-4 align-middle">
+                                    <code class="text-xs">Variant</code>
+                                </td>
+                                <td class="p-4 align-middle">
+                                    <code class="text-xs">DAlertVariant</code>
+                                </td>
+                                <td class="p-4 align-middle">
+                                    <code class="text-xs">Default</code>
+                                </td>
+                                <td class="p-4 align-middle text-muted-foreground">
+                                    The visual style variant of the alert
+                                </td>
+                            </tr>
+                            <tr class="border-b transition-colors hover:bg-muted/50">
+                                <td class="p-4 align-middle">
+                                    <code class="text-xs">Class</code>
+                                </td>
+                                <td class="p-4 align-middle">
+                                    <code class="text-xs">string</code>
+                                </td>
+                                <td class="p-4 align-middle">
+                                    <code class="text-xs">null</code>
+                                </td>
+                                <td class="p-4 align-middle text-muted-foreground">
+                                    Additional CSS classes to apply
+                                </td>
+                            </tr>
+                            <tr class="border-b transition-colors hover:bg-muted/50">
+                                <td class="p-4 align-middle">
+                                    <code class="text-xs">Style</code>
+                                </td>
+                                <td class="p-4 align-middle">
+                                    <code class="text-xs">string</code>
+                                </td>
+                                <td class="p-4 align-middle">
+                                    <code class="text-xs">null</code>
+                                </td>
+                                <td class="p-4 align-middle text-muted-foreground">
+                                    Inline styles to apply to the component
+                                </td>
+                            </tr>
+                            <tr class="transition-colors hover:bg-muted/50">
+                                <td class="p-4 align-middle">
+                                    <code class="text-xs">ChildContent</code>
+                                </td>
+                                <td class="p-4 align-middle">
+                                    <code class="text-xs">RenderFragment</code>
+                                </td>
+                                <td class="p-4 align-middle">
+                                    <code class="text-xs">null</code>
+                                </td>
+                                <td class="p-4 align-middle text-muted-foreground">
+                                    The content to display inside the alert
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+    </section>
+
+    <!-- Variants Section -->
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Variants</h2>
+            <p class="text-sm text-muted-foreground">
+                Available variant values for the Variant property
+            </p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="relative w-full overflow-auto">
+                    <table class="w-full caption-bottom text-sm">
+                        <thead class="border-b">
+                            <tr class="border-b transition-colors hover:bg-muted/50">
+                                <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Value</th>
+                                <th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody class="[&_tr:last-child]:border-0">
+                            <tr class="border-b transition-colors hover:bg-muted/50">
+                                <td class="p-4 align-middle">
+                                    <code class="text-xs">DAlertVariant.Default</code>
+                                </td>
+                                <td class="p-4 align-middle text-muted-foreground">
+                                    Default style for general informational messages
+                                </td>
+                            </tr>
+                            <tr class="transition-colors hover:bg-muted/50">
+                                <td class="p-4 align-middle">
+                                    <code class="text-xs">DAlertVariant.Destructive</code>
+                                </td>
+                                <td class="p-4 align-middle text-muted-foreground">
+                                    Red style for errors or critical warnings
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+    </section>
+
+    <!-- Examples Section -->
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Examples</h2>
+            <p class="text-sm text-muted-foreground">
+                Common use cases and patterns
+            </p>
+        </div>
+
+        <div class="space-y-4">
+            <h3 class="text-lg font-semibold">With Action Button</h3>
+            <DCard>
+                <DCardContent class="pt-6">
+                    <DAlert>
+                        <LuBell class="h-4 w-4" />
+                        <DAlertTitle>New Notification</DAlertTitle>
+                        <DAlertDescription class="space-y-3">
+                            <p>You have 3 unread messages waiting for your attention.</p>
+                            <DButton SizeVariant="DButtonSizeVariant.Small">View Messages</DButton>
+                        </DAlertDescription>
+                    </DAlert>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardContent class="pt-6">
+                    <pre class="text-sm bg-muted p-4 rounded-lg overflow-x-auto"><code>&lt;DAlert&gt;
+    &lt;LuBell class="h-4 w-4" /&gt;
+    &lt;DAlertTitle&gt;New Notification&lt;/DAlertTitle&gt;
+    &lt;DAlertDescription class="space-y-3"&gt;
+        &lt;p&gt;You have 3 unread messages.&lt;/p&gt;
+        &lt;DButton SizeVariant="DButtonSizeVariant.Small"&gt;
+            View Messages
+        &lt;/DButton&gt;
+    &lt;/DAlertDescription&gt;
+&lt;/DAlert&gt;</code></pre>
+                </DCardContent>
+            </DCard>
+        </div>
+
+        <div class="space-y-4">
+            <h3 class="text-lg font-semibold">With Multiple Paragraphs</h3>
+            <DCard>
+                <DCardContent class="pt-6">
+                    <DAlert>
+                        <LuBookOpen class="h-4 w-4" />
+                        <DAlertTitle>Documentation Update</DAlertTitle>
+                        <DAlertDescription>
+                            <p>We've updated our documentation to include more examples and best practices.</p>
+                            <p>Check out the new guides to learn about advanced features and optimization techniques.</p>
+                        </DAlertDescription>
+                    </DAlert>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardContent class="pt-6">
+                    <pre class="text-sm bg-muted p-4 rounded-lg overflow-x-auto"><code>&lt;DAlert&gt;
+    &lt;LuBookOpen class="h-4 w-4" /&gt;
+    &lt;DAlertTitle&gt;Documentation Update&lt;/DAlertTitle&gt;
+    &lt;DAlertDescription&gt;
+        &lt;p&gt;We've updated our documentation.&lt;/p&gt;
+        &lt;p&gt;Check out the new guides.&lt;/p&gt;
+    &lt;/DAlertDescription&gt;
+&lt;/DAlert&gt;</code></pre>
+                </DCardContent>
+            </DCard>
+        </div>
+    </section>
+</div>

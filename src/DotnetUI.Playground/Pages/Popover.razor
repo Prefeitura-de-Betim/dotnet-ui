@@ -1,0 +1,768 @@
+@page "/popover"
+
+<PageTitle>Popover - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Popover</h1>
+        <p class="text-xl text-muted-foreground">
+            Displays rich content in a portal, triggered by a button click or hover.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-8">
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Basic Popover</h2>
+                <p class="text-sm text-muted-foreground">
+                    A simple popover that appears when clicking the trigger button.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="flex justify-center">
+                        <DPopover @bind-Open="basicOpen">
+                            <DPopoverTrigger>
+                                <DButton Variant="DButtonVariant.Outline">Open popover</DButton>
+                            </DPopoverTrigger>
+                            <DPopoverContent>
+                                <div class="space-y-2">
+                                    <h4 class="font-medium leading-none">Dimensions</h4>
+                                    <p class="text-sm text-muted-foreground">
+                                        Set the dimensions for the layer.
+                                    </p>
+                                </div>
+                            </DPopoverContent>
+                        </DPopover>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Popover with Form</h2>
+                <p class="text-sm text-muted-foreground">
+                    A popover containing form inputs for user interaction.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="flex justify-center">
+                        <DPopover @bind-Open="formOpen">
+                            <DPopoverTrigger>
+                                <DButton>
+                                    <LuSettings class="mr-2 h-4 w-4" />
+                                    Settings
+                                </DButton>
+                            </DPopoverTrigger>
+                            <DPopoverContent>
+                                <div class="grid gap-4">
+                                    <div class="space-y-2">
+                                        <h4 class="font-medium leading-none">Dimensions</h4>
+                                        <p class="text-sm text-muted-foreground">
+                                            Set the dimensions for the layer.
+                                        </p>
+                                    </div>
+                                    <div class="grid gap-2">
+                                        <div class="grid grid-cols-3 items-center gap-4">
+                                            <DLabel For="width">Width</DLabel>
+                                            <DInput Id="width" Value="100%" Class="col-span-2 h-8" />
+                                        </div>
+                                        <div class="grid grid-cols-3 items-center gap-4">
+                                            <DLabel For="maxWidth">Max. width</DLabel>
+                                            <DInput Id="maxWidth" Value="300px" Class="col-span-2 h-8" />
+                                        </div>
+                                        <div class="grid grid-cols-3 items-center gap-4">
+                                            <DLabel For="height">Height</DLabel>
+                                            <DInput Id="height" Value="25px" Class="col-span-2 h-8" />
+                                        </div>
+                                        <div class="grid grid-cols-3 items-center gap-4">
+                                            <DLabel For="maxHeight">Max. height</DLabel>
+                                            <DInput Id="maxHeight" Value="none" Class="col-span-2 h-8" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </DPopoverContent>
+                        </DPopover>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Advanced Form Popover</h2>
+                <p class="text-sm text-muted-foreground">
+                    A more complex form with multiple field types and validation.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="flex justify-center">
+                        <DPopover @bind-Open="advancedFormOpen">
+                            <DPopoverTrigger>
+                                <DButton Variant="DButtonVariant.Outline">
+                                    <LuPlus class="mr-2 h-4 w-4" />
+                                    Add Task
+                                </DButton>
+                            </DPopoverTrigger>
+                            <DPopoverContent Class="w-80">
+                                <div class="grid gap-4">
+                                    <div class="space-y-2">
+                                        <h4 class="font-medium leading-none">Create Task</h4>
+                                        <p class="text-sm text-muted-foreground">
+                                            Add a new task to your project.
+                                        </p>
+                                    </div>
+                                    <div class="grid gap-3">
+                                        <div class="grid gap-2">
+                                            <DLabel For="task-name">Task name</DLabel>
+                                            <DInput Id="task-name" Placeholder="Enter task name..." Class="h-8" />
+                                        </div>
+                                        <div class="grid gap-2">
+                                            <DLabel For="description">Description</DLabel>
+                                            <DTextarea Id="description" Placeholder="Add description..." Class="h-20 resize-none" />
+                                        </div>
+                                        <div class="grid gap-2">
+                                            <DLabel For="priority">Priority</DLabel>
+                                            <DInput Id="priority" Placeholder="High, Medium, Low" Class="h-8" />
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <DCheckbox @bind-Checked="@addReminder" />
+                                            <DLabel>Add reminder</DLabel>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <DButton Class="flex-1" @onclick="() => advancedFormOpen = false">
+                                            Create Task
+                                        </DButton>
+                                    </div>
+                                </div>
+                            </DPopoverContent>
+                        </DPopover>
+                    </div>
+                    @if (addReminder)
+                    {
+                        <p class="text-sm text-muted-foreground text-center mt-4">
+                            Reminder enabled
+                        </p>
+                    }
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Custom Positioning</h2>
+                <p class="text-sm text-muted-foreground">
+                    Control the popover position using custom CSS classes.
+                </p>
+            </div>
+            <DCard class="w-full">
+                <DCardContent class="pt-6">
+                    <div class="grid grid-cols-3 gap-8 p-8">
+                        <div class="flex justify-center items-center">
+                            <DPopover @bind-Open="topLeftOpen">
+                                <DPopoverTrigger>
+                                    <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small">
+                                        Top Left
+                                    </DButton>
+                                </DPopoverTrigger>
+                                <DPopoverContent Class="!left-0 !right-auto">
+                                    <div class="space-y-2">
+                                        <h4 class="font-medium text-sm">Top Left Position</h4>
+                                        <p class="text-sm text-muted-foreground">
+                                            Aligned to the left edge.
+                                        </p>
+                                    </div>
+                                </DPopoverContent>
+                            </DPopover>
+                        </div>
+
+                        <div class="flex justify-center items-center">
+                            <DPopover @bind-Open="topCenterOpen">
+                                <DPopoverTrigger>
+                                    <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small">
+                                        Top Center
+                                    </DButton>
+                                </DPopoverTrigger>
+                                <DPopoverContent Class="!left-1/2 !-translate-x-1/2">
+                                    <div class="space-y-2">
+                                        <h4 class="font-medium text-sm">Top Center Position</h4>
+                                        <p class="text-sm text-muted-foreground">
+                                            Centered horizontally.
+                                        </p>
+                                    </div>
+                                </DPopoverContent>
+                            </DPopover>
+                        </div>
+
+                        <div class="flex justify-center items-center">
+                            <DPopover @bind-Open="topRightOpen">
+                                <DPopoverTrigger>
+                                    <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small">
+                                        Top Right
+                                    </DButton>
+                                </DPopoverTrigger>
+                                <DPopoverContent Class="!left-auto !right-0">
+                                    <div class="space-y-2">
+                                        <h4 class="font-medium text-sm">Top Right Position</h4>
+                                        <p class="text-sm text-muted-foreground">
+                                            Aligned to the right edge.
+                                        </p>
+                                    </div>
+                                </DPopoverContent>
+                            </DPopover>
+                        </div>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Inline Popovers</h2>
+                <p class="text-sm text-muted-foreground">
+                    Use popovers inline with text content for contextual information.
+                </p>
+            </div>
+            <DCard class="w-full max-w-2xl">
+                <DCardContent class="pt-6">
+                    <div class="space-y-4">
+                        <p class="text-sm leading-relaxed">
+                            Blazor is a
+                            <DPopover @bind-Open="inlineOpen1">
+                                <DPopoverTrigger>
+                                    <span class="font-medium text-primary underline decoration-dotted cursor-pointer">modern web framework</span>
+                                </DPopoverTrigger>
+                                <DPopoverContent>
+                                    <div class="space-y-2">
+                                        <h4 class="font-medium text-sm">Web Framework</h4>
+                                        <p class="text-sm text-muted-foreground">
+                                            A framework for building interactive web UIs using C# instead of JavaScript.
+                                        </p>
+                                    </div>
+                                </DPopoverContent>
+                            </DPopover>
+                            that lets you build interactive web UIs using C#. You can create
+                            <DPopover @bind-Open="inlineOpen2">
+                                <DPopoverTrigger>
+                                    <span class="font-medium text-primary underline decoration-dotted cursor-pointer">reusable components</span>
+                                </DPopoverTrigger>
+                                <DPopoverContent>
+                                    <div class="space-y-2">
+                                        <h4 class="font-medium text-sm">Reusable Components</h4>
+                                        <p class="text-sm text-muted-foreground">
+                                            Self-contained UI elements that can be shared across pages and applications.
+                                        </p>
+                                        <div class="flex gap-2 pt-1">
+                                            <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">Razor</DBadge>
+                                            <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">C#</DBadge>
+                                        </div>
+                                    </div>
+                                </DPopoverContent>
+                            </DPopover>
+                            that work seamlessly together.
+                        </p>
+
+                        <p class="text-sm leading-relaxed">
+                            DotnetUI is a
+                            <DPopover @bind-Open="inlineOpen3">
+                                <DPopoverTrigger>
+                                    <span class="font-medium text-primary underline decoration-dotted cursor-pointer">component library</span>
+                                </DPopoverTrigger>
+                                <DPopoverContent>
+                                    <div class="space-y-2">
+                                        <div class="flex items-center gap-2">
+                                            <LuPackage class="h-4 w-4 text-primary" />
+                                            <h4 class="font-medium text-sm">Component Library</h4>
+                                        </div>
+                                        <p class="text-sm text-muted-foreground">
+                                            A collection of pre-built, customizable UI components inspired by shadcn/ui.
+                                        </p>
+                                        <div class="flex items-center gap-2 pt-1 text-xs text-muted-foreground">
+                                            <LuCheckCircle class="h-3 w-3" />
+                                            <span>Accessible</span>
+                                        </div>
+                                        <div class="flex items-center gap-2 text-xs text-muted-foreground">
+                                            <LuCheckCircle class="h-3 w-3" />
+                                            <span>Customizable</span>
+                                        </div>
+                                    </div>
+                                </DPopoverContent>
+                            </DPopover>
+                            that provides beautifully designed components for your Blazor applications.
+                        </p>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Action Popover</h2>
+                <p class="text-sm text-muted-foreground">
+                    Popover with action buttons for user confirmation.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="flex justify-center">
+                        <DPopover @bind-Open="actionOpen">
+                            <DPopoverTrigger>
+                                <DButton Variant="DButtonVariant.Destructive">
+                                    <LuTrash2 class="mr-2 h-4 w-4" />
+                                    Delete Item
+                                </DButton>
+                            </DPopoverTrigger>
+                            <DPopoverContent>
+                                <div class="grid gap-4">
+                                    <div class="space-y-2">
+                                        <div class="flex items-center gap-2">
+                                            <LuAlertTriangle class="h-4 w-4 text-destructive" />
+                                            <h4 class="font-medium leading-none">Confirm deletion</h4>
+                                        </div>
+                                        <p class="text-sm text-muted-foreground">
+                                            This action cannot be undone. Are you sure you want to delete this item?
+                                        </p>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small"
+                                                 Class="flex-1" @onclick="() => actionOpen = false">
+                                            Cancel
+                                        </DButton>
+                                        <DButton Variant="DButtonVariant.Destructive" SizeVariant="DButtonSizeVariant.Small"
+                                                 Class="flex-1" @onclick="HandleDelete">
+                                            Delete
+                                        </DButton>
+                                    </div>
+                                </div>
+                            </DPopoverContent>
+                        </DPopover>
+                    </div>
+                    @if (!string.IsNullOrEmpty(deleteMessage))
+                    {
+                        <p class="text-sm text-muted-foreground text-center mt-4">
+                            @deleteMessage
+                        </p>
+                    }
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Information Popover</h2>
+                <p class="text-sm text-muted-foreground">
+                    Display additional information or help content in a popover.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <DLabel For="api-key">API Key</DLabel>
+                                <DPopover @bind-Open="infoOpen1">
+                                    <DPopoverTrigger>
+                                        <div class="cursor-pointer">
+                                            <LuInfo class="h-4 w-4 text-muted-foreground hover:text-foreground transition-colors" />
+                                        </div>
+                                    </DPopoverTrigger>
+                                    <DPopoverContent>
+                                        <div class="space-y-2">
+                                            <h4 class="font-medium text-sm">About API Keys</h4>
+                                            <p class="text-sm text-muted-foreground">
+                                                Your API key is used to authenticate requests. Keep it secure and never share it publicly.
+                                            </p>
+                                            <div class="flex items-center gap-2 pt-2">
+                                                <LuShield class="h-3 w-3 text-green-600" />
+                                                <span class="text-xs text-muted-foreground">Encrypted and secure</span>
+                                            </div>
+                                        </div>
+                                    </DPopoverContent>
+                                </DPopover>
+                            </div>
+                        </div>
+                        <DInput Id="api-key" Type="password" Placeholder="Enter your API key" />
+
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <DLabel For="webhook-url">Webhook URL</DLabel>
+                                <DPopover @bind-Open="infoOpen2">
+                                    <DPopoverTrigger>
+                                        <div class="cursor-pointer">
+                                            <LuHelpCircle class="h-4 w-4 text-muted-foreground hover:text-foreground transition-colors" />
+                                        </div>
+                                    </DPopoverTrigger>
+                                    <DPopoverContent>
+                                        <div class="space-y-2">
+                                            <h4 class="font-medium text-sm">Webhook Configuration</h4>
+                                            <p class="text-sm text-muted-foreground">
+                                                Enter the URL where you want to receive event notifications.
+                                            </p>
+                                            <div class="bg-muted rounded p-2 mt-2">
+                                                <code class="text-xs">https://your-domain.com/webhook</code>
+                                            </div>
+                                        </div>
+                                    </DPopoverContent>
+                                </DPopover>
+                            </div>
+                        </div>
+                        <DInput Id="webhook-url" Type="url" Placeholder="https://example.com/webhook" />
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Rich Content Popover</h2>
+                <p class="text-sm text-muted-foreground">
+                    Popovers with rich content including images, lists, and formatted text.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="flex justify-center gap-4">
+                        <DPopover @bind-Open="richOpen1">
+                            <DPopoverTrigger>
+                                <DButton Variant="DButtonVariant.Outline">
+                                    <LuPackage class="mr-2 h-4 w-4" />
+                                    View Package
+                                </DButton>
+                            </DPopoverTrigger>
+                            <DPopoverContent Class="w-80">
+                                <div class="space-y-3">
+                                    <div class="flex items-start gap-3">
+                                        <div class="h-12 w-12 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center flex-shrink-0">
+                                            <LuPackage class="h-6 w-6 text-white" />
+                                        </div>
+                                        <div class="space-y-1 flex-1">
+                                            <h4 class="font-semibold text-sm">DotnetUI.Components</h4>
+                                            <p class="text-xs text-muted-foreground">Version 1.0.0</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-muted-foreground">
+                                        A modern Blazor component library with beautiful UI components.
+                                    </p>
+                                    <div class="space-y-2">
+                                        <p class="text-xs font-medium text-muted-foreground">Features:</p>
+                                        <ul class="text-sm space-y-1">
+                                            <li class="flex items-center gap-2">
+                                                <LuCheck class="h-3 w-3 text-green-600" />
+                                                <span class="text-sm">50+ Components</span>
+                                            </li>
+                                            <li class="flex items-center gap-2">
+                                                <LuCheck class="h-3 w-3 text-green-600" />
+                                                <span class="text-sm">Fully Customizable</span>
+                                            </li>
+                                            <li class="flex items-center gap-2">
+                                                <LuCheck class="h-3 w-3 text-green-600" />
+                                                <span class="text-sm">TypeScript Support</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="flex gap-2 pt-2">
+                                        <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">Blazor</DBadge>
+                                        <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">UI</DBadge>
+                                        <DBadge class="text-xs">Popular</DBadge>
+                                    </div>
+                                </div>
+                            </DPopoverContent>
+                        </DPopover>
+
+                        <DPopover @bind-Open="richOpen2">
+                            <DPopoverTrigger>
+                                <DButton Variant="DButtonVariant.Outline">
+                                    <LuUser class="mr-2 h-4 w-4" />
+                                    View Profile
+                                </DButton>
+                            </DPopoverTrigger>
+                            <DPopoverContent Class="w-80">
+                                <div class="space-y-3">
+                                    <div class="flex items-start gap-3">
+                                        <div class="h-12 w-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0">
+                                            <span class="text-sm font-semibold text-white">JD</span>
+                                        </div>
+                                        <div class="space-y-1 flex-1">
+                                            <h4 class="font-semibold text-sm">Jane Developer</h4>
+                                            <p class="text-xs text-muted-foreground">@@janedeveloper</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm">
+                                        Full-stack developer passionate about building beautiful web applications with Blazor.
+                                    </p>
+                                    <div class="flex gap-4 text-sm">
+                                        <div>
+                                            <span class="font-semibold">142</span>
+                                            <span class="text-muted-foreground ml-1">Following</span>
+                                        </div>
+                                        <div>
+                                            <span class="font-semibold">2.4k</span>
+                                            <span class="text-muted-foreground ml-1">Followers</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs text-muted-foreground">
+                                        <LuMapPin class="h-3 w-3" />
+                                        <span>San Francisco, CA</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs text-muted-foreground">
+                                        <LuCalendar class="h-3 w-3" />
+                                        <span>Joined March 2024</span>
+                                    </div>
+                                </div>
+                            </DPopoverContent>
+                        </DPopover>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Programmatic Control</h2>
+                <p class="text-sm text-muted-foreground">
+                    Control popover visibility programmatically using the Open parameter.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="space-y-4">
+                        <div class="flex gap-2 justify-center">
+                            <DButton Variant="DButtonVariant.Outline" @onclick="() => programmaticOpen = true">
+                                Open Popover
+                            </DButton>
+                            <DButton Variant="DButtonVariant.Outline" @onclick="() => programmaticOpen = false"
+                                     Disabled="@(!programmaticOpen)">
+                                Close Popover
+                            </DButton>
+                        </div>
+                        <div class="flex justify-center">
+                            <DPopover @bind-Open="programmaticOpen">
+                                <DPopoverTrigger>
+                                    <DButton Variant="DButtonVariant.Secondary">
+                                        Toggle Programmatically
+                                    </DButton>
+                                </DPopoverTrigger>
+                                <DPopoverContent>
+                                    <div class="space-y-2">
+                                        <h4 class="font-medium text-sm">Controlled Popover</h4>
+                                        <p class="text-sm text-muted-foreground">
+                                            This popover can be opened and closed through code using the @@bind-Open parameter.
+                                        </p>
+                                        <div class="pt-2">
+                                            <DButton SizeVariant="DButtonSizeVariant.Small" Class="w-full"
+                                                     @onclick="() => programmaticOpen = false">
+                                                Close
+                                            </DButton>
+                                        </div>
+                                    </div>
+                                </DPopoverContent>
+                            </DPopover>
+                        </div>
+                        <p class="text-sm text-muted-foreground text-center">
+                            Popover state: <span class="font-medium">@(programmaticOpen ? "Open" : "Closed")</span>
+                        </p>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Quick Actions Menu</h2>
+                <p class="text-sm text-muted-foreground">
+                    Use popovers as lightweight action menus with icons and descriptions.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="flex justify-center">
+                        <DPopover @bind-Open="actionsMenuOpen">
+                            <DPopoverTrigger>
+                                <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Icon">
+                                    <LuMoreHorizontal class="h-4 w-4" />
+                                </DButton>
+                            </DPopoverTrigger>
+                            <DPopoverContent Class="w-56">
+                                <div class="space-y-1">
+                                    <div class="px-2 py-1.5 cursor-pointer hover:bg-accent rounded-sm transition-colors"
+                                         @onclick='() => HandleQuickAction("Edit")'>
+                                        <div class="flex items-center gap-2">
+                                            <LuPencil class="h-4 w-4" />
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium">Edit</p>
+                                                <p class="text-xs text-muted-foreground">Make changes to this item</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="px-2 py-1.5 cursor-pointer hover:bg-accent rounded-sm transition-colors"
+                                         @onclick='() => HandleQuickAction("Share")'>
+                                        <div class="flex items-center gap-2">
+                                            <LuShare2 class="h-4 w-4" />
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium">Share</p>
+                                                <p class="text-xs text-muted-foreground">Share with others</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="px-2 py-1.5 cursor-pointer hover:bg-accent rounded-sm transition-colors"
+                                         @onclick='() => HandleQuickAction("Download")'>
+                                        <div class="flex items-center gap-2">
+                                            <LuDownload class="h-4 w-4" />
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium">Download</p>
+                                                <p class="text-xs text-muted-foreground">Save to your device</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <DSeparator Class="my-1" />
+                                    <div class="px-2 py-1.5 cursor-pointer hover:bg-accent rounded-sm transition-colors"
+                                         @onclick='() => HandleQuickAction("Delete")'>
+                                        <div class="flex items-center gap-2">
+                                            <LuTrash2 class="h-4 w-4 text-destructive" />
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium text-destructive">Delete</p>
+                                                <p class="text-xs text-muted-foreground">Remove permanently</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </DPopoverContent>
+                        </DPopover>
+                    </div>
+                    @if (!string.IsNullOrEmpty(lastQuickAction))
+                    {
+                        <p class="text-sm text-muted-foreground text-center mt-4">
+                            Action: <span class="font-medium">@lastQuickAction</span>
+                        </p>
+                    }
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Color Picker Popover</h2>
+                <p class="text-sm text-muted-foreground">
+                    A practical example of using popover for a color picker interface.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="flex justify-center">
+                        <DPopover @bind-Open="colorPickerOpen">
+                            <DPopoverTrigger>
+                                <DButton Variant="DButtonVariant.Outline" Class="w-[200px] justify-start">
+                                    <div class="w-4 h-4 rounded mr-2" style="background-color: @selectedColor"></div>
+                                    @selectedColor
+                                </DButton>
+                            </DPopoverTrigger>
+                            <DPopoverContent Class="w-64">
+                                <div class="space-y-3">
+                                    <div class="space-y-2">
+                                        <h4 class="font-medium text-sm">Pick a color</h4>
+                                        <p class="text-xs text-muted-foreground">
+                                            Select a color for your theme.
+                                        </p>
+                                    </div>
+                                    <div class="grid grid-cols-5 gap-2">
+                                        @foreach (var color in colors)
+                                        {
+                                            <div class="w-10 h-10 rounded-md cursor-pointer border-2 transition-all hover:scale-110"
+                                                 style="background-color: @color; border-color: @(selectedColor == color ? "hsl(var(--primary))" : "transparent")"
+                                                 @onclick="() => SelectColor(color)">
+                                            </div>
+                                        }
+                                    </div>
+                                    <DSeparator />
+                                    <div class="space-y-2">
+                                        <DLabel For="custom-color">Custom color</DLabel>
+                                        <DInput Id="custom-color" @bind-Value="selectedColor" Placeholder="#000000" Class="h-8" />
+                                    </div>
+                                </div>
+                            </DPopoverContent>
+                        </DPopover>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+    </div>
+</div>
+
+@code {
+    private bool basicOpen = false;
+    private bool formOpen = false;
+    private bool advancedFormOpen = false;
+    private bool topLeftOpen = false;
+    private bool topCenterOpen = false;
+    private bool topRightOpen = false;
+    private bool inlineOpen1 = false;
+    private bool inlineOpen2 = false;
+    private bool inlineOpen3 = false;
+    private bool actionOpen = false;
+    private bool infoOpen1 = false;
+    private bool infoOpen2 = false;
+    private bool richOpen1 = false;
+    private bool richOpen2 = false;
+    private bool programmaticOpen = false;
+    private bool actionsMenuOpen = false;
+    private bool colorPickerOpen = false;
+
+    private bool addReminder = false;
+    private string deleteMessage = string.Empty;
+    private string lastQuickAction = string.Empty;
+
+    private string selectedColor = "#3b82f6";
+    private List<string> colors = new()
+    {
+        "#ef4444", "#f97316", "#f59e0b", "#eab308", "#84cc16",
+        "#22c55e", "#10b981", "#14b8a6", "#06b6d4", "#0ea5e9",
+        "#3b82f6", "#6366f1", "#8b5cf6", "#a855f7", "#d946ef",
+        "#ec4899", "#f43f5e", "#64748b", "#475569", "#1e293b"
+    };
+
+    private void HandleDelete()
+    {
+        deleteMessage = "Item deleted successfully!";
+        actionOpen = false;
+        StateHasChanged();
+    }
+
+    private void HandleQuickAction(string action)
+    {
+        lastQuickAction = action;
+        actionsMenuOpen = false;
+        StateHasChanged();
+    }
+
+    private void SelectColor(string color)
+    {
+        selectedColor = color;
+        StateHasChanged();
+    }
+}

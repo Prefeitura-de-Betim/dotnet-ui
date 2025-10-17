@@ -1,0 +1,10 @@
+@namespace DotnetUI.Components
+@inherits DContextMenuContentBase
+
+@if (ContextMenu?.Open == true)
+{
+    <div @attributes="AdditionalAttributes"
+         class="@ComputedClass">
+        @ChildContent
+    </div>
+}

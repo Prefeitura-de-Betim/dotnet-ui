@@ -1,0 +1,1200 @@
+@page "/data-table"
+
+<PageTitle>Data Table - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Data Table</h1>
+        <p class="text-xl text-muted-foreground">
+            Powerful data tables with sorting, filtering, and pagination capabilities.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <!-- Basic Table Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Basic Table</h2>
+            <p class="text-muted-foreground mb-4">A simple table displaying data with consistent styling.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Employee directory table</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DTable>
+                    <DTableHeader>
+                        <DTableRow>
+                            <DTableHead>Name</DTableHead>
+                            <DTableHead>Email</DTableHead>
+                            <DTableHead>Role</DTableHead>
+                            <DTableHead>Status</DTableHead>
+                        </DTableRow>
+                    </DTableHeader>
+                    <DTableBody>
+                        <DTableRow>
+                            <DTableCell class="font-medium">John Doe</DTableCell>
+                            <DTableCell>john.doe@example.com</DTableCell>
+                            <DTableCell>Software Engineer</DTableCell>
+                            <DTableCell>
+                                <DBadge Variant="DBadgeVariant.Default">Active</DBadge>
+                            </DTableCell>
+                        </DTableRow>
+                        <DTableRow>
+                            <DTableCell class="font-medium">Jane Smith</DTableCell>
+                            <DTableCell>jane.smith@example.com</DTableCell>
+                            <DTableCell>Product Manager</DTableCell>
+                            <DTableCell>
+                                <DBadge Variant="DBadgeVariant.Default">Active</DBadge>
+                            </DTableCell>
+                        </DTableRow>
+                        <DTableRow>
+                            <DTableCell class="font-medium">Bob Johnson</DTableCell>
+                            <DTableCell>bob.johnson@example.com</DTableCell>
+                            <DTableCell>Designer</DTableCell>
+                            <DTableCell>
+                                <DBadge Variant="DBadgeVariant.Secondary">Inactive</DBadge>
+                            </DTableCell>
+                        </DTableRow>
+                    </DTableBody>
+                </DTable>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>&lt;DTable&gt;
+    &lt;DTableHeader&gt;
+        &lt;DTableRow&gt;
+            &lt;DTableHead&gt;Name&lt;/DTableHead&gt;
+            &lt;DTableHead&gt;Email&lt;/DTableHead&gt;
+            &lt;DTableHead&gt;Role&lt;/DTableHead&gt;
+            &lt;DTableHead&gt;Status&lt;/DTableHead&gt;
+        &lt;/DTableRow&gt;
+    &lt;/DTableHeader&gt;
+    &lt;DTableBody&gt;
+        &lt;DTableRow&gt;
+            &lt;DTableCell class="font-medium"&gt;John Doe&lt;/DTableCell&gt;
+            &lt;DTableCell&gt;john.doe@@example.com&lt;/DTableCell&gt;
+            &lt;DTableCell&gt;Software Engineer&lt;/DTableCell&gt;
+            &lt;DTableCell&gt;
+                &lt;DBadge Variant="DBadgeVariant.Default"&gt;Active&lt;/DBadge&gt;
+            &lt;/DTableCell&gt;
+        &lt;/DTableRow&gt;
+    &lt;/DTableBody&gt;
+&lt;/DTable&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Sortable Table Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Sortable Table</h2>
+            <p class="text-muted-foreground mb-4">Click on column headers to sort data in ascending or descending order.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Product inventory with sortable columns</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DTable>
+                    <DTableHeader>
+                        <DTableRow>
+                            <DTableHead>
+                                <DButton Variant="DButtonVariant.Ghost" Class="h-8 -ml-3" OnClick="@(() => SortBy("name"))">
+                                    Product Name
+                                    @if (sortColumn == "name")
+                                    {
+                                        @if (sortAscending)
+                                        {
+                                            <LuArrowUp class="ml-2 h-4 w-4" />
+                                        }
+                                        else
+                                        {
+                                            <LuArrowDown class="ml-2 h-4 w-4" />
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <LuArrowUpDown class="ml-2 h-4 w-4" />
+                                    }
+                                </DButton>
+                            </DTableHead>
+                            <DTableHead>
+                                <DButton Variant="DButtonVariant.Ghost" Class="h-8 -ml-3" OnClick="@(() => SortBy("price"))">
+                                    Price
+                                    @if (sortColumn == "price")
+                                    {
+                                        @if (sortAscending)
+                                        {
+                                            <LuArrowUp class="ml-2 h-4 w-4" />
+                                        }
+                                        else
+                                        {
+                                            <LuArrowDown class="ml-2 h-4 w-4" />
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <LuArrowUpDown class="ml-2 h-4 w-4" />
+                                    }
+                                </DButton>
+                            </DTableHead>
+                            <DTableHead>
+                                <DButton Variant="DButtonVariant.Ghost" Class="h-8 -ml-3" OnClick="@(() => SortBy("stock"))">
+                                    Stock
+                                    @if (sortColumn == "stock")
+                                    {
+                                        @if (sortAscending)
+                                        {
+                                            <LuArrowUp class="ml-2 h-4 w-4" />
+                                        }
+                                        else
+                                        {
+                                            <LuArrowDown class="ml-2 h-4 w-4" />
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <LuArrowUpDown class="ml-2 h-4 w-4" />
+                                    }
+                                </DButton>
+                            </DTableHead>
+                        </DTableRow>
+                    </DTableHeader>
+                    <DTableBody>
+                        @foreach (var product in sortedProducts)
+                        {
+                            <DTableRow>
+                                <DTableCell class="font-medium">@product.Name</DTableCell>
+                                <DTableCell>$@product.Price.ToString("F2")</DTableCell>
+                                <DTableCell>@product.Stock</DTableCell>
+                            </DTableRow>
+                        }
+                    </DTableBody>
+                </DTable>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>@@code {
+    private string sortColumn = "name";
+    private bool sortAscending = true;
+    private List&lt;Product&gt; products = new() { /* ... */ };
+
+    private IEnumerable&lt;Product&gt; sortedProducts => sortColumn switch
+    {
+        "name" => sortAscending
+            ? products.OrderBy(p => p.Name)
+            : products.OrderByDescending(p => p.Name),
+        "price" => sortAscending
+            ? products.OrderBy(p => p.Price)
+            : products.OrderByDescending(p => p.Price),
+        "stock" => sortAscending
+            ? products.OrderBy(p => p.Stock)
+            : products.OrderByDescending(p => p.Stock),
+        _ => products
+    };
+
+    private void SortBy(string column)
+    {
+        if (sortColumn == column)
+            sortAscending = !sortAscending;
+        else
+        {
+            sortColumn = column;
+            sortAscending = true;
+        }
+    }
+}
+
+&lt;DTableHead&gt;
+    &lt;DButton Variant="DButtonVariant.Ghost" Class="h-8 -ml-3"
+             OnClick="@@(() => SortBy("name"))"&gt;
+        Product Name
+        @@if (sortColumn == "name")
+        {
+            @@if (sortAscending)
+            {
+                &lt;LuArrowUp class="ml-2 h-4 w-4" /&gt;
+            }
+            else
+            {
+                &lt;LuArrowDown class="ml-2 h-4 w-4" /&gt;
+            }
+        }
+        else
+        {
+            &lt;LuArrowUpDown class="ml-2 h-4 w-4" /&gt;
+        }
+    &lt;/DButton&gt;
+&lt;/DTableHead&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Filterable Table Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Filterable Table</h2>
+            <p class="text-muted-foreground mb-4">Filter table data using search input or select filters.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Customer list with search and filter capabilities</DCardDescription>
+            </DCardHeader>
+            <DCardContent class="space-y-4">
+                <div class="flex items-center gap-4">
+                    <div class="flex-1">
+                        <DInput
+                            Placeholder="Search customers..."
+                            @bind-Value="searchQuery"
+                            @bind-Value:event="oninput"
+                            Class="max-w-sm" />
+                    </div>
+                    <DSelect @bind-Value="statusFilter">
+                        <DSelectTrigger Class="w-[180px]">
+                            <span>@(statusFilter == "all" ? "All Statuses" : statusFilter)</span>
+                        </DSelectTrigger>
+                        <DSelectContent>
+                            <DSelectItem Value="all">All Statuses</DSelectItem>
+                            <DSelectItem Value="Active">Active</DSelectItem>
+                            <DSelectItem Value="Pending">Pending</DSelectItem>
+                            <DSelectItem Value="Inactive">Inactive</DSelectItem>
+                        </DSelectContent>
+                    </DSelect>
+                </div>
+
+                <DTable>
+                    <DTableHeader>
+                        <DTableRow>
+                            <DTableHead>Customer</DTableHead>
+                            <DTableHead>Email</DTableHead>
+                            <DTableHead>Status</DTableHead>
+                            <DTableHead>Amount</DTableHead>
+                        </DTableRow>
+                    </DTableHeader>
+                    <DTableBody>
+                        @if (filteredCustomers.Any())
+                        {
+                            @foreach (var customer in filteredCustomers)
+                            {
+                                <DTableRow>
+                                    <DTableCell class="font-medium">@customer.Name</DTableCell>
+                                    <DTableCell>@customer.Email</DTableCell>
+                                    <DTableCell>
+                                        <DBadge Variant="@GetStatusVariant(customer.Status)">
+                                            @customer.Status
+                                        </DBadge>
+                                    </DTableCell>
+                                    <DTableCell>$@customer.Amount.ToString("F2")</DTableCell>
+                                </DTableRow>
+                            }
+                        }
+                        else
+                        {
+                            <DTableRow>
+                                <DTableCell colspan="4" class="text-center text-muted-foreground h-24">
+                                    No results found.
+                                </DTableCell>
+                            </DTableRow>
+                        }
+                    </DTableBody>
+                </DTable>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>@@code {
+    private string searchQuery = "";
+    private string statusFilter = "all";
+
+    private IEnumerable&lt;Customer&gt; filteredCustomers =>
+        customers.Where(c =>
+            (string.IsNullOrEmpty(searchQuery) ||
+             c.Name.Contains(searchQuery, StringComparison.OrdinalIgnoreCase) ||
+             c.Email.Contains(searchQuery, StringComparison.OrdinalIgnoreCase)) &&
+            (statusFilter == "all" || c.Status == statusFilter)
+        );
+}
+
+&lt;DInput
+    Placeholder="Search customers..."
+    @@bind-Value="searchQuery"
+    @@bind-Value:event="oninput" /&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Paginated Table Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Paginated Table</h2>
+            <p class="text-muted-foreground mb-4">Display large datasets with pagination controls.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Order history with pagination</DCardDescription>
+            </DCardHeader>
+            <DCardContent class="space-y-4">
+                <DTable>
+                    <DTableHeader>
+                        <DTableRow>
+                            <DTableHead>Order ID</DTableHead>
+                            <DTableHead>Customer</DTableHead>
+                            <DTableHead>Date</DTableHead>
+                            <DTableHead>Amount</DTableHead>
+                            <DTableHead>Status</DTableHead>
+                        </DTableRow>
+                    </DTableHeader>
+                    <DTableBody>
+                        @foreach (var order in paginatedOrders)
+                        {
+                            <DTableRow>
+                                <DTableCell class="font-medium">#@order.Id</DTableCell>
+                                <DTableCell>@order.Customer</DTableCell>
+                                <DTableCell>@order.Date.ToString("MMM dd, yyyy")</DTableCell>
+                                <DTableCell>$@order.Amount.ToString("F2")</DTableCell>
+                                <DTableCell>
+                                    <DBadge Variant="@GetOrderStatusVariant(order.Status)">
+                                        @order.Status
+                                    </DBadge>
+                                </DTableCell>
+                            </DTableRow>
+                        }
+                    </DTableBody>
+                </DTable>
+
+                <div class="flex items-center justify-between">
+                    <div class="text-sm text-muted-foreground">
+                        Showing @(((currentPage - 1) * pageSize) + 1) to @Math.Min(currentPage * pageSize, orders.Count) of @orders.Count entries
+                    </div>
+                    <DPagination>
+                        <DPaginationContent>
+                            <DPaginationItem>
+                                <DPaginationPrevious OnClick="@PreviousPage" Disabled="@(currentPage == 1)" />
+                            </DPaginationItem>
+
+                            @for (int i = 1; i <= totalPages; i++)
+                            {
+                                var pageNum = i;
+                                <DPaginationItem>
+                                    <DPaginationLink OnClick="@(() => GoToPage(pageNum))" IsActive="@(currentPage == pageNum)">
+                                        @pageNum
+                                    </DPaginationLink>
+                                </DPaginationItem>
+                            }
+
+                            <DPaginationItem>
+                                <DPaginationNext OnClick="@NextPage" Disabled="@(currentPage == totalPages)" />
+                            </DPaginationItem>
+                        </DPaginationContent>
+                    </DPagination>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>@@code {
+    private int currentPage = 1;
+    private int pageSize = 5;
+    private int totalPages => (int)Math.Ceiling(orders.Count / (double)pageSize);
+
+    private IEnumerable&lt;Order&gt; paginatedOrders =>
+        orders.Skip((currentPage - 1) * pageSize).Take(pageSize);
+
+    private void NextPage()
+    {
+        if (currentPage &lt; totalPages) currentPage++;
+    }
+
+    private void PreviousPage()
+    {
+        if (currentPage &gt; 1) currentPage--;
+    }
+
+    private void GoToPage(int page)
+    {
+        currentPage = page;
+    }
+}
+
+&lt;DPagination&gt;
+    &lt;DPaginationContent&gt;
+        &lt;DPaginationItem&gt;
+            &lt;DPaginationPrevious OnClick="@@PreviousPage"
+                                  Disabled="@@(currentPage == 1)" /&gt;
+        &lt;/DPaginationItem&gt;
+
+        @@for (int i = 1; i &lt;= totalPages; i++)
+        {
+            var pageNum = i;
+            &lt;DPaginationItem&gt;
+                &lt;DPaginationLink OnClick="@@(() => GoToPage(pageNum))"
+                                 IsActive="@@(currentPage == pageNum)"&gt;
+                    @@pageNum
+                &lt;/DPaginationLink&gt;
+            &lt;/DPaginationItem&gt;
+        }
+
+        &lt;DPaginationItem&gt;
+            &lt;DPaginationNext OnClick="@@NextPage"
+                              Disabled="@@(currentPage == totalPages)" /&gt;
+        &lt;/DPaginationItem&gt;
+    &lt;/DPaginationContent&gt;
+&lt;/DPagination&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Table with Actions Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Table with Actions</h2>
+            <p class="text-muted-foreground mb-4">Add action buttons or dropdown menus for row-level operations.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>User management table with actions</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DTable>
+                    <DTableHeader>
+                        <DTableRow>
+                            <DTableHead>User</DTableHead>
+                            <DTableHead>Email</DTableHead>
+                            <DTableHead>Role</DTableHead>
+                            <DTableHead class="text-right">Actions</DTableHead>
+                        </DTableRow>
+                    </DTableHeader>
+                    <DTableBody>
+                        @foreach (var user in users)
+                        {
+                            <DTableRow>
+                                <DTableCell class="font-medium">@user.Name</DTableCell>
+                                <DTableCell>@user.Email</DTableCell>
+                                <DTableCell>@user.Role</DTableCell>
+                                <DTableCell class="text-right">
+                                    <div class="flex justify-end gap-2">
+                                        <DButton Variant="DButtonVariant.Ghost"
+                                                 SizeVariant="DButtonSizeVariant.Icon"
+                                                 OnClick="@(() => EditUser(user.Id))">
+                                            <LuEdit class="h-4 w-4" />
+                                        </DButton>
+                                        <DButton Variant="DButtonVariant.Ghost"
+                                                 SizeVariant="DButtonSizeVariant.Icon"
+                                                 OnClick="@(() => DeleteUser(user.Id))">
+                                            <LuTrash2 class="h-4 w-4" />
+                                        </DButton>
+                                    </div>
+                                </DTableCell>
+                            </DTableRow>
+                        }
+                    </DTableBody>
+                </DTable>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>@@code {
+    private void EditUser(int userId)
+    {
+        // Handle edit action
+    }
+
+    private void DeleteUser(int userId)
+    {
+        // Handle delete action
+    }
+}
+
+&lt;DTableCell class="text-right"&gt;
+    &lt;div class="flex justify-end gap-2"&gt;
+        &lt;DButton Variant="DButtonVariant.Ghost"
+                 SizeVariant="DButtonSizeVariant.Icon"
+                 OnClick="@@(() => EditUser(user.Id))"&gt;
+            &lt;LuEdit class="h-4 w-4" /&gt;
+        &lt;/DButton&gt;
+        &lt;DButton Variant="DButtonVariant.Ghost"
+                 SizeVariant="DButtonSizeVariant.Icon"
+                 OnClick="@@(() => DeleteUser(user.Id))"&gt;
+            &lt;LuTrash2 class="h-4 w-4" /&gt;
+        &lt;/DButton&gt;
+    &lt;/div&gt;
+&lt;/DTableCell&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Complete Example: Advanced Data Table -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Complete Advanced Data Table</h2>
+            <p class="text-muted-foreground mb-4">A fully-featured data table combining sorting, filtering, pagination, and actions.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Invoice management system</DCardDescription>
+            </DCardHeader>
+            <DCardContent class="space-y-4">
+                <div class="flex items-center gap-4">
+                    <DInput
+                        Placeholder="Search invoices..."
+                        @bind-Value="invoiceSearch"
+                        @bind-Value:event="oninput"
+                        Class="max-w-sm" />
+                    <DSelect @bind-Value="invoiceStatusFilter">
+                        <DSelectTrigger Class="w-[180px]">
+                            <span>@(invoiceStatusFilter == "all" ? "All Statuses" : invoiceStatusFilter)</span>
+                        </DSelectTrigger>
+                        <DSelectContent>
+                            <DSelectItem Value="all">All Statuses</DSelectItem>
+                            <DSelectItem Value="Paid">Paid</DSelectItem>
+                            <DSelectItem Value="Pending">Pending</DSelectItem>
+                            <DSelectItem Value="Overdue">Overdue</DSelectItem>
+                        </DSelectContent>
+                    </DSelect>
+                </div>
+
+                <DTable>
+                    <DTableHeader>
+                        <DTableRow>
+                            <DTableHead>
+                                <DButton Variant="DButtonVariant.Ghost" Class="h-8 -ml-3" OnClick="@(() => SortInvoicesBy("id"))">
+                                    Invoice
+                                    @if (invoiceSortColumn == "id")
+                                    {
+                                        @if (invoiceSortAsc)
+                                        {
+                                            <LuArrowUp class="ml-2 h-4 w-4" />
+                                        }
+                                        else
+                                        {
+                                            <LuArrowDown class="ml-2 h-4 w-4" />
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <LuArrowUpDown class="ml-2 h-4 w-4" />
+                                    }
+                                </DButton>
+                            </DTableHead>
+                            <DTableHead>Customer</DTableHead>
+                            <DTableHead>
+                                <DButton Variant="DButtonVariant.Ghost" Class="h-8 -ml-3" OnClick="@(() => SortInvoicesBy("date"))">
+                                    Date
+                                    @if (invoiceSortColumn == "date")
+                                    {
+                                        @if (invoiceSortAsc)
+                                        {
+                                            <LuArrowUp class="ml-2 h-4 w-4" />
+                                        }
+                                        else
+                                        {
+                                            <LuArrowDown class="ml-2 h-4 w-4" />
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <LuArrowUpDown class="ml-2 h-4 w-4" />
+                                    }
+                                </DButton>
+                            </DTableHead>
+                            <DTableHead>
+                                <DButton Variant="DButtonVariant.Ghost" Class="h-8 -ml-3" OnClick="@(() => SortInvoicesBy("amount"))">
+                                    Amount
+                                    @if (invoiceSortColumn == "amount")
+                                    {
+                                        @if (invoiceSortAsc)
+                                        {
+                                            <LuArrowUp class="ml-2 h-4 w-4" />
+                                        }
+                                        else
+                                        {
+                                            <LuArrowDown class="ml-2 h-4 w-4" />
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <LuArrowUpDown class="ml-2 h-4 w-4" />
+                                    }
+                                </DButton>
+                            </DTableHead>
+                            <DTableHead>Status</DTableHead>
+                            <DTableHead class="text-right">Actions</DTableHead>
+                        </DTableRow>
+                    </DTableHeader>
+                    <DTableBody>
+                        @if (paginatedInvoices.Any())
+                        {
+                            @foreach (var invoice in paginatedInvoices)
+                            {
+                                <DTableRow>
+                                    <DTableCell class="font-medium">#@invoice.Id</DTableCell>
+                                    <DTableCell>@invoice.Customer</DTableCell>
+                                    <DTableCell>@invoice.Date.ToString("MMM dd, yyyy")</DTableCell>
+                                    <DTableCell>$@invoice.Amount.ToString("F2")</DTableCell>
+                                    <DTableCell>
+                                        <DBadge Variant="@GetInvoiceStatusVariant(invoice.Status)">
+                                            @invoice.Status
+                                        </DBadge>
+                                    </DTableCell>
+                                    <DTableCell class="text-right">
+                                        <div class="flex justify-end gap-2">
+                                            <DButton Variant="DButtonVariant.Ghost"
+                                                     SizeVariant="DButtonSizeVariant.Icon"
+                                                     OnClick="@(() => ViewInvoice(invoice.Id))">
+                                                <LuEye class="h-4 w-4" />
+                                            </DButton>
+                                            <DButton Variant="DButtonVariant.Ghost"
+                                                     SizeVariant="DButtonSizeVariant.Icon"
+                                                     OnClick="@(() => DownloadInvoice(invoice.Id))">
+                                                <LuDownload class="h-4 w-4" />
+                                            </DButton>
+                                        </div>
+                                    </DTableCell>
+                                </DTableRow>
+                            }
+                        }
+                        else
+                        {
+                            <DTableRow>
+                                <DTableCell colspan="6" class="text-center text-muted-foreground h-24">
+                                    No invoices found.
+                                </DTableCell>
+                            </DTableRow>
+                        }
+                    </DTableBody>
+                </DTable>
+
+                <div class="flex items-center justify-between">
+                    <div class="text-sm text-muted-foreground">
+                        Showing @(((invoiceCurrentPage - 1) * invoicePageSize) + 1) to @Math.Min(invoiceCurrentPage * invoicePageSize, filteredInvoices.Count()) of @filteredInvoices.Count() entries
+                    </div>
+                    <DPagination>
+                        <DPaginationContent>
+                            <DPaginationItem>
+                                <DPaginationPrevious OnClick="@PreviousInvoicePage" Disabled="@(invoiceCurrentPage == 1)" />
+                            </DPaginationItem>
+
+                            @for (int i = 1; i <= invoiceTotalPages; i++)
+                            {
+                                var pageNum = i;
+                                <DPaginationItem>
+                                    <DPaginationLink OnClick="@(() => GoToInvoicePage(pageNum))" IsActive="@(invoiceCurrentPage == pageNum)">
+                                        @pageNum
+                                    </DPaginationLink>
+                                </DPaginationItem>
+                            }
+
+                            <DPaginationItem>
+                                <DPaginationNext OnClick="@NextInvoicePage" Disabled="@(invoiceCurrentPage == invoiceTotalPages)" />
+                            </DPaginationItem>
+                        </DPaginationContent>
+                    </DPagination>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- API Reference -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">API Reference</h2>
+            <p class="text-muted-foreground mb-4">Component properties and their usage.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DTable</DCardTitle>
+                <DCardDescription>The root table container with responsive overflow</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Table content (header, body, footer)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DTableHeader</DCardTitle>
+                <DCardDescription>Table header container (thead)</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Header rows content</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DTableBody</DCardTitle>
+                <DCardDescription>Table body container (tbody)</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Body rows content</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DTableRow</DCardTitle>
+                <DCardDescription>Table row element (tr)</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Row cells content</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DTableHead</DCardTitle>
+                <DCardDescription>Table header cell (th)</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Header cell content</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DTableCell</DCardTitle>
+                <DCardDescription>Table data cell (td)</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Cell content</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    // Product sorting example
+    private record Product(string Name, decimal Price, int Stock);
+
+    private string sortColumn = "name";
+    private bool sortAscending = true;
+
+    private List<Product> products = new()
+    {
+        new("Wireless Mouse", 29.99m, 150),
+        new("Mechanical Keyboard", 89.99m, 75),
+        new("USB-C Cable", 12.99m, 300),
+        new("Monitor Stand", 45.99m, 50),
+        new("Laptop Sleeve", 24.99m, 120)
+    };
+
+    private IEnumerable<Product> sortedProducts => sortColumn switch
+    {
+        "name" => sortAscending ? products.OrderBy(p => p.Name) : products.OrderByDescending(p => p.Name),
+        "price" => sortAscending ? products.OrderBy(p => p.Price) : products.OrderByDescending(p => p.Price),
+        "stock" => sortAscending ? products.OrderBy(p => p.Stock) : products.OrderByDescending(p => p.Stock),
+        _ => products
+    };
+
+    private void SortBy(string column)
+    {
+        if (sortColumn == column)
+            sortAscending = !sortAscending;
+        else
+        {
+            sortColumn = column;
+            sortAscending = true;
+        }
+    }
+
+    // Customer filtering example
+    private record Customer(string Name, string Email, string Status, decimal Amount);
+
+    private string searchQuery = "";
+    private string statusFilter = "all";
+
+    private List<Customer> customers = new()
+    {
+        new("Alice Johnson", "alice@example.com", "Active", 1299.00m),
+        new("Bob Smith", "bob@example.com", "Pending", 549.99m),
+        new("Carol White", "carol@example.com", "Active", 2199.50m),
+        new("David Brown", "david@example.com", "Inactive", 0m),
+        new("Emma Davis", "emma@example.com", "Active", 899.99m),
+        new("Frank Wilson", "frank@example.com", "Pending", 349.00m)
+    };
+
+    private IEnumerable<Customer> filteredCustomers => customers.Where(c =>
+        (string.IsNullOrEmpty(searchQuery) ||
+         c.Name.Contains(searchQuery, StringComparison.OrdinalIgnoreCase) ||
+         c.Email.Contains(searchQuery, StringComparison.OrdinalIgnoreCase)) &&
+        (statusFilter == "all" || c.Status == statusFilter)
+    );
+
+    private DBadgeVariant GetStatusVariant(string status) => status switch
+    {
+        "Active" => DBadgeVariant.Default,
+        "Pending" => DBadgeVariant.Secondary,
+        "Inactive" => DBadgeVariant.Outline,
+        _ => DBadgeVariant.Default
+    };
+
+    // Order pagination example
+    private record Order(int Id, string Customer, DateTime Date, decimal Amount, string Status);
+
+    private int currentPage = 1;
+    private int pageSize = 5;
+
+    private List<Order> orders = new()
+    {
+        new(1001, "TechCorp Inc", new DateTime(2024, 1, 15), 5499.99m, "Paid"),
+        new(1002, "StartupXYZ", new DateTime(2024, 1, 18), 2199.50m, "Paid"),
+        new(1003, "Enterprise Ltd", new DateTime(2024, 1, 20), 8799.00m, "Pending"),
+        new(1004, "SmallBiz Co", new DateTime(2024, 1, 22), 1299.99m, "Paid"),
+        new(1005, "MegaCorp", new DateTime(2024, 1, 25), 15999.00m, "Paid"),
+        new(1006, "Local Shop", new DateTime(2024, 1, 28), 899.50m, "Overdue"),
+        new(1007, "Global Industries", new DateTime(2024, 2, 1), 12500.00m, "Pending"),
+        new(1008, "Digital Agency", new DateTime(2024, 2, 3), 3299.99m, "Paid"),
+        new(1009, "Tech Startup", new DateTime(2024, 2, 5), 1899.00m, "Paid"),
+        new(1010, "Enterprise Solutions", new DateTime(2024, 2, 8), 9999.99m, "Pending"),
+        new(1011, "Innovation Labs", new DateTime(2024, 2, 10), 4599.50m, "Paid"),
+        new(1012, "Creative Studio", new DateTime(2024, 2, 12), 2799.00m, "Overdue")
+    };
+
+    private int totalPages => (int)Math.Ceiling(orders.Count / (double)pageSize);
+
+    private IEnumerable<Order> paginatedOrders => orders
+        .Skip((currentPage - 1) * pageSize)
+        .Take(pageSize);
+
+    private void NextPage()
+    {
+        if (currentPage < totalPages) currentPage++;
+    }
+
+    private void PreviousPage()
+    {
+        if (currentPage > 1) currentPage--;
+    }
+
+    private void GoToPage(int page)
+    {
+        currentPage = page;
+    }
+
+    private DBadgeVariant GetOrderStatusVariant(string status) => status switch
+    {
+        "Paid" => DBadgeVariant.Default,
+        "Pending" => DBadgeVariant.Secondary,
+        "Overdue" => DBadgeVariant.Destructive,
+        _ => DBadgeVariant.Default
+    };
+
+    // User management example
+    private record User(int Id, string Name, string Email, string Role);
+
+    private List<User> users = new()
+    {
+        new(1, "John Doe", "john@example.com", "Admin"),
+        new(2, "Jane Smith", "jane@example.com", "Editor"),
+        new(3, "Bob Johnson", "bob@example.com", "Viewer")
+    };
+
+    private void EditUser(int userId)
+    {
+        // Handle edit
+    }
+
+    private void DeleteUser(int userId)
+    {
+        // Handle delete
+    }
+
+    // Advanced invoice example
+    private record Invoice(int Id, string Customer, DateTime Date, decimal Amount, string Status);
+
+    private string invoiceSearch = "";
+    private string invoiceStatusFilter = "all";
+    private string invoiceSortColumn = "id";
+    private bool invoiceSortAsc = true;
+    private int invoiceCurrentPage = 1;
+    private int invoicePageSize = 5;
+
+    private List<Invoice> invoices = new()
+    {
+        new(10001, "Acme Corporation", new DateTime(2024, 1, 15), 5499.99m, "Paid"),
+        new(10002, "Global Tech", new DateTime(2024, 1, 18), 2199.50m, "Paid"),
+        new(10003, "StartupXYZ", new DateTime(2024, 1, 20), 8799.00m, "Pending"),
+        new(10004, "Enterprise Inc", new DateTime(2024, 1, 22), 1299.99m, "Paid"),
+        new(10005, "Digital Solutions", new DateTime(2024, 1, 25), 15999.00m, "Paid"),
+        new(10006, "Local Business", new DateTime(2024, 1, 28), 899.50m, "Overdue"),
+        new(10007, "Tech Innovations", new DateTime(2024, 2, 1), 12500.00m, "Pending"),
+        new(10008, "Creative Agency", new DateTime(2024, 2, 3), 3299.99m, "Paid"),
+        new(10009, "Smart Systems", new DateTime(2024, 2, 5), 1899.00m, "Paid"),
+        new(10010, "Future Corp", new DateTime(2024, 2, 8), 9999.99m, "Pending"),
+        new(10011, "Innovation Hub", new DateTime(2024, 2, 10), 4599.50m, "Paid"),
+        new(10012, "Design Studio", new DateTime(2024, 2, 12), 2799.00m, "Overdue"),
+        new(10013, "Tech Partners", new DateTime(2024, 2, 15), 6799.00m, "Paid"),
+        new(10014, "NextGen Solutions", new DateTime(2024, 2, 18), 3599.50m, "Pending"),
+        new(10015, "Cloud Systems", new DateTime(2024, 2, 20), 11299.99m, "Paid")
+    };
+
+    private IEnumerable<Invoice> filteredInvoices
+    {
+        get
+        {
+            var filtered = invoices.Where(i =>
+                (string.IsNullOrEmpty(invoiceSearch) ||
+                 i.Customer.Contains(invoiceSearch, StringComparison.OrdinalIgnoreCase) ||
+                 i.Id.ToString().Contains(invoiceSearch)) &&
+                (invoiceStatusFilter == "all" || i.Status == invoiceStatusFilter)
+            );
+
+            return invoiceSortColumn switch
+            {
+                "id" => invoiceSortAsc ? filtered.OrderBy(i => i.Id) : filtered.OrderByDescending(i => i.Id),
+                "date" => invoiceSortAsc ? filtered.OrderBy(i => i.Date) : filtered.OrderByDescending(i => i.Date),
+                "amount" => invoiceSortAsc ? filtered.OrderBy(i => i.Amount) : filtered.OrderByDescending(i => i.Amount),
+                _ => filtered
+            };
+        }
+    }
+
+    private int invoiceTotalPages => (int)Math.Ceiling(filteredInvoices.Count() / (double)invoicePageSize);
+
+    private IEnumerable<Invoice> paginatedInvoices => filteredInvoices
+        .Skip((invoiceCurrentPage - 1) * invoicePageSize)
+        .Take(invoicePageSize);
+
+    private void SortInvoicesBy(string column)
+    {
+        if (invoiceSortColumn == column)
+            invoiceSortAsc = !invoiceSortAsc;
+        else
+        {
+            invoiceSortColumn = column;
+            invoiceSortAsc = true;
+        }
+    }
+
+    private void NextInvoicePage()
+    {
+        if (invoiceCurrentPage < invoiceTotalPages) invoiceCurrentPage++;
+    }
+
+    private void PreviousInvoicePage()
+    {
+        if (invoiceCurrentPage > 1) invoiceCurrentPage--;
+    }
+
+    private void GoToInvoicePage(int page)
+    {
+        invoiceCurrentPage = page;
+    }
+
+    private DBadgeVariant GetInvoiceStatusVariant(string status) => status switch
+    {
+        "Paid" => DBadgeVariant.Default,
+        "Pending" => DBadgeVariant.Secondary,
+        "Overdue" => DBadgeVariant.Destructive,
+        _ => DBadgeVariant.Default
+    };
+
+    private void ViewInvoice(int invoiceId)
+    {
+        // Handle view
+    }
+
+    private void DownloadInvoice(int invoiceId)
+    {
+        // Handle download
+    }
+}

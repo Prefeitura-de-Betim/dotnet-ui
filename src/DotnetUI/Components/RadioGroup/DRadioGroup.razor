@@ -1,0 +1,10 @@
+@namespace DotnetUI.Components
+@inherits DRadioGroupBase
+
+<div @attributes="AdditionalAttributes"
+     class="@ComputedClass"
+     role="radiogroup">
+    <CascadingValue Value="this">
+        @ChildContent
+    </CascadingValue>
+</div>

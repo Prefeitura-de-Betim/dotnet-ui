@@ -1,0 +1,9 @@
+@namespace DotnetUI.Components
+@inherits DNavigationMenuContentBase
+
+@if (NavigationMenuItem?.Open == true)
+{
+    <div @attributes="AdditionalAttributes" class="@ComputedClass">
+        @ChildContent
+    </div>
+}

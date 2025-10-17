@@ -1,0 +1,983 @@
+@page "/examples"
+@using System.ComponentModel.DataAnnotations
+
+<PageTitle>Examples - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Examples</h1>
+        <p class="text-xl text-muted-foreground">
+            Real-world examples showing how to combine multiple components to build complex UIs
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <!-- Login Form Example -->
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Login Form</h2>
+            <p class="text-muted-foreground">
+                A complete login form with validation, error handling, and loading states
+            </p>
+        </div>
+        <div class="flex justify-center">
+            <DCard class="w-full max-w-md">
+                <DCardHeader class="space-y-1">
+                    <DCardTitle class="text-2xl">Welcome back</DCardTitle>
+                    <DCardDescription>Enter your credentials to access your account</DCardDescription>
+                </DCardHeader>
+                <DCardContent>
+                    <EditForm Model="@loginModel" OnValidSubmit="@HandleLogin" class="space-y-4">
+                        <DataAnnotationsValidator />
+
+                        @if (!string.IsNullOrEmpty(loginErrorMessage))
+                        {
+                            <DAlert Variant="DAlertVariant.Destructive">
+                                <LuAlertCircle class="h-4 w-4" />
+                                <DAlertTitle>Error</DAlertTitle>
+                                <DAlertDescription>@loginErrorMessage</DAlertDescription>
+                            </DAlert>
+                        }
+
+                        <div class="space-y-2">
+                            <DLabel For="login-email">Email</DLabel>
+                            <DInput Id="login-email" Type="email" @bind-Value="loginModel.Email" Placeholder="name@example.com" />
+                            <ValidationMessage For="@(() => loginModel.Email)" class="text-sm text-destructive" />
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <DLabel For="login-password">Password</DLabel>
+                                <a href="#" class="text-sm text-primary hover:underline">Forgot password?</a>
+                            </div>
+                            <DInput Id="login-password" Type="password" @bind-Value="loginModel.Password" Placeholder="Enter your password" />
+                            <ValidationMessage For="@(() => loginModel.Password)" class="text-sm text-destructive" />
+                        </div>
+
+                        <div class="flex items-center space-x-2">
+                            <DCheckbox @bind-Checked="loginModel.RememberMe" Id="remember" />
+                            <DLabel For="remember" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                                Remember me for 30 days
+                            </DLabel>
+                        </div>
+
+                        <DButton Type="DButtonType.Submit" class="w-full" Disabled="@isLoggingIn">
+                            @if (isLoggingIn)
+                            {
+                                <LuLoader class="animate-spin mr-2 h-4 w-4" />
+                                <span>Signing in...</span>
+                            }
+                            else
+                            {
+                                <span>Sign in</span>
+                            }
+                        </DButton>
+                    </EditForm>
+                </DCardContent>
+                <DCardFooter class="flex justify-center">
+                    <p class="text-sm text-muted-foreground">
+                        Don't have an account? <a href="#" class="text-primary hover:underline font-medium">Sign up</a>
+                    </p>
+                </DCardFooter>
+            </DCard>
+        </div>
+    </section>
+
+    <DSeparator />
+
+    <!-- Dashboard Cards Example -->
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Dashboard Cards</h2>
+            <p class="text-muted-foreground">
+                Statistics cards combining multiple components for a dashboard overview
+            </p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <DCard>
+                <DCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <DCardTitle class="text-sm font-medium">Total Revenue</DCardTitle>
+                    <LuDollarSign class="h-4 w-4 text-muted-foreground" />
+                </DCardHeader>
+                <DCardContent>
+                    <div class="text-2xl font-bold">$45,231.89</div>
+                    <p class="text-xs text-muted-foreground">
+                        <span class="text-green-600">+20.1%</span> from last month
+                    </p>
+                    <DProgress Value="20" class="mt-3" />
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <DCardTitle class="text-sm font-medium">Active Users</DCardTitle>
+                    <LuUsers class="h-4 w-4 text-muted-foreground" />
+                </DCardHeader>
+                <DCardContent>
+                    <div class="text-2xl font-bold">+2,350</div>
+                    <p class="text-xs text-muted-foreground">
+                        <span class="text-green-600">+180.1%</span> from last month
+                    </p>
+                    <DProgress Value="80" class="mt-3" />
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <DCardTitle class="text-sm font-medium">Sales</DCardTitle>
+                    <LuCreditCard class="h-4 w-4 text-muted-foreground" />
+                </DCardHeader>
+                <DCardContent>
+                    <div class="text-2xl font-bold">+12,234</div>
+                    <p class="text-xs text-muted-foreground">
+                        <span class="text-green-600">+19%</span> from last month
+                    </p>
+                    <DProgress Value="65" class="mt-3" />
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <DCardTitle class="text-sm font-medium">Active Now</DCardTitle>
+                    <LuActivity class="h-4 w-4 text-muted-foreground" />
+                </DCardHeader>
+                <DCardContent>
+                    <div class="text-2xl font-bold">+573</div>
+                    <p class="text-xs text-muted-foreground">
+                        <span class="text-green-600">+201</span> since last hour
+                    </p>
+                    <DProgress Value="45" class="mt-3" />
+                </DCardContent>
+            </DCard>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+            <DCard class="lg:col-span-4">
+                <DCardHeader>
+                    <DCardTitle>Recent Activity</DCardTitle>
+                    <DCardDescription>You have 265 activities this month</DCardDescription>
+                </DCardHeader>
+                <DCardContent class="space-y-4">
+                    @foreach (var activity in recentActivities)
+                    {
+                        <div class="flex items-center gap-4">
+                            <DAvatar>
+                                <DAvatarImage Src="@activity.AvatarUrl" Alt="@activity.UserName" />
+                                <DAvatarFallback>@GetInitials(activity.UserName)</DAvatarFallback>
+                            </DAvatar>
+                            <div class="flex-1 space-y-1">
+                                <p class="text-sm font-medium leading-none">@activity.UserName</p>
+                                <p class="text-sm text-muted-foreground">@activity.Action</p>
+                            </div>
+                            <div class="text-sm text-muted-foreground">@activity.Time</div>
+                        </div>
+                    }
+                </DCardContent>
+            </DCard>
+
+            <DCard class="lg:col-span-3">
+                <DCardHeader>
+                    <DCardTitle>Quick Actions</DCardTitle>
+                    <DCardDescription>Common tasks and shortcuts</DCardDescription>
+                </DCardHeader>
+                <DCardContent class="space-y-2">
+                    <DButton class="w-full justify-start" Variant="DButtonVariant.Outline">
+                        <LuPlus class="mr-2 h-4 w-4" />
+                        New Project
+                    </DButton>
+                    <DButton class="w-full justify-start" Variant="DButtonVariant.Outline">
+                        <LuUserPlus class="mr-2 h-4 w-4" />
+                        Invite Team
+                    </DButton>
+                    <DButton class="w-full justify-start" Variant="DButtonVariant.Outline">
+                        <LuSettings class="mr-2 h-4 w-4" />
+                        Settings
+                    </DButton>
+                    <DButton class="w-full justify-start" Variant="DButtonVariant.Outline">
+                        <LuDownload class="mr-2 h-4 w-4" />
+                        Export Data
+                    </DButton>
+                </DCardContent>
+            </DCard>
+        </div>
+    </section>
+
+    <DSeparator />
+
+    <!-- Data Table with Pagination Example -->
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Data Table with Pagination</h2>
+            <p class="text-muted-foreground">
+                A complete data table with search, filtering, sorting, and pagination
+            </p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <DCardTitle>Team Members</DCardTitle>
+                        <DCardDescription>Manage your team members and their roles</DCardDescription>
+                    </div>
+                    <DButton>
+                        <LuUserPlus class="mr-2 h-4 w-4" />
+                        Add Member
+                    </DButton>
+                </div>
+            </DCardHeader>
+            <DCardContent class="space-y-4">
+                <div class="flex items-center gap-2">
+                    <DInput Placeholder="Search by name or email..." @bind-Value="searchQuery" class="max-w-sm" />
+                    <DButton Variant="DButtonVariant.Outline" @onclick="ClearSearch">
+                        <LuX class="h-4 w-4" />
+                    </DButton>
+                </div>
+
+                <DTable>
+                    <DTableHeader>
+                        <DTableRow>
+                            <DTableHead>User</DTableHead>
+                            <DTableHead>Email</DTableHead>
+                            <DTableHead>Role</DTableHead>
+                            <DTableHead>Status</DTableHead>
+                            <DTableHead>Join Date</DTableHead>
+                            <DTableHead Class="text-right">Actions</DTableHead>
+                        </DTableRow>
+                    </DTableHeader>
+                    <DTableBody>
+                        @foreach (var member in GetPaginatedMembers())
+                        {
+                            <DTableRow>
+                                <DTableCell>
+                                    <div class="flex items-center gap-3">
+                                        <DAvatar Class="h-8 w-8">
+                                            <DAvatarImage Src="@member.AvatarUrl" Alt="@member.Name" />
+                                            <DAvatarFallback>@GetInitials(member.Name)</DAvatarFallback>
+                                        </DAvatar>
+                                        <span class="font-medium">@member.Name</span>
+                                    </div>
+                                </DTableCell>
+                                <DTableCell>@member.Email</DTableCell>
+                                <DTableCell>
+                                    <DBadge Variant="@GetRoleBadgeVariant(member.Role)">@member.Role</DBadge>
+                                </DTableCell>
+                                <DTableCell>
+                                    <div class="flex items-center gap-2">
+                                        <div class="h-2 w-2 rounded-full @(member.IsActive ? "bg-green-500" : "bg-gray-400")"></div>
+                                        <span class="text-sm">@(member.IsActive ? "Active" : "Inactive")</span>
+                                    </div>
+                                </DTableCell>
+                                <DTableCell>@member.JoinDate.ToString("MMM dd, yyyy")</DTableCell>
+                                <DTableCell Class="text-right">
+                                    <DButton Variant="DButtonVariant.Ghost" SizeVariant="DButtonSizeVariant.Small">
+                                        <LuMoreHorizontal class="h-4 w-4" />
+                                    </DButton>
+                                </DTableCell>
+                            </DTableRow>
+                        }
+                    </DTableBody>
+                </DTable>
+
+                <div class="flex items-center justify-between">
+                    <div class="text-sm text-muted-foreground">
+                        Showing @GetStartIndex() to @GetEndIndex() of @GetFilteredMembers().Count() results
+                    </div>
+                    <DPagination>
+                        <DPaginationContent>
+                            <DPaginationItem>
+                                <DPaginationPrevious Href="#" OnClick="() => currentTablePage = Math.Max(1, currentTablePage - 1)" />
+                            </DPaginationItem>
+
+                            @for (int i = 1; i <= GetTotalTablePages(); i++)
+                            {
+                                int pageNum = i;
+                                @if (i == 1 || i == GetTotalTablePages() || (i >= currentTablePage - 1 && i <= currentTablePage + 1))
+                                {
+                                    <DPaginationItem>
+                                        <DPaginationLink Href="#" IsActive="@(currentTablePage == pageNum)" OnClick="() => currentTablePage = pageNum">@pageNum</DPaginationLink>
+                                    </DPaginationItem>
+                                }
+                                else if (i == currentTablePage - 2 || i == currentTablePage + 2)
+                                {
+                                    <DPaginationItem>
+                                        <DPaginationEllipsis />
+                                    </DPaginationItem>
+                                }
+                            }
+
+                            <DPaginationItem>
+                                <DPaginationNext Href="#" OnClick="() => currentTablePage = Math.Min(GetTotalTablePages(), currentTablePage + 1)" />
+                            </DPaginationItem>
+                        </DPaginationContent>
+                    </DPagination>
+                </div>
+            </DCardContent>
+        </DCard>
+    </section>
+
+    <DSeparator />
+
+    <!-- Settings Form Example -->
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Settings Form</h2>
+            <p class="text-muted-foreground">
+                A comprehensive settings form with tabs, toggles, and multiple sections
+            </p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Application Settings</DCardTitle>
+                <DCardDescription>Manage your application preferences and configurations</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DTabs @bind-Value="activeTab" class="space-y-4">
+                    <DTabsList class="grid w-full grid-cols-3">
+                        <DTabsTrigger Value="general">General</DTabsTrigger>
+                        <DTabsTrigger Value="notifications">Notifications</DTabsTrigger>
+                        <DTabsTrigger Value="security">Security</DTabsTrigger>
+                    </DTabsList>
+
+                    <DTabsContent Value="general" class="space-y-4">
+                        <div class="space-y-4">
+                            <div class="space-y-2">
+                                <DLabel For="app-name">Application Name</DLabel>
+                                <DInput Id="app-name" @bind-Value="settingsModel.AppName" Placeholder="My Application" />
+                                <p class="text-sm text-muted-foreground">This is the name that will be displayed throughout the application.</p>
+                            </div>
+
+                            <div class="space-y-2">
+                                <DLabel For="description">Description</DLabel>
+                                <DTextarea Id="description" @bind-Value="settingsModel.Description" Placeholder="Enter a description..." Rows="3" />
+                            </div>
+
+                            <div class="space-y-2">
+                                <DLabel For="language">Language</DLabel>
+                                <select id="language" @bind="settingsModel.Language" class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+                                    <option value="en">English</option>
+                                    <option value="es">Spanish</option>
+                                    <option value="fr">French</option>
+                                    <option value="de">German</option>
+                                </select>
+                            </div>
+
+                            <div class="flex items-center justify-between rounded-lg border p-4">
+                                <div class="space-y-0.5">
+                                    <div class="text-sm font-medium">Dark Mode</div>
+                                    <div class="text-sm text-muted-foreground">Enable dark mode theme</div>
+                                </div>
+                                <DSwitch @bind-Checked="settingsModel.DarkMode" />
+                            </div>
+                        </div>
+                    </DTabsContent>
+
+                    <DTabsContent Value="notifications" class="space-y-4">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between rounded-lg border p-4">
+                                <div class="space-y-0.5">
+                                    <div class="text-sm font-medium">Email Notifications</div>
+                                    <div class="text-sm text-muted-foreground">Receive notifications via email</div>
+                                </div>
+                                <DSwitch @bind-Checked="settingsModel.EmailNotifications" />
+                            </div>
+
+                            <div class="flex items-center justify-between rounded-lg border p-4">
+                                <div class="space-y-0.5">
+                                    <div class="text-sm font-medium">Push Notifications</div>
+                                    <div class="text-sm text-muted-foreground">Receive push notifications in your browser</div>
+                                </div>
+                                <DSwitch @bind-Checked="settingsModel.PushNotifications" />
+                            </div>
+
+                            <div class="flex items-center justify-between rounded-lg border p-4">
+                                <div class="space-y-0.5">
+                                    <div class="text-sm font-medium">SMS Notifications</div>
+                                    <div class="text-sm text-muted-foreground">Receive notifications via SMS</div>
+                                </div>
+                                <DSwitch @bind-Checked="settingsModel.SmsNotifications" />
+                            </div>
+
+                            <div class="flex items-center justify-between rounded-lg border p-4">
+                                <div class="space-y-0.5">
+                                    <div class="text-sm font-medium">Marketing Emails</div>
+                                    <div class="text-sm text-muted-foreground">Receive marketing and promotional emails</div>
+                                </div>
+                                <DSwitch @bind-Checked="settingsModel.MarketingEmails" />
+                            </div>
+                        </div>
+                    </DTabsContent>
+
+                    <DTabsContent Value="security" class="space-y-4">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between rounded-lg border p-4">
+                                <div class="space-y-0.5">
+                                    <div class="text-sm font-medium">Two-Factor Authentication</div>
+                                    <div class="text-sm text-muted-foreground">Add an extra layer of security to your account</div>
+                                </div>
+                                <DSwitch @bind-Checked="settingsModel.TwoFactorAuth" />
+                            </div>
+
+                            <div class="flex items-center justify-between rounded-lg border p-4">
+                                <div class="space-y-0.5">
+                                    <div class="text-sm font-medium">Session Timeout</div>
+                                    <div class="text-sm text-muted-foreground">Automatically log out after period of inactivity</div>
+                                </div>
+                                <DSwitch @bind-Checked="settingsModel.SessionTimeout" />
+                            </div>
+
+                            <DSeparator />
+
+                            <div class="space-y-2">
+                                <h3 class="text-sm font-medium">Active Sessions</h3>
+                                <div class="rounded-lg border p-4 space-y-3">
+                                    @foreach (var session in activeSessions)
+                                    {
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center gap-3">
+                                                <div class="rounded-md bg-muted p-2">
+                                                    <LuMonitor class="h-4 w-4" />
+                                                </div>
+                                                <div class="space-y-1">
+                                                    <div class="text-sm font-medium">@session.Device</div>
+                                                    <div class="text-xs text-muted-foreground">@session.Location - @session.LastActive</div>
+                                                </div>
+                                            </div>
+                                            <DButton Variant="DButtonVariant.Ghost" SizeVariant="DButtonSizeVariant.Small">
+                                                Revoke
+                                            </DButton>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </DTabsContent>
+                </DTabs>
+            </DCardContent>
+            <DCardFooter class="flex justify-between">
+                <DButton Variant="DButtonVariant.Outline" @onclick="ResetSettings">Reset to Defaults</DButton>
+                <DButton @onclick="SaveSettings">
+                    @if (isSavingSettings)
+                    {
+                        <LuLoader class="animate-spin mr-2 h-4 w-4" />
+                        <span>Saving...</span>
+                    }
+                    else
+                    {
+                        <span>Save Changes</span>
+                    }
+                </DButton>
+            </DCardFooter>
+        </DCard>
+
+        @if (!string.IsNullOrEmpty(settingsSavedMessage))
+        {
+            <DAlert>
+                <LuCheckCircle class="h-4 w-4" />
+                <DAlertTitle>Success</DAlertTitle>
+                <DAlertDescription>@settingsSavedMessage</DAlertDescription>
+            </DAlert>
+        }
+    </section>
+
+    <DSeparator />
+
+    <!-- User Profile Example -->
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">User Profile</h2>
+            <p class="text-muted-foreground">
+                A complete user profile page with avatar, information cards, and activity timeline
+            </p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-3">
+            <div class="md:col-span-1 space-y-4">
+                <DCard>
+                    <DCardContent class="pt-6">
+                        <div class="flex flex-col items-center text-center space-y-4">
+                            <DAvatar Class="h-24 w-24">
+                                <DAvatarImage Src="https://github.com/shadcn.png" Alt="User" />
+                                <DAvatarFallback>JD</DAvatarFallback>
+                            </DAvatar>
+                            <div class="space-y-1">
+                                <h3 class="text-xl font-semibold">@profileModel.FullName</h3>
+                                <p class="text-sm text-muted-foreground">@profileModel.Title</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <DBadge>@profileModel.Role</DBadge>
+                                <DBadge Variant="DBadgeVariant.Secondary">@profileModel.Department</DBadge>
+                            </div>
+                            <DButton class="w-full" Variant="DButtonVariant.Outline">
+                                <LuMail class="mr-2 h-4 w-4" />
+                                Send Message
+                            </DButton>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle class="text-base">Contact Information</DCardTitle>
+                    </DCardHeader>
+                    <DCardContent class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <LuMail class="h-4 w-4 text-muted-foreground" />
+                            <span class="text-sm">@profileModel.Email</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <LuPhone class="h-4 w-4 text-muted-foreground" />
+                            <span class="text-sm">@profileModel.Phone</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <LuMapPin class="h-4 w-4 text-muted-foreground" />
+                            <span class="text-sm">@profileModel.Location</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <LuCalendar class="h-4 w-4 text-muted-foreground" />
+                            <span class="text-sm">Joined @profileModel.JoinDate.ToString("MMMM yyyy")</span>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle class="text-base">Skills</DCardTitle>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="flex flex-wrap gap-2">
+                            @foreach (var skill in profileModel.Skills)
+                            {
+                                <DBadge Variant="DBadgeVariant.Secondary">@skill</DBadge>
+                            }
+                        </div>
+                    </DCardContent>
+                </DCard>
+            </div>
+
+            <div class="md:col-span-2 space-y-4">
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>About</DCardTitle>
+                    </DCardHeader>
+                    <DCardContent>
+                        <p class="text-sm text-muted-foreground">@profileModel.Bio</p>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Statistics</DCardTitle>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="grid gap-4 md:grid-cols-3">
+                            <div class="space-y-2">
+                                <div class="text-2xl font-bold">127</div>
+                                <div class="text-xs text-muted-foreground">Projects Completed</div>
+                                <DProgress Value="85" />
+                            </div>
+                            <div class="space-y-2">
+                                <div class="text-2xl font-bold">1,543</div>
+                                <div class="text-xs text-muted-foreground">Tasks Finished</div>
+                                <DProgress Value="92" />
+                            </div>
+                            <div class="space-y-2">
+                                <div class="text-2xl font-bold">98.2%</div>
+                                <div class="text-xs text-muted-foreground">Success Rate</div>
+                                <DProgress Value="98" />
+                            </div>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <div class="flex items-center justify-between">
+                            <DCardTitle>Recent Activity</DCardTitle>
+                            <DButton Variant="DButtonVariant.Ghost" SizeVariant="DButtonSizeVariant.Small">
+                                View All
+                            </DButton>
+                        </div>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="space-y-8">
+                            @foreach (var activity in profileActivities)
+                            {
+                                <div class="flex gap-4">
+                                    <div class="relative">
+                                        <div class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-background bg-muted">
+                                            @if (activity.Type == "commit")
+                                            {
+                                                <LuGitCommit class="h-4 w-4" />
+                                            }
+                                            else if (activity.Type == "comment")
+                                            {
+                                                <LuMessageSquare class="h-4 w-4" />
+                                            }
+                                            else if (activity.Type == "issue")
+                                            {
+                                                <LuAlertCircle class="h-4 w-4" />
+                                            }
+                                            else
+                                            {
+                                                <LuCheckCircle class="h-4 w-4" />
+                                            }
+                                        </div>
+                                        @if (!activity.IsLast)
+                                        {
+                                            <div class="absolute left-1/2 top-9 h-full w-px -translate-x-1/2 bg-border"></div>
+                                        }
+                                    </div>
+                                    <div class="flex-1 space-y-1">
+                                        <p class="text-sm font-medium">@activity.Title</p>
+                                        <p class="text-sm text-muted-foreground">@activity.Description</p>
+                                        <p class="text-xs text-muted-foreground">@activity.Timestamp</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Team Members</DCardTitle>
+                        <DCardDescription>People you work with</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="grid gap-4 md:grid-cols-2">
+                            @foreach (var teammate in teammates)
+                            {
+                                <div class="flex items-center gap-3 rounded-lg border p-3">
+                                    <DAvatar>
+                                        <DAvatarImage Src="@teammate.AvatarUrl" Alt="@teammate.Name" />
+                                        <DAvatarFallback>@GetInitials(teammate.Name)</DAvatarFallback>
+                                    </DAvatar>
+                                    <div class="flex-1 space-y-1">
+                                        <p class="text-sm font-medium">@teammate.Name</p>
+                                        <p class="text-xs text-muted-foreground">@teammate.Role</p>
+                                    </div>
+                                    <DButton Variant="DButtonVariant.Ghost" SizeVariant="DButtonSizeVariant.Small">
+                                        <LuMail class="h-4 w-4" />
+                                    </DButton>
+                                </div>
+                            }
+                        </div>
+                    </DCardContent>
+                </DCard>
+            </div>
+        </div>
+    </section>
+</div>
+
+@code {
+    // Login Form Models and State
+    private LoginFormModel loginModel = new();
+    private bool isLoggingIn = false;
+    private string loginErrorMessage = "";
+
+    // Dashboard Data
+    private List<ActivityItem> recentActivities = new()
+    {
+        new() { UserName = "Olivia Martin", Action = "Created a new project", Time = "2 mins ago", AvatarUrl = "https://github.com/shadcn.png" },
+        new() { UserName = "Jackson Lee", Action = "Commented on your post", Time = "15 mins ago", AvatarUrl = "https://github.com/vercel.png" },
+        new() { UserName = "Isabella Nguyen", Action = "Uploaded a new file", Time = "1 hour ago", AvatarUrl = "https://github.com/microsoft.png" },
+        new() { UserName = "William Kim", Action = "Updated the documentation", Time = "3 hours ago", AvatarUrl = "" },
+        new() { UserName = "Sofia Davis", Action = "Closed 3 issues", Time = "5 hours ago", AvatarUrl = "" }
+    };
+
+    // Table Data and State
+    private List<TeamMember> teamMembers = new();
+    private string searchQuery = "";
+    private int currentTablePage = 1;
+    private int pageSize = 5;
+
+    // Settings Form Models and State
+    private SettingsModel settingsModel = new()
+    {
+        AppName = "My Application",
+        Description = "A powerful application built with DotnetUI",
+        Language = "en",
+        DarkMode = false,
+        EmailNotifications = true,
+        PushNotifications = true,
+        SmsNotifications = false,
+        MarketingEmails = false,
+        TwoFactorAuth = true,
+        SessionTimeout = true
+    };
+    private string activeTab = "general";
+    private bool isSavingSettings = false;
+    private string settingsSavedMessage = "";
+
+    private List<ActiveSession> activeSessions = new()
+    {
+        new() { Device = "Chrome on Windows", Location = "New York, USA", LastActive = "Active now" },
+        new() { Device = "Safari on macOS", Location = "San Francisco, USA", LastActive = "2 hours ago" },
+        new() { Device = "Firefox on Linux", Location = "London, UK", LastActive = "1 day ago" }
+    };
+
+    // Profile Data
+    private UserProfile profileModel = new()
+    {
+        FullName = "John Doe",
+        Title = "Senior Software Engineer",
+        Role = "Developer",
+        Department = "Engineering",
+        Email = "john.doe@example.com",
+        Phone = "+1 (555) 123-4567",
+        Location = "San Francisco, CA",
+        JoinDate = new DateTime(2020, 3, 15),
+        Bio = "Passionate software engineer with over 8 years of experience in full-stack development. Specialized in building scalable web applications and leading development teams. Always eager to learn new technologies and share knowledge with others.",
+        Skills = new List<string> { "C#", ".NET", "Blazor", "JavaScript", "React", "SQL", "Azure", "Docker" }
+    };
+
+    private List<ProfileActivity> profileActivities = new()
+    {
+        new() { Type = "commit", Title = "Pushed 3 commits to main", Description = "Updated user authentication flow", Timestamp = "2 hours ago", IsLast = false },
+        new() { Type = "comment", Title = "Commented on issue #234", Description = "Provided solution for login bug", Timestamp = "5 hours ago", IsLast = false },
+        new() { Type = "issue", Title = "Created new issue #235", Description = "Dashboard performance optimization needed", Timestamp = "1 day ago", IsLast = false },
+        new() { Type = "complete", Title = "Completed project milestone", Description = "Released version 2.0 to production", Timestamp = "2 days ago", IsLast = true }
+    };
+
+    private List<Teammate> teammates = new()
+    {
+        new() { Name = "Sarah Johnson", Role = "Product Manager", AvatarUrl = "https://github.com/shadcn.png" },
+        new() { Name = "Michael Chen", Role = "UX Designer", AvatarUrl = "https://github.com/vercel.png" },
+        new() { Name = "Emily Rodriguez", Role = "Backend Developer", AvatarUrl = "" },
+        new() { Name = "David Park", Role = "DevOps Engineer", AvatarUrl = "" }
+    };
+
+    protected override void OnInitialized()
+    {
+        // Initialize team members data
+        teamMembers = new List<TeamMember>
+        {
+            new() { Id = 1, Name = "Alice Johnson", Email = "alice@example.com", Role = "Admin", IsActive = true, JoinDate = DateTime.Now.AddMonths(-12), AvatarUrl = "https://github.com/shadcn.png" },
+            new() { Id = 2, Name = "Bob Smith", Email = "bob@example.com", Role = "Developer", IsActive = true, JoinDate = DateTime.Now.AddMonths(-10), AvatarUrl = "https://github.com/vercel.png" },
+            new() { Id = 3, Name = "Carol Williams", Email = "carol@example.com", Role = "Designer", IsActive = true, JoinDate = DateTime.Now.AddMonths(-8), AvatarUrl = "" },
+            new() { Id = 4, Name = "David Brown", Email = "david@example.com", Role = "Developer", IsActive = false, JoinDate = DateTime.Now.AddMonths(-6), AvatarUrl = "" },
+            new() { Id = 5, Name = "Emma Davis", Email = "emma@example.com", Role = "Manager", IsActive = true, JoinDate = DateTime.Now.AddMonths(-5), AvatarUrl = "" },
+            new() { Id = 6, Name = "Frank Miller", Email = "frank@example.com", Role = "Developer", IsActive = true, JoinDate = DateTime.Now.AddMonths(-4), AvatarUrl = "" },
+            new() { Id = 7, Name = "Grace Wilson", Email = "grace@example.com", Role = "Designer", IsActive = true, JoinDate = DateTime.Now.AddMonths(-3), AvatarUrl = "" },
+            new() { Id = 8, Name = "Henry Moore", Email = "henry@example.com", Role = "Developer", IsActive = false, JoinDate = DateTime.Now.AddMonths(-2), AvatarUrl = "" },
+            new() { Id = 9, Name = "Ivy Taylor", Email = "ivy@example.com", Role = "Admin", IsActive = true, JoinDate = DateTime.Now.AddMonths(-1), AvatarUrl = "" },
+            new() { Id = 10, Name = "Jack Anderson", Email = "jack@example.com", Role = "Developer", IsActive = true, JoinDate = DateTime.Now.AddDays(-15), AvatarUrl = "" },
+        };
+    }
+
+    // Login Form Methods
+    private async Task HandleLogin()
+    {
+        isLoggingIn = true;
+        loginErrorMessage = "";
+
+        try
+        {
+            await Task.Delay(2000); // Simulate API call
+
+            // Simulate validation
+            if (loginModel.Email == "demo@example.com" && loginModel.Password == "password")
+            {
+                loginErrorMessage = "";
+                // Success - would navigate here
+            }
+            else
+            {
+                loginErrorMessage = "Invalid email or password. Try demo@example.com / password";
+            }
+        }
+        finally
+        {
+            isLoggingIn = false;
+        }
+    }
+
+    // Table Methods
+    private IEnumerable<TeamMember> GetFilteredMembers()
+    {
+        if (string.IsNullOrWhiteSpace(searchQuery))
+            return teamMembers;
+
+        return teamMembers.Where(m =>
+            m.Name.Contains(searchQuery, StringComparison.OrdinalIgnoreCase) ||
+            m.Email.Contains(searchQuery, StringComparison.OrdinalIgnoreCase));
+    }
+
+    private IEnumerable<TeamMember> GetPaginatedMembers()
+    {
+        return GetFilteredMembers()
+            .Skip((currentTablePage - 1) * pageSize)
+            .Take(pageSize);
+    }
+
+    private int GetTotalTablePages()
+    {
+        var count = GetFilteredMembers().Count();
+        return (int)Math.Ceiling((double)count / pageSize);
+    }
+
+    private int GetStartIndex()
+    {
+        return (currentTablePage - 1) * pageSize + 1;
+    }
+
+    private int GetEndIndex()
+    {
+        var filtered = GetFilteredMembers().Count();
+        return Math.Min(currentTablePage * pageSize, filtered);
+    }
+
+    private void ClearSearch()
+    {
+        searchQuery = "";
+        currentTablePage = 1;
+    }
+
+    private DBadgeVariant GetRoleBadgeVariant(string role)
+    {
+        return role switch
+        {
+            "Admin" => DBadgeVariant.Default,
+            "Manager" => DBadgeVariant.Secondary,
+            "Developer" => DBadgeVariant.Outline,
+            "Designer" => DBadgeVariant.Outline,
+            _ => DBadgeVariant.Secondary
+        };
+    }
+
+    // Settings Methods
+    private async Task SaveSettings()
+    {
+        isSavingSettings = true;
+        settingsSavedMessage = "";
+
+        try
+        {
+            await Task.Delay(1500); // Simulate API call
+            settingsSavedMessage = "Your settings have been saved successfully.";
+        }
+        finally
+        {
+            isSavingSettings = false;
+        }
+    }
+
+    private void ResetSettings()
+    {
+        settingsModel = new SettingsModel
+        {
+            AppName = "My Application",
+            Description = "A powerful application built with DotnetUI",
+            Language = "en",
+            DarkMode = false,
+            EmailNotifications = true,
+            PushNotifications = true,
+            SmsNotifications = false,
+            MarketingEmails = false,
+            TwoFactorAuth = true,
+            SessionTimeout = true
+        };
+        settingsSavedMessage = "";
+    }
+
+    // Utility Methods
+    private string GetInitials(string name)
+    {
+        if (string.IsNullOrEmpty(name))
+            return "??";
+
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length >= 2)
+            return $"{parts[0][0]}{parts[1][0]}".ToUpper();
+
+        return parts[0].Length >= 2 ? parts[0][..2].ToUpper() : parts[0].ToUpper();
+    }
+
+    // Model Classes
+    private class LoginFormModel
+    {
+        [Required(ErrorMessage = "Email is required")]
+        [EmailAddress(ErrorMessage = "Please enter a valid email address")]
+        public string Email { get; set; } = "";
+
+        [Required(ErrorMessage = "Password is required")]
+        [MinLength(6, ErrorMessage = "Password must be at least 6 characters")]
+        public string Password { get; set; } = "";
+
+        public bool RememberMe { get; set; } = false;
+    }
+
+    private class ActivityItem
+    {
+        public string UserName { get; set; } = "";
+        public string Action { get; set; } = "";
+        public string Time { get; set; } = "";
+        public string AvatarUrl { get; set; } = "";
+    }
+
+    private class TeamMember
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = "";
+        public string Email { get; set; } = "";
+        public string Role { get; set; } = "";
+        public bool IsActive { get; set; }
+        public DateTime JoinDate { get; set; }
+        public string AvatarUrl { get; set; } = "";
+    }
+
+    private class SettingsModel
+    {
+        public string AppName { get; set; } = "";
+        public string Description { get; set; } = "";
+        public string Language { get; set; } = "en";
+        public bool DarkMode { get; set; }
+        public bool EmailNotifications { get; set; }
+        public bool PushNotifications { get; set; }
+        public bool SmsNotifications { get; set; }
+        public bool MarketingEmails { get; set; }
+        public bool TwoFactorAuth { get; set; }
+        public bool SessionTimeout { get; set; }
+    }
+
+    private class ActiveSession
+    {
+        public string Device { get; set; } = "";
+        public string Location { get; set; } = "";
+        public string LastActive { get; set; } = "";
+    }
+
+    private class UserProfile
+    {
+        public string FullName { get; set; } = "";
+        public string Title { get; set; } = "";
+        public string Role { get; set; } = "";
+        public string Department { get; set; } = "";
+        public string Email { get; set; } = "";
+        public string Phone { get; set; } = "";
+        public string Location { get; set; } = "";
+        public DateTime JoinDate { get; set; }
+        public string Bio { get; set; } = "";
+        public List<string> Skills { get; set; } = new();
+    }
+
+    private class ProfileActivity
+    {
+        public string Type { get; set; } = "";
+        public string Title { get; set; } = "";
+        public string Description { get; set; } = "";
+        public string Timestamp { get; set; } = "";
+        public bool IsLast { get; set; }
+    }
+
+    private class Teammate
+    {
+        public string Name { get; set; } = "";
+        public string Role { get; set; } = "";
+        public string AvatarUrl { get; set; } = "";
+    }
+}

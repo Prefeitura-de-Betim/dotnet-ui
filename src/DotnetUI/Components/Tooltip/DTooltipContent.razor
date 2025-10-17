@@ -1,0 +1,11 @@
+@namespace DotnetUI.Components
+@inherits DTooltipContentBase
+
+@if (Tooltip?.Open == true)
+{
+    <div @attributes="AdditionalAttributes"
+         class="@ComputedClass"
+         role="tooltip">
+        @ChildContent
+    </div>
+}

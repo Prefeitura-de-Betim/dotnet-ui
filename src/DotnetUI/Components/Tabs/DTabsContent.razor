@@ -1,0 +1,11 @@
+@namespace DotnetUI.Components
+@inherits DTabsContentBase
+
+@if (IsActive)
+{
+    <div @attributes="AdditionalAttributes"
+         class="@ComputedClass"
+         role="tabpanel">
+        @ChildContent
+    </div>
+}

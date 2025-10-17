@@ -1,0 +1,11 @@
+﻿@namespace DotnetUI.Components
+@using System.Globalization
+@inherits DComponent
+
+<div style="position: relative; width: 100%; padding-bottom: @(Ratio.ToString(CultureInfo.InvariantCulture))%;">
+    <div class="@TwMerge.Merge(Class)"
+         style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; @Style"
+         @attributes="@UserAttributes">
+        @ChildContent
+    </div>
+</div>

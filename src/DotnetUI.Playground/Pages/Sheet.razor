@@ -1,0 +1,1070 @@
+@page "/sheet"
+
+<PageTitle>Sheet - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Sheet</h1>
+        <p class="text-xl text-muted-foreground">
+            Extends the Dialog component to display content that complements the main content of the screen.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-8">
+        <!-- Basic Sheet -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Basic Sheet</h2>
+                <p class="text-sm text-muted-foreground">
+                    A simple sheet that slides in from the right side of the screen with a trigger button.
+                </p>
+            </div>
+            <DSheet @bind-Open="basicOpen">
+                <DSheetTrigger>
+                    <DButton>Open Sheet</DButton>
+                </DSheetTrigger>
+                <DSheetContent>
+                    <DSheetHeader>
+                        <DSheetTitle>Edit Profile</DSheetTitle>
+                        <DSheetDescription>
+                            Make changes to your profile here. Click save when you're done.
+                        </DSheetDescription>
+                    </DSheetHeader>
+                    <div class="py-4">
+                        <p class="text-sm text-muted-foreground">
+                            This is the basic sheet content. You can add any components or content here.
+                        </p>
+                    </div>
+                    <DSheetFooter>
+                        <DButton @onclick="() => basicOpen = false">Save Changes</DButton>
+                    </DSheetFooter>
+                </DSheetContent>
+            </DSheet>
+        </section>
+
+        <DSeparator />
+
+        <!-- Sheet Sides -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Sheet Sides</h2>
+                <p class="text-sm text-muted-foreground">
+                    The sheet can slide in from any edge of the screen: top, right, bottom, or left.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+                <DSheet @bind-Open="topOpen" Side="top">
+                    <DSheetTrigger>
+                        <DButton Variant="DButtonVariant.Outline" class="w-full">
+                            <LuChevronUp class="mr-2 h-4 w-4" />
+                            Top
+                        </DButton>
+                    </DSheetTrigger>
+                    <DSheetContent>
+                        <DSheetHeader>
+                            <DSheetTitle>Top Sheet</DSheetTitle>
+                            <DSheetDescription>
+                                This sheet slides in from the top of the screen.
+                            </DSheetDescription>
+                        </DSheetHeader>
+                        <div class="py-4">
+                            <p class="text-sm">Perfect for notifications, announcements, or context-aware information.</p>
+                        </div>
+                    </DSheetContent>
+                </DSheet>
+
+                <DSheet @bind-Open="rightOpen" Side="right">
+                    <DSheetTrigger>
+                        <DButton Variant="DButtonVariant.Outline" class="w-full">
+                            <LuChevronRight class="mr-2 h-4 w-4" />
+                            Right
+                        </DButton>
+                    </DSheetTrigger>
+                    <DSheetContent>
+                        <DSheetHeader>
+                            <DSheetTitle>Right Sheet</DSheetTitle>
+                            <DSheetDescription>
+                                This sheet slides in from the right side (default).
+                            </DSheetDescription>
+                        </DSheetHeader>
+                        <div class="py-4">
+                            <p class="text-sm">Commonly used for settings, filters, or detailed information panels.</p>
+                        </div>
+                    </DSheetContent>
+                </DSheet>
+
+                <DSheet @bind-Open="bottomOpen" Side="bottom">
+                    <DSheetTrigger>
+                        <DButton Variant="DButtonVariant.Outline" class="w-full">
+                            <LuChevronDown class="mr-2 h-4 w-4" />
+                            Bottom
+                        </DButton>
+                    </DSheetTrigger>
+                    <DSheetContent>
+                        <DSheetHeader>
+                            <DSheetTitle>Bottom Sheet</DSheetTitle>
+                            <DSheetDescription>
+                                This sheet slides in from the bottom of the screen.
+                            </DSheetDescription>
+                        </DSheetHeader>
+                        <div class="py-4">
+                            <p class="text-sm">Great for mobile-friendly actions, quick options, or filters.</p>
+                        </div>
+                    </DSheetContent>
+                </DSheet>
+
+                <DSheet @bind-Open="leftOpen" Side="left">
+                    <DSheetTrigger>
+                        <DButton Variant="DButtonVariant.Outline" class="w-full">
+                            <LuChevronLeft class="mr-2 h-4 w-4" />
+                            Left
+                        </DButton>
+                    </DSheetTrigger>
+                    <DSheetContent>
+                        <DSheetHeader>
+                            <DSheetTitle>Left Sheet</DSheetTitle>
+                            <DSheetDescription>
+                                This sheet slides in from the left side.
+                            </DSheetDescription>
+                        </DSheetHeader>
+                        <div class="py-4">
+                            <p class="text-sm">Ideal for primary navigation menus or sidebar content.</p>
+                        </div>
+                    </DSheetContent>
+                </DSheet>
+            </div>
+        </section>
+
+        <DSeparator />
+
+        <!-- Sheet with Form -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Sheet with Form</h2>
+                <p class="text-sm text-muted-foreground">
+                    Use a sheet to collect user input without navigating away from the current page.
+                </p>
+            </div>
+            <DSheet @bind-Open="formOpen">
+                <DSheetTrigger>
+                    <DButton>
+                        <LuUser class="mr-2 h-4 w-4" />
+                        Edit Profile
+                    </DButton>
+                </DSheetTrigger>
+                <DSheetContent>
+                    <DSheetHeader>
+                        <DSheetTitle>Edit Profile</DSheetTitle>
+                        <DSheetDescription>
+                            Make changes to your profile here. Click save when you're done.
+                        </DSheetDescription>
+                    </DSheetHeader>
+                    <div class="space-y-4 py-4">
+                        <div class="space-y-2">
+                            <DLabel For="name">Name</DLabel>
+                            <DInput Id="name" @bind-Value="profileName" Placeholder="Enter your name" />
+                        </div>
+                        <div class="space-y-2">
+                            <DLabel For="username">Username</DLabel>
+                            <DInput Id="username" @bind-Value="profileUsername" Placeholder="Enter username" />
+                        </div>
+                        <div class="space-y-2">
+                            <DLabel For="email">Email</DLabel>
+                            <DInput Id="email" @bind-Value="profileEmail" Type="email" Placeholder="email@example.com" />
+                        </div>
+                        <div class="space-y-2">
+                            <DLabel For="bio">Bio</DLabel>
+                            <DTextarea Id="bio" @bind-Value="profileBio" Placeholder="Tell us about yourself..." Rows="4" />
+                        </div>
+                    </div>
+                    <DSheetFooter>
+                        <DButton Variant="DButtonVariant.Outline" @onclick="() => formOpen = false">Cancel</DButton>
+                        <DButton @onclick="SaveProfile">Save Changes</DButton>
+                    </DSheetFooter>
+                </DSheetContent>
+            </DSheet>
+        </section>
+
+        <DSeparator />
+
+        <!-- Navigation Sheet -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Navigation Sheet</h2>
+                <p class="text-sm text-muted-foreground">
+                    A common use case for sheets is as a mobile-friendly navigation menu.
+                </p>
+            </div>
+            <DSheet @bind-Open="navOpen" Side="left">
+                <DSheetTrigger>
+                    <DButton Variant="DButtonVariant.Outline">
+                        <LuMenu class="h-5 w-5" />
+                        <span class="sr-only">Open menu</span>
+                    </DButton>
+                </DSheetTrigger>
+                <DSheetContent>
+                    <DSheetHeader>
+                        <DSheetTitle>Navigation</DSheetTitle>
+                        <DSheetDescription>
+                            Browse the application
+                        </DSheetDescription>
+                    </DSheetHeader>
+                    <div class="py-4">
+                        <nav class="space-y-1">
+                            <a href="/" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all hover:bg-accent hover:text-accent-foreground">
+                                <LuHome class="h-5 w-5" />
+                                Home
+                            </a>
+                            <a href="/components" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all hover:bg-accent hover:text-accent-foreground">
+                                <LuPackage class="h-5 w-5" />
+                                Components
+                            </a>
+                            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all hover:bg-accent hover:text-accent-foreground">
+                                <LuUsers class="h-5 w-5" />
+                                Users
+                            </a>
+                            <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all hover:bg-accent hover:text-accent-foreground">
+                                <LuSettings class="h-5 w-5" />
+                                Settings
+                            </a>
+                        </nav>
+                    </div>
+                </DSheetContent>
+            </DSheet>
+        </section>
+
+        <DSeparator />
+
+        <!-- Settings Sheet -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Settings Sheet</h2>
+                <p class="text-sm text-muted-foreground">
+                    A sheet containing multiple form fields and settings options.
+                </p>
+            </div>
+            <DSheet @bind-Open="settingsOpen">
+                <DSheetTrigger>
+                    <DButton Variant="DButtonVariant.Secondary">
+                        <LuSettings class="mr-2 h-4 w-4" />
+                        Settings
+                    </DButton>
+                </DSheetTrigger>
+                <DSheetContent>
+                    <DSheetHeader>
+                        <DSheetTitle>Settings</DSheetTitle>
+                        <DSheetDescription>
+                            Configure your preferences and account settings.
+                        </DSheetDescription>
+                    </DSheetHeader>
+                    <div class="space-y-6 py-4">
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-semibold">Account</h3>
+                            <div class="space-y-2">
+                                <DLabel For="settings-email">Email Address</DLabel>
+                                <DInput Id="settings-email" Type="email" Value="user@example.com" />
+                            </div>
+                            <div class="space-y-2">
+                                <DLabel For="settings-language">Language</DLabel>
+                                <DInput Id="settings-language" Value="English" />
+                            </div>
+                        </div>
+
+                        <DSeparator />
+
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-semibold">Notifications</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <div class="space-y-0.5">
+                                        <DLabel For="notif-email" class="text-sm font-normal">Email notifications</DLabel>
+                                        <p class="text-xs text-muted-foreground">Receive email about your account activity</p>
+                                    </div>
+                                    <DCheckbox @bind-Checked="emailNotifications" Id="notif-email" />
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="space-y-0.5">
+                                        <DLabel For="notif-marketing" class="text-sm font-normal">Marketing emails</DLabel>
+                                        <p class="text-xs text-muted-foreground">Receive emails about new features and updates</p>
+                                    </div>
+                                    <DCheckbox @bind-Checked="marketingEmails" Id="notif-marketing" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <DSeparator />
+
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-semibold">Privacy</h3>
+                            <div class="flex items-center justify-between">
+                                <div class="space-y-0.5">
+                                    <DLabel For="privacy-public" class="text-sm font-normal">Public profile</DLabel>
+                                    <p class="text-xs text-muted-foreground">Make your profile visible to everyone</p>
+                                </div>
+                                <DCheckbox @bind-Checked="publicProfile" Id="privacy-public" />
+                            </div>
+                        </div>
+                    </div>
+                    <DSheetFooter>
+                        <DButton Variant="DButtonVariant.Outline" @onclick="() => settingsOpen = false">Cancel</DButton>
+                        <DButton @onclick="() => settingsOpen = false">Save Settings</DButton>
+                    </DSheetFooter>
+                </DSheetContent>
+            </DSheet>
+        </section>
+
+        <DSeparator />
+
+        <!-- Add Item Sheet -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Add Item Sheet</h2>
+                <p class="text-sm text-muted-foreground">
+                    A sheet for creating or adding new items with form validation.
+                </p>
+            </div>
+            <DSheet @bind-Open="addItemOpen">
+                <DSheetTrigger>
+                    <DButton>
+                        <LuPlus class="mr-2 h-4 w-4" />
+                        Add New Item
+                    </DButton>
+                </DSheetTrigger>
+                <DSheetContent>
+                    <DSheetHeader>
+                        <DSheetTitle>Add New Item</DSheetTitle>
+                        <DSheetDescription>
+                            Fill in the details below to create a new item in your inventory.
+                        </DSheetDescription>
+                    </DSheetHeader>
+                    <div class="space-y-4 py-4">
+                        <div class="space-y-2">
+                            <DLabel For="item-name">Item Name</DLabel>
+                            <DInput Id="item-name" Placeholder="Enter item name" />
+                        </div>
+                        <div class="space-y-2">
+                            <DLabel For="item-category">Category</DLabel>
+                            <DInput Id="item-category" Placeholder="Electronics, Books, etc." />
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <DLabel For="item-price">Price</DLabel>
+                                <DInput Id="item-price" Type="number" Placeholder="0.00" />
+                            </div>
+                            <div class="space-y-2">
+                                <DLabel For="item-quantity">Quantity</DLabel>
+                                <DInput Id="item-quantity" Type="number" Placeholder="0" />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <DLabel For="item-description">Description</DLabel>
+                            <DTextarea Id="item-description" Placeholder="Enter a detailed description..." Rows="3" />
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <DCheckbox Id="item-featured" />
+                            <DLabel For="item-featured" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                                Mark as featured item
+                            </DLabel>
+                        </div>
+                    </div>
+                    <DSheetFooter>
+                        <DButton Variant="DButtonVariant.Outline" @onclick="() => addItemOpen = false">Cancel</DButton>
+                        <DButton @onclick="() => addItemOpen = false">
+                            <LuCheck class="mr-2 h-4 w-4" />
+                            Add Item
+                        </DButton>
+                    </DSheetFooter>
+                </DSheetContent>
+            </DSheet>
+        </section>
+
+        <DSeparator />
+
+        <!-- Filter Sheet -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Filter Sheet</h2>
+                <p class="text-sm text-muted-foreground">
+                    A sheet from the bottom containing filter options, perfect for mobile experiences.
+                </p>
+            </div>
+            <DSheet @bind-Open="filterOpen" Side="bottom">
+                <DSheetTrigger>
+                    <DButton Variant="DButtonVariant.Outline">
+                        <LuFilter class="mr-2 h-4 w-4" />
+                        Filters
+                    </DButton>
+                </DSheetTrigger>
+                <DSheetContent>
+                    <DSheetHeader>
+                        <DSheetTitle>Filter Results</DSheetTitle>
+                        <DSheetDescription>
+                            Refine your search with these filter options.
+                        </DSheetDescription>
+                    </DSheetHeader>
+                    <div class="space-y-6 py-4">
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-semibold">Status</h3>
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-2">
+                                    <DCheckbox Id="filter-active" />
+                                    <DLabel For="filter-active" class="text-sm font-normal">Active</DLabel>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <DCheckbox Id="filter-pending" />
+                                    <DLabel For="filter-pending" class="text-sm font-normal">Pending</DLabel>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <DCheckbox Id="filter-completed" />
+                                    <DLabel For="filter-completed" class="text-sm font-normal">Completed</DLabel>
+                                </div>
+                            </div>
+                        </div>
+
+                        <DSeparator />
+
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-semibold">Price Range</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-2">
+                                    <DLabel For="price-min">Min</DLabel>
+                                    <DInput Id="price-min" Type="number" Placeholder="0" />
+                                </div>
+                                <div class="space-y-2">
+                                    <DLabel For="price-max">Max</DLabel>
+                                    <DInput Id="price-max" Type="number" Placeholder="1000" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <DSeparator />
+
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-semibold">Category</h3>
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-2">
+                                    <DCheckbox Id="cat-electronics" />
+                                    <DLabel For="cat-electronics" class="text-sm font-normal">Electronics</DLabel>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <DCheckbox Id="cat-clothing" />
+                                    <DLabel For="cat-clothing" class="text-sm font-normal">Clothing</DLabel>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <DCheckbox Id="cat-books" />
+                                    <DLabel For="cat-books" class="text-sm font-normal">Books</DLabel>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <DSheetFooter>
+                        <DButton Variant="DButtonVariant.Outline" @onclick="() => filterOpen = false" class="flex-1">Clear</DButton>
+                        <DButton @onclick="() => filterOpen = false" class="flex-1">Apply Filters</DButton>
+                    </DSheetFooter>
+                </DSheetContent>
+            </DSheet>
+        </section>
+
+        <DSeparator />
+
+        <!-- Programmatic Control -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Programmatic Control</h2>
+                <p class="text-sm text-muted-foreground">
+                    Control sheet visibility programmatically using the Open parameter and button events.
+                </p>
+            </div>
+            <div class="space-y-4">
+                <div class="flex gap-4">
+                    <DButton @onclick="() => programmaticOpen = true">Open Sheet</DButton>
+                    <DButton Variant="DButtonVariant.Outline" @onclick="() => programmaticOpen = false" Disabled="@(!programmaticOpen)">
+                        Close Sheet
+                    </DButton>
+                    <DButton Variant="DButtonVariant.Secondary" @onclick="() => programmaticOpen = !programmaticOpen">
+                        Toggle Sheet
+                    </DButton>
+                </div>
+                <p class="text-sm text-muted-foreground">
+                    Current state: <span class="font-mono font-semibold">@(programmaticOpen ? "Open" : "Closed")</span>
+                </p>
+            </div>
+            <DSheet @bind-Open="programmaticOpen">
+                <DSheetContent>
+                    <DSheetHeader>
+                        <DSheetTitle>Programmatically Controlled</DSheetTitle>
+                        <DSheetDescription>
+                            This sheet is opened and closed through code using the @@bind-Open parameter.
+                        </DSheetDescription>
+                    </DSheetHeader>
+                    <div class="py-4">
+                        <p class="text-sm text-muted-foreground mb-4">
+                            You can control sheet visibility from anywhere in your component using the bound boolean variable.
+                        </p>
+                        <DButton @onclick="() => programmaticOpen = false" class="w-full">
+                            Close from Inside
+                        </DButton>
+                    </div>
+                </DSheetContent>
+            </DSheet>
+        </section>
+
+        <DSeparator />
+
+        <!-- Scrollable Sheet -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Scrollable Content</h2>
+                <p class="text-sm text-muted-foreground">
+                    A sheet with long content that scrolls independently of the header and footer.
+                </p>
+            </div>
+            <DSheet @bind-Open="scrollOpen">
+                <DSheetTrigger>
+                    <DButton Variant="DButtonVariant.Outline">
+                        <LuFileText class="mr-2 h-4 w-4" />
+                        View Details
+                    </DButton>
+                </DSheetTrigger>
+                <DSheetContent>
+                    <DSheetHeader>
+                        <DSheetTitle>Terms and Conditions</DSheetTitle>
+                        <DSheetDescription>
+                            Please read our terms and conditions carefully.
+                        </DSheetDescription>
+                    </DSheetHeader>
+                    <div class="flex-1 overflow-y-auto py-4 pr-4">
+                        <div class="space-y-4 text-sm">
+                            <h3 class="font-semibold">1. Introduction</h3>
+                            <p>
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                            </p>
+                            <h3 class="font-semibold">2. User Responsibilities</h3>
+                            <p>
+                                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                                Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                            </p>
+                            <h3 class="font-semibold">3. Privacy Policy</h3>
+                            <p>
+                                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium,
+                                totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+                            </p>
+                            <h3 class="font-semibold">4. Data Collection</h3>
+                            <p>
+                                Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores
+                                eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.
+                            </p>
+                            <h3 class="font-semibold">5. Intellectual Property</h3>
+                            <p>
+                                At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti
+                                quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa.
+                            </p>
+                            <h3 class="font-semibold">6. Limitation of Liability</h3>
+                            <p>
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                            </p>
+                            <h3 class="font-semibold">7. Termination</h3>
+                            <p>
+                                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                                Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                            </p>
+                            <h3 class="font-semibold">8. Changes to Terms</h3>
+                            <p>
+                                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium,
+                                totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+                            </p>
+                        </div>
+                    </div>
+                    <DSheetFooter>
+                        <DButton Variant="DButtonVariant.Outline" @onclick="() => scrollOpen = false">Decline</DButton>
+                        <DButton @onclick="() => scrollOpen = false">I Agree</DButton>
+                    </DSheetFooter>
+                </DSheetContent>
+            </DSheet>
+        </section>
+
+        <DSeparator />
+
+        <!-- API Reference -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">API Reference</h2>
+                <p class="text-sm text-muted-foreground">
+                    Component properties and their usage.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>DSheet</DCardTitle>
+                        <DCardDescription>The root sheet component that controls the visibility and behavior</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left p-2 font-semibold">Property</th>
+                                        <th class="text-left p-2 font-semibold">Type</th>
+                                        <th class="text-left p-2 font-semibold">Default</th>
+                                        <th class="text-left p-2 font-semibold">Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-mono text-xs">Open</td>
+                                        <td class="p-2 text-muted-foreground">bool</td>
+                                        <td class="p-2 text-muted-foreground">false</td>
+                                        <td class="p-2">Controls whether the sheet is open or closed</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-mono text-xs">OpenChanged</td>
+                                        <td class="p-2 text-muted-foreground">EventCallback&lt;bool&gt;</td>
+                                        <td class="p-2 text-muted-foreground">-</td>
+                                        <td class="p-2">Event callback when the open state changes</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-mono text-xs">Side</td>
+                                        <td class="p-2 text-muted-foreground">string</td>
+                                        <td class="p-2 text-muted-foreground">"right"</td>
+                                        <td class="p-2">The side from which the sheet slides in: "top", "right", "bottom", or "left"</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-mono text-xs">ChildContent</td>
+                                        <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                        <td class="p-2 text-muted-foreground">null</td>
+                                        <td class="p-2">The content of the sheet component</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>DSheetTrigger</DCardTitle>
+                        <DCardDescription>Button or element that opens the sheet when clicked</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left p-2 font-semibold">Property</th>
+                                        <th class="text-left p-2 font-semibold">Type</th>
+                                        <th class="text-left p-2 font-semibold">Default</th>
+                                        <th class="text-left p-2 font-semibold">Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-mono text-xs">ChildContent</td>
+                                        <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                        <td class="p-2 text-muted-foreground">null</td>
+                                        <td class="p-2">Content to display in the trigger (typically a button)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>DSheetContent</DCardTitle>
+                        <DCardDescription>The container for the sheet content with backdrop and close button</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left p-2 font-semibold">Property</th>
+                                        <th class="text-left p-2 font-semibold">Type</th>
+                                        <th class="text-left p-2 font-semibold">Default</th>
+                                        <th class="text-left p-2 font-semibold">Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-mono text-xs">Class</td>
+                                        <td class="p-2 text-muted-foreground">string?</td>
+                                        <td class="p-2 text-muted-foreground">null</td>
+                                        <td class="p-2">Additional CSS classes to apply</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-mono text-xs">ChildContent</td>
+                                        <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                        <td class="p-2 text-muted-foreground">null</td>
+                                        <td class="p-2">The content to display in the sheet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>DSheetHeader</DCardTitle>
+                        <DCardDescription>Container for sheet title and description at the top</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left p-2 font-semibold">Property</th>
+                                        <th class="text-left p-2 font-semibold">Type</th>
+                                        <th class="text-left p-2 font-semibold">Default</th>
+                                        <th class="text-left p-2 font-semibold">Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-mono text-xs">Class</td>
+                                        <td class="p-2 text-muted-foreground">string?</td>
+                                        <td class="p-2 text-muted-foreground">null</td>
+                                        <td class="p-2">Additional CSS classes to apply</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-mono text-xs">ChildContent</td>
+                                        <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                        <td class="p-2 text-muted-foreground">null</td>
+                                        <td class="p-2">Header content (typically DSheetTitle and DSheetDescription)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>DSheetTitle</DCardTitle>
+                        <DCardDescription>The title displayed in the sheet header</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left p-2 font-semibold">Property</th>
+                                        <th class="text-left p-2 font-semibold">Type</th>
+                                        <th class="text-left p-2 font-semibold">Default</th>
+                                        <th class="text-left p-2 font-semibold">Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-mono text-xs">Class</td>
+                                        <td class="p-2 text-muted-foreground">string?</td>
+                                        <td class="p-2 text-muted-foreground">null</td>
+                                        <td class="p-2">Additional CSS classes to apply</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-mono text-xs">ChildContent</td>
+                                        <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                        <td class="p-2 text-muted-foreground">null</td>
+                                        <td class="p-2">The title text content</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>DSheetDescription</DCardTitle>
+                        <DCardDescription>The description displayed in the sheet header</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left p-2 font-semibold">Property</th>
+                                        <th class="text-left p-2 font-semibold">Type</th>
+                                        <th class="text-left p-2 font-semibold">Default</th>
+                                        <th class="text-left p-2 font-semibold">Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-mono text-xs">Class</td>
+                                        <td class="p-2 text-muted-foreground">string?</td>
+                                        <td class="p-2 text-muted-foreground">null</td>
+                                        <td class="p-2">Additional CSS classes to apply</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-mono text-xs">ChildContent</td>
+                                        <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                        <td class="p-2 text-muted-foreground">null</td>
+                                        <td class="p-2">The description text content</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>DSheetFooter</DCardTitle>
+                        <DCardDescription>Container for sheet footer actions at the bottom</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left p-2 font-semibold">Property</th>
+                                        <th class="text-left p-2 font-semibold">Type</th>
+                                        <th class="text-left p-2 font-semibold">Default</th>
+                                        <th class="text-left p-2 font-semibold">Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-mono text-xs">Class</td>
+                                        <td class="p-2 text-muted-foreground">string?</td>
+                                        <td class="p-2 text-muted-foreground">null</td>
+                                        <td class="p-2">Additional CSS classes to apply</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-mono text-xs">ChildContent</td>
+                                        <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                        <td class="p-2 text-muted-foreground">null</td>
+                                        <td class="p-2">Footer content (typically action buttons)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </DCardContent>
+                </DCard>
+            </div>
+        </section>
+
+        <DSeparator />
+
+        <!-- Usage Examples -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Usage</h2>
+                <p class="text-sm text-muted-foreground">
+                    Code examples for common sheet patterns.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Basic Sheet Structure</DCardTitle>
+                    </DCardHeader>
+                    <DCardContent>
+                        <pre class="bg-muted p-4 rounded-md overflow-x-auto text-sm"><code>&lt;DSheet @@bind-Open="isOpen"&gt;
+    &lt;DSheetTrigger&gt;
+        &lt;DButton&gt;Open Sheet&lt;/DButton&gt;
+    &lt;/DSheetTrigger&gt;
+    &lt;DSheetContent&gt;
+        &lt;DSheetHeader&gt;
+            &lt;DSheetTitle&gt;Sheet Title&lt;/DSheetTitle&gt;
+            &lt;DSheetDescription&gt;
+                Sheet description goes here.
+            &lt;/DSheetDescription&gt;
+        &lt;/DSheetHeader&gt;
+        &lt;div class="py-4"&gt;
+            &lt;!-- Your content here --&gt;
+        &lt;/div&gt;
+        &lt;DSheetFooter&gt;
+            &lt;DButton @@onclick="() => isOpen = false"&gt;
+                Save Changes
+            &lt;/DButton&gt;
+        &lt;/DSheetFooter&gt;
+    &lt;/DSheetContent&gt;
+&lt;/DSheet&gt;
+
+@@code {
+    private bool isOpen = false;
+}</code></pre>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Sheet with Different Sides</DCardTitle>
+                    </DCardHeader>
+                    <DCardContent>
+                        <pre class="bg-muted p-4 rounded-md overflow-x-auto text-sm"><code>&lt;!-- Right side (default) --&gt;
+&lt;DSheet @@bind-Open="rightOpen" Side="right"&gt;
+    &lt;DSheetContent&gt;...&lt;/DSheetContent&gt;
+&lt;/DSheet&gt;
+
+&lt;!-- Left side --&gt;
+&lt;DSheet @@bind-Open="leftOpen" Side="left"&gt;
+    &lt;DSheetContent&gt;...&lt;/DSheetContent&gt;
+&lt;/DSheet&gt;
+
+&lt;!-- Top --&gt;
+&lt;DSheet @@bind-Open="topOpen" Side="top"&gt;
+    &lt;DSheetContent&gt;...&lt;/DSheetContent&gt;
+&lt;/DSheet&gt;
+
+&lt;!-- Bottom --&gt;
+&lt;DSheet @@bind-Open="bottomOpen" Side="bottom"&gt;
+    &lt;DSheetContent&gt;...&lt;/DSheetContent&gt;
+&lt;/DSheet&gt;</code></pre>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Sheet with Form</DCardTitle>
+                    </DCardHeader>
+                    <DCardContent>
+                        <pre class="bg-muted p-4 rounded-md overflow-x-auto text-sm"><code>&lt;DSheet @@bind-Open="formOpen"&gt;
+    &lt;DSheetTrigger&gt;
+        &lt;DButton&gt;Edit Profile&lt;/DButton&gt;
+    &lt;/DSheetTrigger&gt;
+    &lt;DSheetContent&gt;
+        &lt;DSheetHeader&gt;
+            &lt;DSheetTitle&gt;Edit Profile&lt;/DSheetTitle&gt;
+            &lt;DSheetDescription&gt;
+                Make changes to your profile here.
+            &lt;/DSheetDescription&gt;
+        &lt;/DSheetHeader&gt;
+        &lt;div class="space-y-4 py-4"&gt;
+            &lt;div class="space-y-2"&gt;
+                &lt;DLabel For="name"&gt;Name&lt;/DLabel&gt;
+                &lt;DInput Id="name" @@bind-Value="name" /&gt;
+            &lt;/div&gt;
+            &lt;div class="space-y-2"&gt;
+                &lt;DLabel For="email"&gt;Email&lt;/DLabel&gt;
+                &lt;DInput Id="email" @@bind-Value="email" /&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;DSheetFooter&gt;
+            &lt;DButton Variant="DButtonVariant.Outline"
+                     @@onclick="() => formOpen = false"&gt;
+                Cancel
+            &lt;/DButton&gt;
+            &lt;DButton @@onclick="SaveProfile"&gt;
+                Save Changes
+            &lt;/DButton&gt;
+        &lt;/DSheetFooter&gt;
+    &lt;/DSheetContent&gt;
+&lt;/DSheet&gt;
+
+@@code {
+    private bool formOpen = false;
+    private string name = "";
+    private string email = "";
+
+    private void SaveProfile()
+    {
+        // Save logic here
+        formOpen = false;
+    }
+}</code></pre>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Programmatic Control</DCardTitle>
+                    </DCardHeader>
+                    <DCardContent>
+                        <pre class="bg-muted p-4 rounded-md overflow-x-auto text-sm"><code>&lt;DButton @@onclick="() => sheetOpen = true"&gt;
+    Open Sheet
+&lt;/DButton&gt;
+
+&lt;DButton @@onclick="() => sheetOpen = false"&gt;
+    Close Sheet
+&lt;/DButton&gt;
+
+&lt;DSheet @@bind-Open="sheetOpen"&gt;
+    &lt;DSheetContent&gt;
+        &lt;DSheetHeader&gt;
+            &lt;DSheetTitle&gt;Programmatic Control&lt;/DSheetTitle&gt;
+        &lt;/DSheetHeader&gt;
+        &lt;div class="py-4"&gt;
+            &lt;DButton @@onclick="() => sheetOpen = false"&gt;
+                Close from Inside
+            &lt;/DButton&gt;
+        &lt;/div&gt;
+    &lt;/DSheetContent&gt;
+&lt;/DSheet&gt;
+
+@@code {
+    private bool sheetOpen = false;
+}</code></pre>
+                    </DCardContent>
+                </DCard>
+            </div>
+        </section>
+
+        <DSeparator />
+
+        <!-- Best Practices -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Best Practices</h2>
+                <p class="text-sm text-muted-foreground">
+                    Guidelines for using sheets effectively in your application.
+                </p>
+            </div>
+            <DCard>
+                <DCardContent class="pt-6">
+                    <ul class="space-y-2 list-disc list-inside">
+                        <li class="text-sm">Use sheets for supplementary content that doesn't require full page navigation</li>
+                        <li class="text-sm">Choose the appropriate side based on content type (navigation from left, details from right)</li>
+                        <li class="text-sm">Keep sheet content focused and avoid nesting multiple sheets</li>
+                        <li class="text-sm">Always provide a clear way to close the sheet (close button, cancel action, or backdrop click)</li>
+                        <li class="text-sm">Use DSheetHeader with title and description for better accessibility and context</li>
+                        <li class="text-sm">Place primary actions in the DSheetFooter for consistent positioning</li>
+                        <li class="text-sm">Consider using bottom sheets for mobile-friendly filter or action panels</li>
+                        <li class="text-sm">For long content, ensure proper scrolling within the sheet body</li>
+                        <li class="text-sm">Use programmatic control when sheets need to respond to external events</li>
+                        <li class="text-sm">Maintain consistent sheet behavior across your application for better UX</li>
+                    </ul>
+                </DCardContent>
+            </DCard>
+        </section>
+    </div>
+</div>
+
+@code {
+    private bool basicOpen = false;
+    private bool topOpen = false;
+    private bool rightOpen = false;
+    private bool bottomOpen = false;
+    private bool leftOpen = false;
+    private bool formOpen = false;
+    private bool navOpen = false;
+    private bool settingsOpen = false;
+    private bool addItemOpen = false;
+    private bool filterOpen = false;
+    private bool programmaticOpen = false;
+    private bool scrollOpen = false;
+
+    private string profileName = "Pedro Duarte";
+    private string profileUsername = "peduarte";
+    private string profileEmail = "pedro@example.com";
+    private string profileBio = "I'm a product designer focused on building great user experiences.";
+
+    private bool emailNotifications = true;
+    private bool marketingEmails = false;
+    private bool publicProfile = false;
+
+    private void SaveProfile()
+    {
+        formOpen = false;
+    }
+}

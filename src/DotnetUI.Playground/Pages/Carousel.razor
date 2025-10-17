@@ -1,0 +1,397 @@
+@page "/carousel"
+
+<PageTitle>Carousel - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Carousel</h1>
+        <p class="text-xl text-muted-foreground">
+            A carousel component for cycling through elements like a slideshow
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-8">
+        <!-- Basic Carousel -->
+        <div class="space-y-4">
+            <div>
+                <h2 class="text-2xl font-semibold tracking-tight">Basic Carousel</h2>
+                <p class="text-sm text-muted-foreground">A simple carousel with multiple slides</p>
+            </div>
+
+            <DCarousel Class="w-full max-w-xs mx-auto">
+                <DCarouselContent>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex aspect-square items-center justify-center p-6">
+                                <span class="text-4xl font-semibold">1</span>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex aspect-square items-center justify-center p-6">
+                                <span class="text-4xl font-semibold">2</span>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex aspect-square items-center justify-center p-6">
+                                <span class="text-4xl font-semibold">3</span>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex aspect-square items-center justify-center p-6">
+                                <span class="text-4xl font-semibold">4</span>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex aspect-square items-center justify-center p-6">
+                                <span class="text-4xl font-semibold">5</span>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                </DCarouselContent>
+            </DCarousel>
+        </div>
+
+        <DSeparator />
+
+        <!-- Carousel with Controls -->
+        <div class="space-y-4">
+            <div>
+                <h2 class="text-2xl font-semibold tracking-tight">With Navigation Controls</h2>
+                <p class="text-sm text-muted-foreground">Carousel with previous and next buttons</p>
+            </div>
+
+            <DCarousel Class="w-full max-w-xs mx-auto">
+                <DCarouselContent>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex aspect-square items-center justify-center p-6">
+                                <div class="text-center space-y-2">
+                                    <LuHome class="w-12 h-12 mx-auto text-primary" />
+                                    <p class="text-lg font-semibold">Home</p>
+                                </div>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex aspect-square items-center justify-center p-6">
+                                <div class="text-center space-y-2">
+                                    <LuShoppingCart class="w-12 h-12 mx-auto text-primary" />
+                                    <p class="text-lg font-semibold">Shop</p>
+                                </div>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex aspect-square items-center justify-center p-6">
+                                <div class="text-center space-y-2">
+                                    <LuUser class="w-12 h-12 mx-auto text-primary" />
+                                    <p class="text-lg font-semibold">Profile</p>
+                                </div>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex aspect-square items-center justify-center p-6">
+                                <div class="text-center space-y-2">
+                                    <LuSettings class="w-12 h-12 mx-auto text-primary" />
+                                    <p class="text-lg font-semibold">Settings</p>
+                                </div>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                </DCarouselContent>
+                <DCarouselPrevious />
+                <DCarouselNext />
+            </DCarousel>
+        </div>
+
+        <DSeparator />
+
+        <!-- Carousel with Auto-play -->
+        <div class="space-y-4">
+            <div>
+                <h2 class="text-2xl font-semibold tracking-tight">Auto-play Carousel</h2>
+                <p class="text-sm text-muted-foreground">Automatically cycles through slides with custom interval</p>
+            </div>
+
+            <DCarousel Class="w-full max-w-xs mx-auto" AutoPlay AutoPlayInterval="3000">
+                <DCarouselContent>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex aspect-video items-center justify-center p-6 bg-gradient-to-br from-blue-500 to-blue-600">
+                                <span class="text-3xl font-bold text-white">Slide 1</span>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex aspect-video items-center justify-center p-6 bg-gradient-to-br from-purple-500 to-purple-600">
+                                <span class="text-3xl font-bold text-white">Slide 2</span>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex aspect-video items-center justify-center p-6 bg-gradient-to-br from-pink-500 to-pink-600">
+                                <span class="text-3xl font-bold text-white">Slide 3</span>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                </DCarouselContent>
+                <DCarouselPrevious />
+                <DCarouselNext />
+            </DCarousel>
+        </div>
+
+        <DSeparator />
+
+        <!-- Vertical Carousel -->
+        <div class="space-y-4">
+            <div>
+                <h2 class="text-2xl font-semibold tracking-tight">Vertical Orientation</h2>
+                <p class="text-sm text-muted-foreground">Carousel with vertical scrolling</p>
+            </div>
+
+            <DCarousel Class="w-full max-w-xs mx-auto" Orientation="DCarouselOrientation.Vertical">
+                <DCarouselContent Class="h-[400px]">
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex items-center justify-center p-6 h-[120px]">
+                                <div class="text-center">
+                                    <p class="text-2xl font-semibold">Item 1</p>
+                                    <p class="text-sm text-muted-foreground">Vertical slide</p>
+                                </div>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex items-center justify-center p-6 h-[120px]">
+                                <div class="text-center">
+                                    <p class="text-2xl font-semibold">Item 2</p>
+                                    <p class="text-sm text-muted-foreground">Vertical slide</p>
+                                </div>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex items-center justify-center p-6 h-[120px]">
+                                <div class="text-center">
+                                    <p class="text-2xl font-semibold">Item 3</p>
+                                    <p class="text-sm text-muted-foreground">Vertical slide</p>
+                                </div>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex items-center justify-center p-6 h-[120px]">
+                                <div class="text-center">
+                                    <p class="text-2xl font-semibold">Item 4</p>
+                                    <p class="text-sm text-muted-foreground">Vertical slide</p>
+                                </div>
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                </DCarouselContent>
+                <DCarouselPrevious />
+                <DCarouselNext />
+            </DCarousel>
+        </div>
+
+        <DSeparator />
+
+        <!-- Carousel with Multiple Items -->
+        <div class="space-y-4">
+            <div>
+                <h2 class="text-2xl font-semibold tracking-tight">Multiple Items Per View</h2>
+                <p class="text-sm text-muted-foreground">Display multiple items at once</p>
+            </div>
+
+            <DCarousel Class="w-full max-w-2xl mx-auto">
+                <DCarouselContent>
+                    @for (int i = 1; i <= 10; i++)
+                    {
+                        int slideNumber = i;
+                        <DCarouselItem Class="md:basis-1/2 lg:basis-1/3">
+                            <div class="p-1">
+                                <DCard>
+                                    <DCardContent class="flex aspect-square items-center justify-center p-6">
+                                        <span class="text-3xl font-semibold">@slideNumber</span>
+                                    </DCardContent>
+                                </DCard>
+                            </div>
+                        </DCarouselItem>
+                    }
+                </DCarouselContent>
+                <DCarouselPrevious />
+                <DCarouselNext />
+            </DCarousel>
+        </div>
+
+        <DSeparator />
+
+        <!-- Carousel with Indicators -->
+        <div class="space-y-4">
+            <div>
+                <h2 class="text-2xl font-semibold tracking-tight">With Indicators</h2>
+                <p class="text-sm text-muted-foreground">Carousel with dot indicators for navigation</p>
+            </div>
+
+            <DCarousel Class="w-full max-w-xs mx-auto" ShowIndicators>
+                <DCarouselContent>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex aspect-video items-center justify-center p-6">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80"
+                                     alt="Image 1"
+                                     class="w-full h-full object-cover rounded-md" />
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex aspect-video items-center justify-center p-6">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80"
+                                     alt="Image 2"
+                                     class="w-full h-full object-cover rounded-md" />
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                    <DCarouselItem>
+                        <DCard>
+                            <DCardContent class="flex aspect-video items-center justify-center p-6">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80"
+                                     alt="Image 3"
+                                     class="w-full h-full object-cover rounded-md" />
+                            </DCardContent>
+                        </DCard>
+                    </DCarouselItem>
+                </DCarouselContent>
+                <DCarouselPrevious />
+                <DCarouselNext />
+            </DCarousel>
+        </div>
+
+        <DSeparator />
+
+        <!-- Product Showcase Carousel -->
+        <div class="space-y-4">
+            <div>
+                <h2 class="text-2xl font-semibold tracking-tight">Product Showcase</h2>
+                <p class="text-sm text-muted-foreground">Real-world example with product cards</p>
+            </div>
+
+            <DCarousel Class="w-full max-w-4xl mx-auto" AutoPlay AutoPlayInterval="4000">
+                <DCarouselContent>
+                    <DCarouselItem Class="md:basis-1/2 lg:basis-1/3">
+                        <div class="p-1">
+                            <DCard>
+                                <DCardContent class="p-0">
+                                    <div class="aspect-square bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center">
+                                        <LuLaptop class="w-16 h-16 text-slate-600" />
+                                    </div>
+                                </DCardContent>
+                                <DCardFooter class="flex flex-col items-start gap-2">
+                                    <p class="font-semibold">Premium Laptop</p>
+                                    <p class="text-2xl font-bold">$1,299</p>
+                                </DCardFooter>
+                            </DCard>
+                        </div>
+                    </DCarouselItem>
+                    <DCarouselItem Class="md:basis-1/2 lg:basis-1/3">
+                        <div class="p-1">
+                            <DCard>
+                                <DCardContent class="p-0">
+                                    <div class="aspect-square bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
+                                        <LuSmartphone class="w-16 h-16 text-blue-600" />
+                                    </div>
+                                </DCardContent>
+                                <DCardFooter class="flex flex-col items-start gap-2">
+                                    <p class="font-semibold">Smartphone Pro</p>
+                                    <p class="text-2xl font-bold">$899</p>
+                                </DCardFooter>
+                            </DCard>
+                        </div>
+                    </DCarouselItem>
+                    <DCarouselItem Class="md:basis-1/2 lg:basis-1/3">
+                        <div class="p-1">
+                            <DCard>
+                                <DCardContent class="p-0">
+                                    <div class="aspect-square bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center">
+                                        <LuHeadphones class="w-16 h-16 text-purple-600" />
+                                    </div>
+                                </DCardContent>
+                                <DCardFooter class="flex flex-col items-start gap-2">
+                                    <p class="font-semibold">Wireless Headphones</p>
+                                    <p class="text-2xl font-bold">$349</p>
+                                </DCardFooter>
+                            </DCard>
+                        </div>
+                    </DCarouselItem>
+                    <DCarouselItem Class="md:basis-1/2 lg:basis-1/3">
+                        <div class="p-1">
+                            <DCard>
+                                <DCardContent class="p-0">
+                                    <div class="aspect-square bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center">
+                                        <LuWatch class="w-16 h-16 text-green-600" />
+                                    </div>
+                                </DCardContent>
+                                <DCardFooter class="flex flex-col items-start gap-2">
+                                    <p class="font-semibold">Smart Watch</p>
+                                    <p class="text-2xl font-bold">$449</p>
+                                </DCardFooter>
+                            </DCard>
+                        </div>
+                    </DCarouselItem>
+                    <DCarouselItem Class="md:basis-1/2 lg:basis-1/3">
+                        <div class="p-1">
+                            <DCard>
+                                <DCardContent class="p-0">
+                                    <div class="aspect-square bg-gradient-to-br from-orange-100 to-orange-200 flex items-center justify-center">
+                                        <LuTablet class="w-16 h-16 text-orange-600" />
+                                    </div>
+                                </DCardContent>
+                                <DCardFooter class="flex flex-col items-start gap-2">
+                                    <p class="font-semibold">Tablet Device</p>
+                                    <p class="text-2xl font-bold">$699</p>
+                                </DCardFooter>
+                            </DCard>
+                        </div>
+                    </DCarouselItem>
+                    <DCarouselItem Class="md:basis-1/2 lg:basis-1/3">
+                        <div class="p-1">
+                            <DCard>
+                                <DCardContent class="p-0">
+                                    <div class="aspect-square bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center">
+                                        <LuGamepad2 class="w-16 h-16 text-red-600" />
+                                    </div>
+                                </DCardContent>
+                                <DCardFooter class="flex flex-col items-start gap-2">
+                                    <p class="font-semibold">Gaming Console</p>
+                                    <p class="text-2xl font-bold">$499</p>
+                                </DCardFooter>
+                            </DCard>
+                        </div>
+                    </DCarouselItem>
+                </DCarouselContent>
+                <DCarouselPrevious />
+                <DCarouselNext />
+            </DCarousel>
+        </div>
+    </div>
+</div>

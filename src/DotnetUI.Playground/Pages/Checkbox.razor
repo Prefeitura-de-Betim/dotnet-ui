@@ -1,0 +1,158 @@
+@page "/checkbox"
+
+<PageTitle>Checkbox - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Checkbox</h1>
+        <p class="text-xl text-muted-foreground">
+            A control that allows the user to toggle between checked and not checked
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-8">
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Default</h2>
+            <p class="text-sm text-muted-foreground">
+                A basic checkbox component
+            </p>
+            <div class="flex items-center space-x-2">
+                <DCheckbox @bind-Checked="@basicChecked" Id="basic" />
+                <DLabel For="basic" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                    Accept terms and conditions
+                </DLabel>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Checked State</h2>
+            <p class="text-sm text-muted-foreground">
+                Checkbox in a checked state
+            </p>
+            <div class="flex items-center space-x-2">
+                <DCheckbox @bind-Checked="@checkedState" Id="checked" />
+                <DLabel For="checked" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                    Subscribe to newsletter
+                </DLabel>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Disabled State</h2>
+            <p class="text-sm text-muted-foreground">
+                Checkboxes that are disabled and cannot be interacted with
+            </p>
+            <div class="space-y-3">
+                <div class="flex items-center space-x-2">
+                    <DCheckbox Disabled Id="disabled-unchecked" />
+                    <DLabel For="disabled-unchecked" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                        Disabled unchecked
+                    </DLabel>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <DCheckbox Disabled Checked="true" Id="disabled-checked" />
+                    <DLabel For="disabled-checked" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                        Disabled checked
+                    </DLabel>
+                </div>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">With Text</h2>
+            <p class="text-sm text-muted-foreground">
+                Checkboxes with descriptive labels and text
+            </p>
+            <div class="space-y-4">
+                <div class="flex items-start space-x-2">
+                    <DCheckbox @bind-Checked="@mobileChecked" Id="mobile" class="mt-1" />
+                    <div class="grid gap-1.5 leading-none">
+                        <DLabel For="mobile" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                            Mobile notifications
+                        </DLabel>
+                        <p class="text-sm text-muted-foreground">
+                            Receive notifications on your mobile device
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-2">
+                    <DCheckbox @bind-Checked="@emailChecked" Id="email" class="mt-1" />
+                    <div class="grid gap-1.5 leading-none">
+                        <DLabel For="email" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                            Email notifications
+                        </DLabel>
+                        <p class="text-sm text-muted-foreground">
+                            Receive notifications via email
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Form Example</h2>
+            <p class="text-sm text-muted-foreground">
+                Multiple checkboxes in a form layout
+            </p>
+            <div class="rounded-lg border p-4 space-y-4 max-w-md">
+                <div class="space-y-2">
+                    <h3 class="text-lg font-medium">Privacy Settings</h3>
+                    <p class="text-sm text-muted-foreground">
+                        Manage your privacy and notification preferences
+                    </p>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2">
+                        <DCheckbox @bind-Checked="@marketingEmails" Id="marketing" />
+                        <DLabel For="marketing" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                            Marketing emails
+                        </DLabel>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <DCheckbox @bind-Checked="@securityEmails" Id="security" />
+                        <DLabel For="security" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                            Security emails
+                        </DLabel>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <DCheckbox @bind-Checked="@socialNotifications" Id="social" />
+                        <DLabel For="social" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                            Social notifications
+                        </DLabel>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <DCheckbox @bind-Checked="@updateNotifications" Id="updates" />
+                        <DLabel For="updates" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                            Product updates
+                        </DLabel>
+                    </div>
+                </div>
+                <div class="flex justify-end pt-2">
+                    <DButton SizeVariant="DButtonSizeVariant.Small">Save preferences</DButton>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private bool basicChecked = false;
+    private bool checkedState = true;
+    private bool mobileChecked = true;
+    private bool emailChecked = false;
+    private bool marketingEmails = true;
+    private bool securityEmails = true;
+    private bool socialNotifications = false;
+    private bool updateNotifications = true;
+}

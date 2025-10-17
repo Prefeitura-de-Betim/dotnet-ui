@@ -1,0 +1,240 @@
+@page "/collapsible"
+
+<PageTitle>Collapsible - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Collapsible</h1>
+        <p class="text-xl text-muted-foreground">
+            An interactive component which expands/collapses a panel
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-8">
+        <div class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Basic Collapsible</h2>
+                <p class="text-sm text-muted-foreground">
+                    A simple collapsible with default styling
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <DCollapsible>
+                        <div class="flex items-center justify-between space-x-4">
+                            <h4 class="text-sm font-semibold">
+                                @starred people starred this repository
+                            </h4>
+                            <DCollapsibleTrigger class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background hover:bg-accent hover:text-accent-foreground h-9 w-9 p-0">
+                                <LuChevronsUpDown class="h-4 w-4" />
+                                <span class="sr-only">Toggle</span>
+                            </DCollapsibleTrigger>
+                        </div>
+                        <div class="rounded-md border px-4 py-3 font-mono text-sm">
+                            @@peduarte
+                        </div>
+                        <DCollapsibleContent class="space-y-2">
+                            <div class="rounded-md border px-4 py-3 font-mono text-sm">
+                                @@radix-ui
+                            </div>
+                            <div class="rounded-md border px-4 py-3 font-mono text-sm">
+                                @@stitchesjs
+                            </div>
+                            <div class="rounded-md border px-4 py-3 font-mono text-sm">
+                                @@modulz
+                            </div>
+                        </DCollapsibleContent>
+                    </DCollapsible>
+                </DCardContent>
+            </DCard>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Controlled Collapsible</h2>
+                <p class="text-sm text-muted-foreground">
+                    Control the open state programmatically
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6 space-y-4">
+                    <div class="flex gap-2">
+                        <DButton @onclick="OpenCollapsible" SizeVariant="DButtonSizeVariant.Small">
+                            Open
+                        </DButton>
+                        <DButton @onclick="CloseCollapsible" Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small">
+                            Close
+                        </DButton>
+                        <DButton @onclick="ToggleCollapsible" Variant="DButtonVariant.Secondary" SizeVariant="DButtonSizeVariant.Small">
+                            Toggle
+                        </DButton>
+                    </div>
+                    <DCollapsible @bind-Open="isOpen">
+                        <div class="flex items-center justify-between space-x-4">
+                            <h4 class="text-sm font-semibold">
+                                Controlled state: @(isOpen ? "Open" : "Closed")
+                            </h4>
+                            <DCollapsibleTrigger class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background hover:bg-accent hover:text-accent-foreground h-9 w-9 p-0">
+                                <LuChevronsUpDown class="h-4 w-4" />
+                                <span class="sr-only">Toggle</span>
+                            </DCollapsibleTrigger>
+                        </div>
+                        <div class="rounded-md border px-4 py-3 font-mono text-sm">
+                            First item
+                        </div>
+                        <DCollapsibleContent class="space-y-2">
+                            <div class="rounded-md border px-4 py-3 font-mono text-sm">
+                                Second item
+                            </div>
+                            <div class="rounded-md border px-4 py-3 font-mono text-sm">
+                                Third item
+                            </div>
+                        </DCollapsibleContent>
+                    </DCollapsible>
+                </DCardContent>
+            </DCard>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Custom Trigger</h2>
+                <p class="text-sm text-muted-foreground">
+                    Use custom styled triggers with buttons and icons
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <DCollapsible>
+                        <div class="flex items-center justify-between space-x-4">
+                            <div class="flex items-center gap-2">
+                                <LuInfo class="h-4 w-4 text-blue-500" />
+                                <h4 class="text-sm font-semibold">
+                                    Important Information
+                                </h4>
+                            </div>
+                            <DCollapsibleTrigger>
+                                <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small">
+                                    <LuChevronDown class="h-4 w-4" />
+                                    Show Details
+                                </DButton>
+                            </DCollapsibleTrigger>
+                        </div>
+                        <DCollapsibleContent>
+                            <div class="rounded-md border border-blue-200 bg-blue-50 px-4 py-3 text-sm mt-2">
+                                <p class="text-blue-900">
+                                    This is additional information that can be shown or hidden.
+                                    The collapsible component is perfect for FAQ sections, settings panels,
+                                    and any content that benefits from progressive disclosure.
+                                </p>
+                            </div>
+                        </DCollapsibleContent>
+                    </DCollapsible>
+                </DCardContent>
+            </DCard>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Multiple Collapsibles</h2>
+                <p class="text-sm text-muted-foreground">
+                    Multiple independent collapsible sections
+                </p>
+            </div>
+            <div class="w-full max-w-md space-y-2">
+                <DCollapsible>
+                    <DCard>
+                        <DCardHeader class="pb-3">
+                            <div class="flex items-center justify-between">
+                                <DCardTitle class="text-base">What is DotnetUI?</DCardTitle>
+                                <DCollapsibleTrigger class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background hover:bg-accent hover:text-accent-foreground h-9 w-9 p-0">
+                                    <LuPlus class="h-4 w-4" />
+                                    <span class="sr-only">Toggle</span>
+                                </DCollapsibleTrigger>
+                            </div>
+                        </DCardHeader>
+                        <DCollapsibleContent>
+                            <DCardContent>
+                                <p class="text-sm text-muted-foreground">
+                                    DotnetUI is a Blazor component library inspired by shadcn/ui,
+                                    providing beautifully designed components built with Tailwind CSS.
+                                </p>
+                            </DCardContent>
+                        </DCollapsibleContent>
+                    </DCard>
+                </DCollapsible>
+
+                <DCollapsible>
+                    <DCard>
+                        <DCardHeader class="pb-3">
+                            <div class="flex items-center justify-between">
+                                <DCardTitle class="text-base">How do I install it?</DCardTitle>
+                                <DCollapsibleTrigger class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background hover:bg-accent hover:text-accent-foreground h-9 w-9 p-0">
+                                    <LuPlus class="h-4 w-4" />
+                                    <span class="sr-only">Toggle</span>
+                                </DCollapsibleTrigger>
+                            </div>
+                        </DCardHeader>
+                        <DCollapsibleContent>
+                            <DCardContent>
+                                <p class="text-sm text-muted-foreground">
+                                    Install DotnetUI via NuGet package manager or by adding the components
+                                    directly to your Blazor project.
+                                </p>
+                            </DCardContent>
+                        </DCollapsibleContent>
+                    </DCard>
+                </DCollapsible>
+
+                <DCollapsible>
+                    <DCard>
+                        <DCardHeader class="pb-3">
+                            <div class="flex items-center justify-between">
+                                <DCardTitle class="text-base">Is it free to use?</DCardTitle>
+                                <DCollapsibleTrigger class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background hover:bg-accent hover:text-accent-foreground h-9 w-9 p-0">
+                                    <LuPlus class="h-4 w-4" />
+                                    <span class="sr-only">Toggle</span>
+                                </DCollapsibleTrigger>
+                            </div>
+                        </DCardHeader>
+                        <DCollapsibleContent>
+                            <DCardContent>
+                                <p class="text-sm text-muted-foreground">
+                                    Yes! DotnetUI is open source and free to use in your projects,
+                                    both personal and commercial.
+                                </p>
+                            </DCardContent>
+                        </DCollapsibleContent>
+                    </DCard>
+                </DCollapsible>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private bool isOpen = false;
+    private int starred = 3;
+
+    private void OpenCollapsible()
+    {
+        isOpen = true;
+    }
+
+    private void CloseCollapsible()
+    {
+        isOpen = false;
+    }
+
+    private void ToggleCollapsible()
+    {
+        isOpen = !isOpen;
+    }
+}

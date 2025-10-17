@@ -1,0 +1,10 @@
+@namespace DotnetUI.Components
+@inherits DPopoverContentBase
+
+@if (Popover?.Open == true)
+{
+    <div @attributes="AdditionalAttributes"
+         class="@ComputedClass">
+        @ChildContent
+    </div>
+}

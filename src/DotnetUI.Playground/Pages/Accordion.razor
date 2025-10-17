@@ -1,0 +1,415 @@
+@page "/accordion"
+
+<PageTitle>Accordion - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Accordion</h1>
+        <p class="text-xl text-muted-foreground">
+            A vertically stacked set of interactive headings that each reveal a section of content.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <!-- Basic Accordion Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Basic Accordion</h2>
+            <p class="text-muted-foreground mb-4">A simple accordion with a single item that can be toggled open and closed.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Click on the accordion item to expand it</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DAccordion Value="item-1" Collapsible>
+                    <DAccordionItem Value="item-1">
+                        <DAccordionTrigger>Is it accessible?</DAccordionTrigger>
+                        <DAccordionContent>
+                            Yes. It adheres to the WAI-ARIA design pattern.
+                        </DAccordionContent>
+                    </DAccordionItem>
+                </DAccordion>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>&lt;DAccordion Value="item-1" Collapsible&gt;
+    &lt;DAccordionItem Value="item-1"&gt;
+        &lt;DAccordionTrigger&gt;Is it accessible?&lt;/DAccordionTrigger&gt;
+        &lt;DAccordionContent&gt;
+            Yes. It adheres to the WAI-ARIA design pattern.
+        &lt;/DAccordionContent&gt;
+    &lt;/DAccordionItem&gt;
+&lt;/DAccordion&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Multiple Items Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Accordion with Multiple Items</h2>
+            <p class="text-muted-foreground mb-4">An accordion containing multiple items. Only one item can be open at a time.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Frequently Asked Questions</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DAccordion Value="@selectedValue" ValueChanged="@((value) => selectedValue = value)" Collapsible>
+                    <DAccordionItem Value="item-1">
+                        <DAccordionTrigger>Is it accessible?</DAccordionTrigger>
+                        <DAccordionContent>
+                            Yes. It adheres to the WAI-ARIA design pattern and provides keyboard navigation.
+                        </DAccordionContent>
+                    </DAccordionItem>
+                    <DAccordionItem Value="item-2">
+                        <DAccordionTrigger>Is it styled?</DAccordionTrigger>
+                        <DAccordionContent>
+                            Yes. It comes with default styles that match the shadcn/ui design system and can be customized.
+                        </DAccordionContent>
+                    </DAccordionItem>
+                    <DAccordionItem Value="item-3">
+                        <DAccordionTrigger>Is it animated?</DAccordionTrigger>
+                        <DAccordionContent>
+                            Yes. The accordion content smoothly transitions when opening and closing for a polished user experience.
+                        </DAccordionContent>
+                    </DAccordionItem>
+                </DAccordion>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>@@code {
+    private string selectedValue = "item-1";
+}
+
+&lt;DAccordion Value="@@selectedValue" ValueChanged="@@((value) => selectedValue = value)" Collapsible&gt;
+    &lt;DAccordionItem Value="item-1"&gt;
+        &lt;DAccordionTrigger&gt;Is it accessible?&lt;/DAccordionTrigger&gt;
+        &lt;DAccordionContent&gt;
+            Yes. It adheres to the WAI-ARIA design pattern.
+        &lt;/DAccordionContent&gt;
+    &lt;/DAccordionItem&gt;
+    &lt;DAccordionItem Value="item-2"&gt;
+        &lt;DAccordionTrigger&gt;Is it styled?&lt;/DAccordionTrigger&gt;
+        &lt;DAccordionContent&gt;
+            Yes. It comes with default styles.
+        &lt;/DAccordionContent&gt;
+    &lt;/DAccordionItem&gt;
+    &lt;DAccordionItem Value="item-3"&gt;
+        &lt;DAccordionTrigger&gt;Is it animated?&lt;/DAccordionTrigger&gt;
+        &lt;DAccordionContent&gt;
+            Yes. The accordion content smoothly transitions.
+        &lt;/DAccordionContent&gt;
+    &lt;/DAccordionItem&gt;
+&lt;/DAccordion&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Non-Collapsible Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Non-Collapsible Accordion</h2>
+            <p class="text-muted-foreground mb-4">Set Collapsible to false to prevent closing the active item.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>One item must always be open</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DAccordion Value="@nonCollapsibleValue" ValueChanged="@((value) => nonCollapsibleValue = value)" Collapsible="false">
+                    <DAccordionItem Value="item-1">
+                        <DAccordionTrigger>What is DotnetUI?</DAccordionTrigger>
+                        <DAccordionContent>
+                            DotnetUI is a modern component library for Blazor applications, inspired by shadcn/ui.
+                        </DAccordionContent>
+                    </DAccordionItem>
+                    <DAccordionItem Value="item-2">
+                        <DAccordionTrigger>How do I install it?</DAccordionTrigger>
+                        <DAccordionContent>
+                            You can install DotnetUI via NuGet package manager or by adding the package reference to your project file.
+                        </DAccordionContent>
+                    </DAccordionItem>
+                    <DAccordionItem Value="item-3">
+                        <DAccordionTrigger>Is it free?</DAccordionTrigger>
+                        <DAccordionContent>
+                            Yes, DotnetUI is completely free and open-source under the MIT license.
+                        </DAccordionContent>
+                    </DAccordionItem>
+                </DAccordion>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>@@code {
+    private string nonCollapsibleValue = "item-1";
+}
+
+&lt;DAccordion Value="@@nonCollapsibleValue"
+            ValueChanged="@@((value) => nonCollapsibleValue = value)"
+            Collapsible="false"&gt;
+    &lt;DAccordionItem Value="item-1"&gt;
+        &lt;DAccordionTrigger&gt;What is DotnetUI?&lt;/DAccordionTrigger&gt;
+        &lt;DAccordionContent&gt;
+            DotnetUI is a modern component library for Blazor.
+        &lt;/DAccordionContent&gt;
+    &lt;/DAccordionItem&gt;
+    &lt;!-- More items... --&gt;
+&lt;/DAccordion&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Styled Accordion Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Custom Styled Accordion</h2>
+            <p class="text-muted-foreground mb-4">Customize the accordion appearance using the Class parameter.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Accordion with custom styling</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DAccordion Value="@styledValue" ValueChanged="@((value) => styledValue = value)" Collapsible Class="border rounded-md">
+                    <DAccordionItem Value="item-1" Class="border-b-0 last:border-b-0">
+                        <DAccordionTrigger>Premium Features</DAccordionTrigger>
+                        <DAccordionContent>
+                            Unlock advanced features with our premium plan including priority support, advanced analytics, and more.
+                        </DAccordionContent>
+                    </DAccordionItem>
+                    <DAccordionItem Value="item-2" Class="border-b-0 last:border-b-0">
+                        <DAccordionTrigger>Enterprise Solutions</DAccordionTrigger>
+                        <DAccordionContent>
+                            Tailored solutions for large organizations with custom SLAs, dedicated support, and on-premise deployment options.
+                        </DAccordionContent>
+                    </DAccordionItem>
+                    <DAccordionItem Value="item-3" Class="border-b-0 last:border-b-0">
+                        <DAccordionTrigger>Developer Resources</DAccordionTrigger>
+                        <DAccordionContent>
+                            Access comprehensive documentation, code examples, and community forums to help you build faster.
+                        </DAccordionContent>
+                    </DAccordionItem>
+                </DAccordion>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>&lt;DAccordion Value="@@styledValue"
+            ValueChanged="@@((value) => styledValue = value)"
+            Collapsible
+            Class="border rounded-md"&gt;
+    &lt;DAccordionItem Value="item-1" Class="border-b-0 last:border-b-0"&gt;
+        &lt;DAccordionTrigger&gt;Premium Features&lt;/DAccordionTrigger&gt;
+        &lt;DAccordionContent&gt;
+            Unlock advanced features with our premium plan.
+        &lt;/DAccordionContent&gt;
+    &lt;/DAccordionItem&gt;
+    &lt;!-- More items... --&gt;
+&lt;/DAccordion&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- API Reference -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">API Reference</h2>
+            <p class="text-muted-foreground mb-4">Component properties and their usage.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DAccordion</DCardTitle>
+                <DCardDescription>The root accordion component</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Value</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">The value of the currently open accordion item</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ValueChanged</td>
+                                <td class="p-2 text-muted-foreground">EventCallback&lt;string&gt;</td>
+                                <td class="p-2 text-muted-foreground">-</td>
+                                <td class="p-2">Event callback when the open item changes</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Collapsible</td>
+                                <td class="p-2 text-muted-foreground">bool</td>
+                                <td class="p-2 text-muted-foreground">true</td>
+                                <td class="p-2">When true, allows closing the active item</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DAccordionItem</DCardTitle>
+                <DCardDescription>Individual accordion item container</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Value</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Unique identifier for this accordion item</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DAccordionTrigger</DCardTitle>
+                <DCardDescription>Button that toggles the accordion item</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Content to display in the trigger button</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DAccordionContent</DCardTitle>
+                <DCardDescription>Content that is revealed when item is open</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Content to display when accordion is open</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    private string selectedValue = "item-1";
+    private string nonCollapsibleValue = "item-1";
+    private string styledValue = "item-1";
+}

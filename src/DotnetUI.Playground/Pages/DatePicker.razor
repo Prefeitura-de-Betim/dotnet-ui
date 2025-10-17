@@ -1,0 +1,389 @@
+@page "/date-picker"
+
+<PageTitle>Date Picker - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Date Picker</h1>
+        <p class="text-xl text-muted-foreground">
+            A date picker component with calendar and presets
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-8">
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Basic Date Picker</h2>
+            <p class="text-sm text-muted-foreground">
+                A simple date picker that allows users to select a single date
+            </p>
+            <div class="max-w-sm">
+                <DDatePicker @bind-SelectedDate="@basicDate" />
+                @if (basicDate.HasValue)
+                {
+                    <p class="mt-2 text-sm text-muted-foreground">
+                        Selected date: @basicDate.Value.ToString("MMMM dd, yyyy")
+                    </p>
+                }
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Date Picker with Label</h2>
+            <p class="text-sm text-muted-foreground">
+                Date picker with a descriptive label for form usage
+            </p>
+            <div class="space-y-2 max-w-sm">
+                <DLabel For="birthday">Date of Birth</DLabel>
+                <DDatePicker @bind-SelectedDate="@birthdayDate" />
+                @if (birthdayDate.HasValue)
+                {
+                    <p class="text-sm text-muted-foreground">
+                        Your birthday is @birthdayDate.Value.ToString("MMMM dd, yyyy")
+                    </p>
+                }
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Date Range Picker</h2>
+            <p class="text-sm text-muted-foreground">
+                Select start and end dates for a date range
+            </p>
+            <div class="space-y-4 max-w-md">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <DLabel For="start-date">Start Date</DLabel>
+                        <DDatePicker @bind-SelectedDate="@startDate" />
+                    </div>
+                    <div class="space-y-2">
+                        <DLabel For="end-date">End Date</DLabel>
+                        <DDatePicker @bind-SelectedDate="@endDate" />
+                    </div>
+                </div>
+                @if (startDate.HasValue && endDate.HasValue)
+                {
+                    var days = (endDate.Value - startDate.Value).Days;
+                    <p class="text-sm text-muted-foreground">
+                        Selected range: @startDate.Value.ToString("MMM dd") - @endDate.Value.ToString("MMM dd, yyyy") (@days days)
+                    </p>
+                }
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Date Picker with Presets</h2>
+            <p class="text-sm text-muted-foreground">
+                Date picker with quick selection presets for common date choices
+            </p>
+            <div class="space-y-4 max-w-sm">
+                <div class="flex flex-wrap gap-2">
+                    <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small" @onclick="() => SetPresetDate(0)">
+                        Today
+                    </DButton>
+                    <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small" @onclick="() => SetPresetDate(1)">
+                        Tomorrow
+                    </DButton>
+                    <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small" @onclick="() => SetPresetDate(7)">
+                        In 7 days
+                    </DButton>
+                    <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small" @onclick="() => SetPresetDate(30)">
+                        In 30 days
+                    </DButton>
+                </div>
+                <DDatePicker @bind-SelectedDate="@presetDate" />
+                @if (presetDate.HasValue)
+                {
+                    var daysFromNow = (presetDate.Value.Date - DateTime.Now.Date).Days;
+                    <p class="text-sm text-muted-foreground">
+                        Selected: @presetDate.Value.ToString("MMMM dd, yyyy")
+                        @if (daysFromNow == 0)
+                        {
+                            <span>(Today)</span>
+                        }
+                        else if (daysFromNow > 0)
+                        {
+                            <span>(@daysFromNow days from now)</span>
+                        }
+                        else
+                        {
+                            <span>(@Math.Abs(daysFromNow) days ago)</span>
+                        }
+                    </p>
+                }
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Form Example</h2>
+            <p class="text-sm text-muted-foreground">
+                Complete form with multiple date pickers
+            </p>
+            <div class="rounded-lg border p-6 space-y-6 max-w-md">
+                <div class="space-y-2">
+                    <h3 class="text-lg font-medium">Event Booking</h3>
+                    <p class="text-sm text-muted-foreground">
+                        Select your event dates and preferences
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <DLabel For="event-date">Event Date</DLabel>
+                        <DDatePicker @bind-SelectedDate="@eventDate" />
+                    </div>
+
+                    <div class="space-y-2">
+                        <DLabel For="event-name">Event Name</DLabel>
+                        <DInput Id="event-name" @bind-Value="@eventName" Placeholder="Enter event name" />
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <DLabel For="checkin">Check-in</DLabel>
+                            <DDatePicker @bind-SelectedDate="@checkinDate" />
+                        </div>
+                        <div class="space-y-2">
+                            <DLabel For="checkout">Check-out</DLabel>
+                            <DDatePicker @bind-SelectedDate="@checkoutDate" />
+                        </div>
+                    </div>
+
+                    @if (checkinDate.HasValue && checkoutDate.HasValue)
+                    {
+                        <div class="rounded-md bg-muted p-3">
+                            <p class="text-sm font-medium">Booking Summary</p>
+                            <p class="text-sm text-muted-foreground">
+                                @((checkoutDate.Value - checkinDate.Value).Days) night(s)
+                            </p>
+                        </div>
+                    }
+                </div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <DButton Variant="DButtonVariant.Outline" @onclick="ResetForm">
+                        Reset
+                    </DButton>
+                    <DButton @onclick="SubmitForm" Disabled="@(!IsFormValid)">
+                        Book Event
+                    </DButton>
+                </div>
+
+                @if (formSubmitted)
+                {
+                    <div class="rounded-md bg-primary/10 border border-primary/20 p-3">
+                        <p class="text-sm font-medium text-primary">Booking confirmed!</p>
+                        <p class="text-sm text-muted-foreground">
+                            Event: @eventName on @eventDate?.ToString("MMMM dd, yyyy")
+                        </p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Meeting Scheduler</h2>
+            <p class="text-sm text-muted-foreground">
+                Schedule meetings with date and time slots
+            </p>
+            <div class="rounded-lg border p-6 space-y-4 max-w-lg">
+                <div class="space-y-2">
+                    <h3 class="text-lg font-medium">Schedule a Meeting</h3>
+                    <p class="text-sm text-muted-foreground">
+                        Choose a date for your meeting
+                    </p>
+                </div>
+
+                <div class="grid gap-4 md:grid-cols-2">
+                    <div class="space-y-2">
+                        <DLabel For="meeting-date">Meeting Date</DLabel>
+                        <DDatePicker @bind-SelectedDate="@meetingDate" />
+                    </div>
+
+                    <div class="space-y-2">
+                        <DLabel For="meeting-time">Time Slot</DLabel>
+                        <select class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                            <option>9:00 AM</option>
+                            <option>10:00 AM</option>
+                            <option>11:00 AM</option>
+                            <option>2:00 PM</option>
+                            <option>3:00 PM</option>
+                            <option>4:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <DLabel For="attendees">Attendees</DLabel>
+                    <DInput Id="attendees" Placeholder="Email addresses (comma separated)" />
+                </div>
+
+                @if (meetingDate.HasValue)
+                {
+                    <div class="rounded-md bg-muted p-4 space-y-2">
+                        <p class="text-sm font-medium">Meeting Details</p>
+                        <div class="text-sm text-muted-foreground space-y-1">
+                            <p>Date: @meetingDate.Value.ToString("dddd, MMMM dd, yyyy")</p>
+                            <p>Duration: 1 hour</p>
+                            @if (meetingDate.Value.Date == DateTime.Now.Date)
+                            {
+                                <p class="text-primary font-medium">Meeting is scheduled for today</p>
+                            }
+                            else if ((meetingDate.Value.Date - DateTime.Now.Date).Days == 1)
+                            {
+                                <p class="text-primary font-medium">Meeting is tomorrow</p>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <div class="flex justify-end">
+                    <DButton>
+                        Send Invitations
+                    </DButton>
+                </div>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Custom Styling</h2>
+            <p class="text-sm text-muted-foreground">
+                Date picker with custom CSS classes
+            </p>
+            <div class="space-y-3 max-w-sm">
+                <DDatePicker @bind-SelectedDate="@customDate1" Class="border-2 border-primary" />
+                <DDatePicker @bind-SelectedDate="@customDate2" Class="bg-muted" />
+                <DDatePicker @bind-SelectedDate="@customDate3" Class="shadow-lg" />
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Usage</h2>
+            <p class="text-sm text-muted-foreground">
+                How to use the date picker component in your Blazor application
+            </p>
+            <div class="rounded-lg border bg-muted/50 p-4">
+                <pre class="text-sm"><code>&lt;DDatePicker @@bind-SelectedDate="@@selectedDate" /&gt;
+
+@@code {
+    private DateTime? selectedDate = DateTime.Now;
+}</code></pre>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Properties</h2>
+            <p class="text-sm text-muted-foreground">
+                Available parameters for the DDatePicker component
+            </p>
+            <div class="rounded-lg border">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="border-b bg-muted/50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Property</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Type</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Default</th>
+                                <th class="px-4 py-3 text-left text-sm font-medium">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y">
+                            <tr>
+                                <td class="px-4 py-3 text-sm font-mono">SelectedDate</td>
+                                <td class="px-4 py-3 text-sm font-mono">DateTime?</td>
+                                <td class="px-4 py-3 text-sm">null</td>
+                                <td class="px-4 py-3 text-sm">The currently selected date</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm font-mono">SelectedDateChanged</td>
+                                <td class="px-4 py-3 text-sm font-mono">EventCallback&lt;DateTime?&gt;</td>
+                                <td class="px-4 py-3 text-sm">-</td>
+                                <td class="px-4 py-3 text-sm">Event callback when date changes</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm font-mono">Class</td>
+                                <td class="px-4 py-3 text-sm font-mono">string?</td>
+                                <td class="px-4 py-3 text-sm">null</td>
+                                <td class="px-4 py-3 text-sm">Additional CSS classes to apply</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    // Basic examples
+    private DateTime? basicDate = null;
+    private DateTime? birthdayDate = new DateTime(1990, 1, 1);
+
+    // Date range
+    private DateTime? startDate = DateTime.Now;
+    private DateTime? endDate = DateTime.Now.AddDays(7);
+
+    // Presets
+    private DateTime? presetDate = null;
+
+    // Form example
+    private DateTime? eventDate = null;
+    private DateTime? checkinDate = null;
+    private DateTime? checkoutDate = null;
+    private string eventName = string.Empty;
+    private bool formSubmitted = false;
+
+    // Meeting scheduler
+    private DateTime? meetingDate = null;
+
+    // Custom styling
+    private DateTime? customDate1 = null;
+    private DateTime? customDate2 = null;
+    private DateTime? customDate3 = null;
+
+    private bool IsFormValid =>
+        eventDate.HasValue &&
+        !string.IsNullOrWhiteSpace(eventName) &&
+        checkinDate.HasValue &&
+        checkoutDate.HasValue &&
+        checkoutDate.Value > checkinDate.Value;
+
+    private void SetPresetDate(int daysFromNow)
+    {
+        presetDate = DateTime.Now.AddDays(daysFromNow);
+    }
+
+    private void SubmitForm()
+    {
+        if (IsFormValid)
+        {
+            formSubmitted = true;
+        }
+    }
+
+    private void ResetForm()
+    {
+        eventDate = null;
+        checkinDate = null;
+        checkoutDate = null;
+        eventName = string.Empty;
+        formSubmitted = false;
+    }
+}

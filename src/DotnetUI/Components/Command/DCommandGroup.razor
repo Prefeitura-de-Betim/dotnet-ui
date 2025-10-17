@@ -1,0 +1,12 @@
+@namespace DotnetUI.Components
+@inherits DCommandGroupBase
+
+<div @attributes="AdditionalAttributes" class="@ComputedClass">
+    @if (!string.IsNullOrEmpty(Heading))
+    {
+        <div class="px-2 py-1.5 text-xs font-medium text-muted-foreground">
+            @Heading
+        </div>
+    }
+    @ChildContent
+</div>

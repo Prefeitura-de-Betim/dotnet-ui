@@ -1,0 +1,767 @@
+@page "/menubar"
+
+<PageTitle>Menubar - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Menubar</h1>
+        <p class="text-xl text-muted-foreground">
+            A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-8">
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Application Menubar</h2>
+            <p class="text-sm text-muted-foreground">
+                A typical application menubar with File, Edit, and View menus containing common actions
+            </p>
+            <div class="flex items-center justify-start">
+                <DMenubar>
+                    <DMenubarMenu @bind-Open="@fileOpen">
+                        <DMenubarTrigger>File</DMenubarTrigger>
+                        <DMenubarContent>
+                            <DMenubarItem OnClick="@(() => HandleAction("New File"))">
+                                <LuFilePlus class="mr-2 h-4 w-4" />
+                                <span>New File</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+N</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("New Window"))">
+                                <LuPlusSquare class="mr-2 h-4 w-4" />
+                                <span>New Window</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+Shift+N</span>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarItem OnClick="@(() => HandleAction("Open"))">
+                                <LuFolderOpen class="mr-2 h-4 w-4" />
+                                <span>Open</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+O</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Open Recent"))">
+                                <LuHistory class="mr-2 h-4 w-4" />
+                                <span>Open Recent</span>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarItem OnClick="@(() => HandleAction("Save"))">
+                                <LuSave class="mr-2 h-4 w-4" />
+                                <span>Save</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+S</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Save As"))">
+                                <LuSaveAll class="mr-2 h-4 w-4" />
+                                <span>Save As...</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+Shift+S</span>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarItem OnClick="@(() => HandleAction("Exit"))">
+                                <LuLogOut class="mr-2 h-4 w-4" />
+                                <span>Exit</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Alt+F4</span>
+                            </DMenubarItem>
+                        </DMenubarContent>
+                    </DMenubarMenu>
+
+                    <DMenubarMenu @bind-Open="@editOpen">
+                        <DMenubarTrigger>Edit</DMenubarTrigger>
+                        <DMenubarContent>
+                            <DMenubarItem OnClick="@(() => HandleAction("Undo"))">
+                                <LuUndo class="mr-2 h-4 w-4" />
+                                <span>Undo</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+Z</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Redo"))">
+                                <LuRedo class="mr-2 h-4 w-4" />
+                                <span>Redo</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+Y</span>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarItem OnClick="@(() => HandleAction("Cut"))">
+                                <LuScissors class="mr-2 h-4 w-4" />
+                                <span>Cut</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+X</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Copy"))">
+                                <LuCopy class="mr-2 h-4 w-4" />
+                                <span>Copy</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+C</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Paste"))">
+                                <LuClipboard class="mr-2 h-4 w-4" />
+                                <span>Paste</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+V</span>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarItem OnClick="@(() => HandleAction("Find"))">
+                                <LuSearch class="mr-2 h-4 w-4" />
+                                <span>Find</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+F</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Replace"))">
+                                <LuReplace class="mr-2 h-4 w-4" />
+                                <span>Replace</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+H</span>
+                            </DMenubarItem>
+                        </DMenubarContent>
+                    </DMenubarMenu>
+
+                    <DMenubarMenu @bind-Open="@viewOpen">
+                        <DMenubarTrigger>View</DMenubarTrigger>
+                        <DMenubarContent>
+                            <DMenubarItem OnClick="@(() => ToggleCommandPalette())">
+                                <LuCommand class="mr-2 h-4 w-4" />
+                                <span>Command Palette</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+Shift+P</span>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarLabel>Appearance</DMenubarLabel>
+                            <DMenubarItem OnClick="@(() => ToggleFullScreen())">
+                                <div class="flex items-center w-full justify-between">
+                                    <div class="flex items-center">
+                                        <LuMaximize class="mr-2 h-4 w-4" />
+                                        <span>Full Screen</span>
+                                    </div>
+                                    <DCheckbox @bind-Checked="@fullScreen" />
+                                </div>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => ToggleZenMode())">
+                                <div class="flex items-center w-full justify-between">
+                                    <div class="flex items-center">
+                                        <LuEye class="mr-2 h-4 w-4" />
+                                        <span>Zen Mode</span>
+                                    </div>
+                                    <DCheckbox @bind-Checked="@zenMode" />
+                                </div>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarLabel>Show</DMenubarLabel>
+                            <DMenubarItem OnClick="@(() => showSidebar = !showSidebar)">
+                                <div class="flex items-center w-full justify-between">
+                                    <div class="flex items-center">
+                                        <LuPanelLeft class="mr-2 h-4 w-4" />
+                                        <span>Sidebar</span>
+                                    </div>
+                                    <DCheckbox @bind-Checked="@showSidebar" />
+                                </div>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => showStatusBar = !showStatusBar)">
+                                <div class="flex items-center w-full justify-between">
+                                    <div class="flex items-center">
+                                        <LuPanelBottom class="mr-2 h-4 w-4" />
+                                        <span>Status Bar</span>
+                                    </div>
+                                    <DCheckbox @bind-Checked="@showStatusBar" />
+                                </div>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => showPanel = !showPanel)">
+                                <div class="flex items-center w-full justify-between">
+                                    <div class="flex items-center">
+                                        <LuPanelTop class="mr-2 h-4 w-4" />
+                                        <span>Panel</span>
+                                    </div>
+                                    <DCheckbox @bind-Checked="@showPanel" />
+                                </div>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarItem OnClick="@(() => HandleAction("Zoom In"))">
+                                <LuZoomIn class="mr-2 h-4 w-4" />
+                                <span>Zoom In</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl++</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Zoom Out"))">
+                                <LuZoomOut class="mr-2 h-4 w-4" />
+                                <span>Zoom Out</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+-</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Reset Zoom"))">
+                                <LuRefreshCw class="mr-2 h-4 w-4" />
+                                <span>Reset Zoom</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+0</span>
+                            </DMenubarItem>
+                        </DMenubarContent>
+                    </DMenubarMenu>
+                </DMenubar>
+            </div>
+            @if (!string.IsNullOrEmpty(lastAction))
+            {
+                <p class="text-sm text-muted-foreground">
+                    Last action: <span class="font-medium">@lastAction</span>
+                </p>
+            }
+            <div class="rounded-lg border p-4 space-y-2 max-w-md">
+                <p class="text-sm font-medium">View Options:</p>
+                <ul class="text-sm text-muted-foreground space-y-1">
+                    <li>Full Screen: <span class="font-medium">@(fullScreen ? "Yes" : "No")</span></li>
+                    <li>Zen Mode: <span class="font-medium">@(zenMode ? "Yes" : "No")</span></li>
+                    <li>Sidebar: <span class="font-medium">@(showSidebar ? "Visible" : "Hidden")</span></li>
+                    <li>Status Bar: <span class="font-medium">@(showStatusBar ? "Visible" : "Hidden")</span></li>
+                    <li>Panel: <span class="font-medium">@(showPanel ? "Visible" : "Hidden")</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Simple Menubar</h2>
+            <p class="text-sm text-muted-foreground">
+                A minimal menubar example with basic menu structure
+            </p>
+            <div class="flex items-center justify-start">
+                <DMenubar>
+                    <DMenubarMenu>
+                        <DMenubarTrigger>File</DMenubarTrigger>
+                        <DMenubarContent>
+                            <DMenubarItem OnClick="@(() => HandleAction("New"))">
+                                <LuFile class="mr-2 h-4 w-4" />
+                                <span>New</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Open"))">
+                                <LuFolderOpen class="mr-2 h-4 w-4" />
+                                <span>Open</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Save"))">
+                                <LuSave class="mr-2 h-4 w-4" />
+                                <span>Save</span>
+                            </DMenubarItem>
+                        </DMenubarContent>
+                    </DMenubarMenu>
+
+                    <DMenubarMenu>
+                        <DMenubarTrigger>Edit</DMenubarTrigger>
+                        <DMenubarContent>
+                            <DMenubarItem OnClick="@(() => HandleAction("Cut"))">
+                                <LuScissors class="mr-2 h-4 w-4" />
+                                <span>Cut</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Copy"))">
+                                <LuCopy class="mr-2 h-4 w-4" />
+                                <span>Copy</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Paste"))">
+                                <LuClipboard class="mr-2 h-4 w-4" />
+                                <span>Paste</span>
+                            </DMenubarItem>
+                        </DMenubarContent>
+                    </DMenubarMenu>
+
+                    <DMenubarMenu>
+                        <DMenubarTrigger>Help</DMenubarTrigger>
+                        <DMenubarContent>
+                            <DMenubarItem OnClick="@(() => HandleAction("Documentation"))">
+                                <LuBook class="mr-2 h-4 w-4" />
+                                <span>Documentation</span>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarItem OnClick="@(() => HandleAction("About"))">
+                                <LuInfo class="mr-2 h-4 w-4" />
+                                <span>About</span>
+                            </DMenubarItem>
+                        </DMenubarContent>
+                    </DMenubarMenu>
+                </DMenubar>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">With Labels and Separators</h2>
+            <p class="text-sm text-muted-foreground">
+                Organize menu items using labels and separators for better visual hierarchy
+            </p>
+            <div class="flex items-center justify-start">
+                <DMenubar>
+                    <DMenubarMenu>
+                        <DMenubarTrigger>Tools</DMenubarTrigger>
+                        <DMenubarContent class="w-56">
+                            <DMenubarLabel>Development</DMenubarLabel>
+                            <DMenubarItem OnClick="@(() => HandleAction("Terminal"))">
+                                <LuTerminal class="mr-2 h-4 w-4" />
+                                <span>Terminal</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+`</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Task Manager"))">
+                                <LuListTodo class="mr-2 h-4 w-4" />
+                                <span>Task Manager</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Extensions"))">
+                                <LuPackage class="mr-2 h-4 w-4" />
+                                <span>Extensions</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+Shift+X</span>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarLabel>Debugging</DMenubarLabel>
+                            <DMenubarItem OnClick="@(() => HandleAction("Start Debugging"))">
+                                <LuPlay class="mr-2 h-4 w-4" />
+                                <span>Start Debugging</span>
+                                <span class="ml-auto text-xs text-muted-foreground">F5</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Stop Debugging"))">
+                                <LuSquare class="mr-2 h-4 w-4" />
+                                <span>Stop Debugging</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Shift+F5</span>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarLabel>Configuration</DMenubarLabel>
+                            <DMenubarItem OnClick="@(() => HandleAction("Settings"))">
+                                <LuSettings class="mr-2 h-4 w-4" />
+                                <span>Settings</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+,</span>
+                            </DMenubarItem>
+                        </DMenubarContent>
+                    </DMenubarMenu>
+                </DMenubar>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Multi-Menu Example</h2>
+            <p class="text-sm text-muted-foreground">
+                A comprehensive menubar with multiple menus for different application areas
+            </p>
+            <div class="flex items-center justify-start">
+                <DMenubar>
+                    <DMenubarMenu>
+                        <DMenubarTrigger>Project</DMenubarTrigger>
+                        <DMenubarContent>
+                            <DMenubarItem OnClick="@(() => HandleAction("New Project"))">
+                                <LuFolderPlus class="mr-2 h-4 w-4" />
+                                <span>New Project</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Open Project"))">
+                                <LuFolderOpen class="mr-2 h-4 w-4" />
+                                <span>Open Project</span>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarItem OnClick="@(() => HandleAction("Close Project"))">
+                                <LuFolderX class="mr-2 h-4 w-4" />
+                                <span>Close Project</span>
+                            </DMenubarItem>
+                        </DMenubarContent>
+                    </DMenubarMenu>
+
+                    <DMenubarMenu>
+                        <DMenubarTrigger>Build</DMenubarTrigger>
+                        <DMenubarContent>
+                            <DMenubarItem OnClick="@(() => HandleAction("Build Solution"))">
+                                <LuHammer class="mr-2 h-4 w-4" />
+                                <span>Build Solution</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+Shift+B</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Rebuild Solution"))">
+                                <LuRefreshCw class="mr-2 h-4 w-4" />
+                                <span>Rebuild Solution</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Clean Solution"))">
+                                <LuTrash2 class="mr-2 h-4 w-4" />
+                                <span>Clean Solution</span>
+                            </DMenubarItem>
+                        </DMenubarContent>
+                    </DMenubarMenu>
+
+                    <DMenubarMenu>
+                        <DMenubarTrigger>Debug</DMenubarTrigger>
+                        <DMenubarContent>
+                            <DMenubarItem OnClick="@(() => HandleAction("Start"))">
+                                <LuPlay class="mr-2 h-4 w-4" />
+                                <span>Start</span>
+                                <span class="ml-auto text-xs text-muted-foreground">F5</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Start Without Debugging"))">
+                                <LuPlayCircle class="mr-2 h-4 w-4" />
+                                <span>Start Without Debugging</span>
+                                <span class="ml-auto text-xs text-muted-foreground">Ctrl+F5</span>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarItem OnClick="@(() => HandleAction("Step Over"))">
+                                <LuArrowDown class="mr-2 h-4 w-4" />
+                                <span>Step Over</span>
+                                <span class="ml-auto text-xs text-muted-foreground">F10</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Step Into"))">
+                                <LuArrowDownRight class="mr-2 h-4 w-4" />
+                                <span>Step Into</span>
+                                <span class="ml-auto text-xs text-muted-foreground">F11</span>
+                            </DMenubarItem>
+                        </DMenubarContent>
+                    </DMenubarMenu>
+
+                    <DMenubarMenu>
+                        <DMenubarTrigger>Window</DMenubarTrigger>
+                        <DMenubarContent>
+                            <DMenubarItem OnClick="@(() => HandleAction("New Window"))">
+                                <LuWindowIcon class="mr-2 h-4 w-4" />
+                                <span>New Window</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Split Editor"))">
+                                <LuColumns class="mr-2 h-4 w-4" />
+                                <span>Split Editor</span>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarItem OnClick="@(() => HandleAction("Close Window"))">
+                                <LuX class="mr-2 h-4 w-4" />
+                                <span>Close Window</span>
+                            </DMenubarItem>
+                        </DMenubarContent>
+                    </DMenubarMenu>
+
+                    <DMenubarMenu>
+                        <DMenubarTrigger>Help</DMenubarTrigger>
+                        <DMenubarContent>
+                            <DMenubarItem OnClick="@(() => HandleAction("Welcome"))">
+                                <LuHome class="mr-2 h-4 w-4" />
+                                <span>Welcome</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Documentation"))">
+                                <LuBook class="mr-2 h-4 w-4" />
+                                <span>Documentation</span>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarItem OnClick="@(() => HandleAction("Check for Updates"))">
+                                <LuDownload class="mr-2 h-4 w-4" />
+                                <span>Check for Updates</span>
+                            </DMenubarItem>
+                            <DMenubarSeparator />
+                            <DMenubarItem OnClick="@(() => HandleAction("About"))">
+                                <LuInfo class="mr-2 h-4 w-4" />
+                                <span>About</span>
+                            </DMenubarItem>
+                        </DMenubarContent>
+                    </DMenubarMenu>
+                </DMenubar>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Custom Styled Menubar</h2>
+            <p class="text-sm text-muted-foreground">
+                Customize the menubar appearance using the Class parameter
+            </p>
+            <div class="flex items-center justify-start">
+                <DMenubar Class="bg-secondary">
+                    <DMenubarMenu>
+                        <DMenubarTrigger>Actions</DMenubarTrigger>
+                        <DMenubarContent>
+                            <DMenubarItem OnClick="@(() => HandleAction("Create"))">
+                                <LuPlus class="mr-2 h-4 w-4" />
+                                <span>Create</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Update"))">
+                                <LuPencil class="mr-2 h-4 w-4" />
+                                <span>Update</span>
+                            </DMenubarItem>
+                            <DMenubarItem OnClick="@(() => HandleAction("Delete"))" Class="text-destructive focus:text-destructive">
+                                <LuTrash2 class="mr-2 h-4 w-4" />
+                                <span>Delete</span>
+                            </DMenubarItem>
+                        </DMenubarContent>
+                    </DMenubarMenu>
+                </DMenubar>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">API Reference</h2>
+            <p class="text-sm text-muted-foreground">
+                Component properties and their usage
+            </p>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>DMenubar</DCardTitle>
+                    <DCardDescription>The root menubar component container</DCardDescription>
+                </DCardHeader>
+                <DCardContent>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left p-2 font-semibold">Property</th>
+                                    <th class="text-left p-2 font-semibold">Type</th>
+                                    <th class="text-left p-2 font-semibold">Default</th>
+                                    <th class="text-left p-2 font-semibold">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="p-2 font-mono text-xs">Class</td>
+                                    <td class="p-2 text-muted-foreground">string?</td>
+                                    <td class="p-2 text-muted-foreground">null</td>
+                                    <td class="p-2">Additional CSS classes to apply</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-2 font-mono text-xs">ChildContent</td>
+                                    <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                    <td class="p-2 text-muted-foreground">null</td>
+                                    <td class="p-2">Content to display in the menubar (DMenubarMenu components)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>DMenubarMenu</DCardTitle>
+                    <DCardDescription>Individual menu container within the menubar</DCardDescription>
+                </DCardHeader>
+                <DCardContent>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left p-2 font-semibold">Property</th>
+                                    <th class="text-left p-2 font-semibold">Type</th>
+                                    <th class="text-left p-2 font-semibold">Default</th>
+                                    <th class="text-left p-2 font-semibold">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="p-2 font-mono text-xs">Open</td>
+                                    <td class="p-2 text-muted-foreground">bool</td>
+                                    <td class="p-2 text-muted-foreground">false</td>
+                                    <td class="p-2">Controls whether the menu is open</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-2 font-mono text-xs">OpenChanged</td>
+                                    <td class="p-2 text-muted-foreground">EventCallback&lt;bool&gt;</td>
+                                    <td class="p-2 text-muted-foreground">-</td>
+                                    <td class="p-2">Event callback when the open state changes</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-2 font-mono text-xs">ChildContent</td>
+                                    <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                    <td class="p-2 text-muted-foreground">null</td>
+                                    <td class="p-2">Content to display (trigger and content components)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>DMenubarTrigger</DCardTitle>
+                    <DCardDescription>Button that opens the menu</DCardDescription>
+                </DCardHeader>
+                <DCardContent>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left p-2 font-semibold">Property</th>
+                                    <th class="text-left p-2 font-semibold">Type</th>
+                                    <th class="text-left p-2 font-semibold">Default</th>
+                                    <th class="text-left p-2 font-semibold">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="p-2 font-mono text-xs">Class</td>
+                                    <td class="p-2 text-muted-foreground">string?</td>
+                                    <td class="p-2 text-muted-foreground">null</td>
+                                    <td class="p-2">Additional CSS classes to apply</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-2 font-mono text-xs">ChildContent</td>
+                                    <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                    <td class="p-2 text-muted-foreground">null</td>
+                                    <td class="p-2">Content to display in the trigger button</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>DMenubarContent</DCardTitle>
+                    <DCardDescription>Container for menu items that appears when menu is open</DCardDescription>
+                </DCardHeader>
+                <DCardContent>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left p-2 font-semibold">Property</th>
+                                    <th class="text-left p-2 font-semibold">Type</th>
+                                    <th class="text-left p-2 font-semibold">Default</th>
+                                    <th class="text-left p-2 font-semibold">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="p-2 font-mono text-xs">Class</td>
+                                    <td class="p-2 text-muted-foreground">string?</td>
+                                    <td class="p-2 text-muted-foreground">null</td>
+                                    <td class="p-2">Additional CSS classes to apply</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-2 font-mono text-xs">ChildContent</td>
+                                    <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                    <td class="p-2 text-muted-foreground">null</td>
+                                    <td class="p-2">Menu items to display when open</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>DMenubarItem</DCardTitle>
+                    <DCardDescription>Individual clickable item within the menu</DCardDescription>
+                </DCardHeader>
+                <DCardContent>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left p-2 font-semibold">Property</th>
+                                    <th class="text-left p-2 font-semibold">Type</th>
+                                    <th class="text-left p-2 font-semibold">Default</th>
+                                    <th class="text-left p-2 font-semibold">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="p-2 font-mono text-xs">OnClick</td>
+                                    <td class="p-2 text-muted-foreground">EventCallback</td>
+                                    <td class="p-2 text-muted-foreground">-</td>
+                                    <td class="p-2">Event callback when the item is clicked</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-2 font-mono text-xs">Class</td>
+                                    <td class="p-2 text-muted-foreground">string?</td>
+                                    <td class="p-2 text-muted-foreground">null</td>
+                                    <td class="p-2">Additional CSS classes to apply</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-2 font-mono text-xs">ChildContent</td>
+                                    <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                    <td class="p-2 text-muted-foreground">null</td>
+                                    <td class="p-2">Content to display in the menu item</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>DMenubarLabel</DCardTitle>
+                    <DCardDescription>Label for grouping menu items</DCardDescription>
+                </DCardHeader>
+                <DCardContent>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left p-2 font-semibold">Property</th>
+                                    <th class="text-left p-2 font-semibold">Type</th>
+                                    <th class="text-left p-2 font-semibold">Default</th>
+                                    <th class="text-left p-2 font-semibold">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="p-2 font-mono text-xs">Class</td>
+                                    <td class="p-2 text-muted-foreground">string?</td>
+                                    <td class="p-2 text-muted-foreground">null</td>
+                                    <td class="p-2">Additional CSS classes to apply</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-2 font-mono text-xs">ChildContent</td>
+                                    <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                    <td class="p-2 text-muted-foreground">null</td>
+                                    <td class="p-2">Label text to display</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>DMenubarSeparator</DCardTitle>
+                    <DCardDescription>Visual separator between menu items</DCardDescription>
+                </DCardHeader>
+                <DCardContent>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left p-2 font-semibold">Property</th>
+                                    <th class="text-left p-2 font-semibold">Type</th>
+                                    <th class="text-left p-2 font-semibold">Default</th>
+                                    <th class="text-left p-2 font-semibold">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="p-2 font-mono text-xs">Class</td>
+                                    <td class="p-2 text-muted-foreground">string?</td>
+                                    <td class="p-2 text-muted-foreground">null</td>
+                                    <td class="p-2">Additional CSS classes to apply</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </div>
+    </div>
+</div>
+
+@code {
+    private bool fileOpen = false;
+    private bool editOpen = false;
+    private bool viewOpen = false;
+
+    private string lastAction = string.Empty;
+
+    // View options
+    private bool fullScreen = false;
+    private bool zenMode = false;
+    private bool showSidebar = true;
+    private bool showStatusBar = true;
+    private bool showPanel = false;
+
+    private void HandleAction(string action)
+    {
+        lastAction = action;
+        StateHasChanged();
+    }
+
+    private void ToggleCommandPalette()
+    {
+        HandleAction("Command Palette");
+    }
+
+    private void ToggleFullScreen()
+    {
+        fullScreen = !fullScreen;
+        StateHasChanged();
+    }
+
+    private void ToggleZenMode()
+    {
+        zenMode = !zenMode;
+        StateHasChanged();
+    }
+}

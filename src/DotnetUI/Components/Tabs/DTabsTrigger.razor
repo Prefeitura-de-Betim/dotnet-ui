@@ -1,0 +1,11 @@
+@namespace DotnetUI.Components
+@inherits DTabsTriggerBase
+
+<button type="button"
+        role="tab"
+        aria-selected="@IsActive"
+        @attributes="AdditionalAttributes"
+        class="@ComputedClass"
+        @onclick="HandleClick">
+    @ChildContent
+</button>

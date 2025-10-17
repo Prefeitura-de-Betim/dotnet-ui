@@ -1,0 +1,46 @@
+@page "/card"
+
+<PageTitle>Card - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Card</h1>
+        <p class="text-xl text-muted-foreground">
+            Displays a card with header, content, and footer
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="grid gap-6 md:grid-cols-2">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Card Title</DCardTitle>
+                <DCardDescription>Card Description</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <p>Card Content</p>
+            </DCardContent>
+            <DCardFooter>
+                <p class="text-sm text-muted-foreground">Card Footer</p>
+            </DCardFooter>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Create project</DCardTitle>
+                <DCardDescription>Deploy your new project in one-click.</DCardDescription>
+            </DCardHeader>
+            <DCardContent class="space-y-2">
+                <DLabel For="name">Name</DLabel>
+                <DInput Id="name" Placeholder="Name of your project" />
+                <DLabel For="framework">Framework</DLabel>
+                <DInput Id="framework" Placeholder="Select a framework" />
+            </DCardContent>
+            <DCardFooter class="flex justify-between">
+                <DButton Variant="DButtonVariant.Outline">Cancel</DButton>
+                <DButton>Deploy</DButton>
+            </DCardFooter>
+        </DCard>
+    </div>
+</div>

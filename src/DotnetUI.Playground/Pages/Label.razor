@@ -1,0 +1,258 @@
+@page "/label"
+
+<PageTitle>Label - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Label</h1>
+        <p class="text-xl text-muted-foreground">
+            Renders an accessible label associated with form controls
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-8">
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Default</h2>
+            <p class="text-sm text-muted-foreground">
+                A basic label component used with form inputs
+            </p>
+            <div class="space-y-2 max-w-sm">
+                <DLabel For="name">Name</DLabel>
+                <DInput Id="name" Placeholder="Enter your name" />
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">With Required Indicator</h2>
+            <p class="text-sm text-muted-foreground">
+                Labels with a required asterisk for mandatory fields
+            </p>
+            <div class="space-y-4 max-w-sm">
+                <div class="space-y-2">
+                    <DLabel For="email-required">
+                        Email <span class="text-destructive">*</span>
+                    </DLabel>
+                    <DInput Id="email-required" Type="email" Placeholder="email@example.com" />
+                </div>
+                <div class="space-y-2">
+                    <DLabel For="password-required">
+                        Password <span class="text-destructive">*</span>
+                    </DLabel>
+                    <DInput Id="password-required" Type="password" Placeholder="Enter password" />
+                </div>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">With Checkbox</h2>
+            <p class="text-sm text-muted-foreground">
+                Labels associated with checkbox controls
+            </p>
+            <div class="space-y-3">
+                <div class="flex items-center space-x-2">
+                    <DCheckbox @bind-Checked="@termsAccepted" Id="terms" />
+                    <DLabel For="terms">
+                        Accept terms and conditions
+                    </DLabel>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <DCheckbox @bind-Checked="@newsletterSubscribed" Id="newsletter" />
+                    <DLabel For="newsletter">
+                        Subscribe to newsletter
+                    </DLabel>
+                </div>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">With Description</h2>
+            <p class="text-sm text-muted-foreground">
+                Labels with additional descriptive text below form controls
+            </p>
+            <div class="space-y-4 max-w-sm">
+                <div class="space-y-2">
+                    <DLabel For="username">Username</DLabel>
+                    <DInput Id="username" Placeholder="johndoe" />
+                    <p class="text-sm text-muted-foreground">
+                        This will be your public display name
+                    </p>
+                </div>
+                <div class="space-y-2">
+                    <DLabel For="bio">Bio</DLabel>
+                    <DInput Id="bio" Placeholder="Tell us about yourself" />
+                    <p class="text-sm text-muted-foreground">
+                        Brief description for your profile. Maximum 160 characters.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Custom Styling</h2>
+            <p class="text-sm text-muted-foreground">
+                Labels with custom classes and styling
+            </p>
+            <div class="space-y-4 max-w-sm">
+                <div class="space-y-2">
+                    <DLabel For="large-label" Class="text-lg font-bold">
+                        Large Bold Label
+                    </DLabel>
+                    <DInput Id="large-label" Placeholder="Input with large label" />
+                </div>
+                <div class="space-y-2">
+                    <DLabel For="colored-label" Class="text-primary">
+                        Colored Label
+                    </DLabel>
+                    <DInput Id="colored-label" Placeholder="Input with colored label" />
+                </div>
+                <div class="space-y-2">
+                    <DLabel For="custom-label" Class="text-xs uppercase tracking-wide text-muted-foreground">
+                        Uppercase Label
+                    </DLabel>
+                    <DInput Id="custom-label" Placeholder="Input with uppercase label" />
+                </div>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Disabled State</h2>
+            <p class="text-sm text-muted-foreground">
+                Labels automatically adapt when associated with disabled form controls using peer styles
+            </p>
+            <div class="space-y-4 max-w-sm">
+                <div class="space-y-2">
+                    <DLabel For="disabled-input">Disabled Input</DLabel>
+                    <DInput Id="disabled-input" Disabled Placeholder="This input is disabled" />
+                </div>
+                <div class="flex items-center space-x-2">
+                    <DCheckbox Disabled Id="disabled-checkbox" />
+                    <DLabel For="disabled-checkbox">
+                        Disabled checkbox
+                    </DLabel>
+                </div>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Form Example</h2>
+            <p class="text-sm text-muted-foreground">
+                Complete form using labels with various input types
+            </p>
+            <div class="rounded-lg border p-6 space-y-6 max-w-md">
+                <div class="space-y-2">
+                    <h3 class="text-lg font-medium">Create Account</h3>
+                    <p class="text-sm text-muted-foreground">
+                        Fill in the information below to create your account
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <DLabel For="form-name">
+                            Full Name <span class="text-destructive">*</span>
+                        </DLabel>
+                        <DInput Id="form-name" Placeholder="John Doe" />
+                    </div>
+                    <div class="space-y-2">
+                        <DLabel For="form-email">
+                            Email <span class="text-destructive">*</span>
+                        </DLabel>
+                        <DInput Id="form-email" Type="email" Placeholder="john.doe@example.com" />
+                    </div>
+                    <div class="space-y-2">
+                        <DLabel For="form-password">
+                            Password <span class="text-destructive">*</span>
+                        </DLabel>
+                        <DInput Id="form-password" Type="password" Placeholder="Enter a strong password" />
+                        <p class="text-xs text-muted-foreground">
+                            Must be at least 8 characters long
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <DLabel For="form-phone">Phone Number</DLabel>
+                        <DInput Id="form-phone" Type="tel" Placeholder="+1 (555) 000-0000" />
+                    </div>
+                    <div class="flex items-start space-x-2">
+                        <DCheckbox @bind-Checked="@formTermsAccepted" Id="form-terms" class="mt-1" />
+                        <div class="grid gap-1.5 leading-none">
+                            <DLabel For="form-terms">
+                                I agree to the terms and conditions <span class="text-destructive">*</span>
+                            </DLabel>
+                            <p class="text-sm text-muted-foreground">
+                                You must accept the terms to create an account
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <DCheckbox @bind-Checked="@formMarketingConsent" Id="form-marketing" />
+                        <DLabel For="form-marketing">
+                            Send me promotional emails
+                        </DLabel>
+                    </div>
+                </div>
+                <div class="flex justify-end space-x-2 pt-2">
+                    <DButton Variant="DButtonVariant.Outline">Cancel</DButton>
+                    <DButton>Create Account</DButton>
+                </div>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Inline Form</h2>
+            <p class="text-sm text-muted-foreground">
+                Labels in an inline form layout
+            </p>
+            <div class="rounded-lg border p-6 space-y-4 max-w-2xl">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <DLabel For="inline-firstname">First Name</DLabel>
+                        <DInput Id="inline-firstname" Placeholder="John" />
+                    </div>
+                    <div class="space-y-2">
+                        <DLabel For="inline-lastname">Last Name</DLabel>
+                        <DInput Id="inline-lastname" Placeholder="Doe" />
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <DLabel For="inline-address">Address</DLabel>
+                    <DInput Id="inline-address" Placeholder="123 Main Street" />
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="space-y-2 md:col-span-2">
+                        <DLabel For="inline-city">City</DLabel>
+                        <DInput Id="inline-city" Placeholder="New York" />
+                    </div>
+                    <div class="space-y-2">
+                        <DLabel For="inline-zip">ZIP Code</DLabel>
+                        <DInput Id="inline-zip" Placeholder="10001" />
+                    </div>
+                </div>
+                <div class="flex justify-end pt-2">
+                    <DButton>Submit</DButton>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private bool termsAccepted = false;
+    private bool newsletterSubscribed = true;
+    private bool formTermsAccepted = false;
+    private bool formMarketingConsent = false;
+}

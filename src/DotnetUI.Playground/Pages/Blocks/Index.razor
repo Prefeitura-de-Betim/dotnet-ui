@@ -1,0 +1,390 @@
+@page "/blocks"
+
+<PageTitle>Blocks - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Blocks</h1>
+        <p class="text-xl text-muted-foreground">
+            Pre-built, production-ready components that combine multiple DotnetUI components into complete, reusable sections
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <section class="space-y-6">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">What are Blocks?</h2>
+            <p class="text-muted-foreground">
+                Blocks are ready-to-use page sections and complete UI patterns built with DotnetUI components.
+                Unlike individual components, blocks represent entire functional sections like authentication forms,
+                dashboards, or landing page sections that you can drop into your application and customize as needed.
+            </p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Copy and Customize</DCardTitle>
+                </DCardHeader>
+                <DCardContent>
+                    <p class="text-sm text-muted-foreground">
+                        Each block includes complete source code that you can copy, paste, and modify to fit your specific requirements
+                    </p>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Production Ready</DCardTitle>
+                </DCardHeader>
+                <DCardContent>
+                    <p class="text-sm text-muted-foreground">
+                        All blocks include validation, error handling, loading states, and responsive design out of the box
+                    </p>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Best Practices</DCardTitle>
+                </DCardHeader>
+                <DCardContent>
+                    <p class="text-sm text-muted-foreground">
+                        Built following Blazor and accessibility best practices with proper ARIA attributes and keyboard navigation
+                    </p>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Fully Documented</DCardTitle>
+                </DCardHeader>
+                <DCardContent>
+                    <p class="text-sm text-muted-foreground">
+                        Each block comes with detailed documentation, usage examples, and customization guides
+                    </p>
+                </DCardContent>
+            </DCard>
+        </div>
+    </section>
+
+    <DSeparator />
+
+    <section class="space-y-6">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Available Blocks</h2>
+            <p class="text-muted-foreground">
+                Browse and explore all available blocks. Click on any block to view the full implementation, code, and customization options.
+            </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <!-- Authentication Form Block -->
+            <a href="/blocks/authentication-form" class="block group">
+                <DCard class="h-full hover:shadow-lg transition-all duration-300 hover:border-primary">
+                    <DCardHeader>
+                        <div class="flex items-start justify-between">
+                            <div class="space-y-1">
+                                <DCardTitle class="group-hover:text-primary transition-colors">Authentication Form</DCardTitle>
+                                <DCardDescription>Complete login and signup form</DCardDescription>
+                            </div>
+                            <DBadge Variant="DBadgeVariant.Default">Form</DBadge>
+                        </div>
+                    </DCardHeader>
+                    <DCardContent class="space-y-4">
+                        <!-- Preview/Screenshot Area -->
+                        <div class="relative aspect-video bg-muted rounded-lg border overflow-hidden">
+                            <div class="absolute inset-0 flex items-center justify-center p-6">
+                                <div class="w-full max-w-sm bg-background rounded-lg border shadow-sm p-4 space-y-3">
+                                    <div class="space-y-1">
+                                        <div class="h-4 w-24 bg-foreground/10 rounded"></div>
+                                        <div class="h-3 w-32 bg-foreground/5 rounded"></div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div class="h-8 bg-foreground/5 rounded border"></div>
+                                        <div class="h-8 bg-foreground/5 rounded border"></div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div class="h-8 bg-foreground/5 rounded border"></div>
+                                        <div class="h-8 bg-foreground/5 rounded border"></div>
+                                    </div>
+                                    <div class="h-8 bg-primary/20 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="space-y-2">
+                            <p class="text-sm text-muted-foreground">
+                                A complete authentication form with dual mode support for both login and signup,
+                                including social authentication buttons, form validation, and loading states.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">Social Login</DBadge>
+                                <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">Validation</DBadge>
+                                <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">Responsive</DBadge>
+                                <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">Accessible</DBadge>
+                            </div>
+                        </div>
+                    </DCardContent>
+                    <DCardFooter>
+                        <div class="flex items-center text-sm text-primary">
+                            View Block
+                            <svg class="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </div>
+                    </DCardFooter>
+                </DCard>
+            </a>
+
+            <!-- Dashboard Block -->
+            <a href="/blocks/dashboard" class="block group">
+                <DCard class="h-full hover:shadow-lg transition-all duration-300 hover:border-primary">
+                    <DCardHeader>
+                        <div class="flex items-start justify-between">
+                            <div class="space-y-1">
+                                <DCardTitle class="group-hover:text-primary transition-colors">Dashboard</DCardTitle>
+                                <DCardDescription>Complete analytics dashboard layout</DCardDescription>
+                            </div>
+                            <DBadge Variant="DBadgeVariant.Default">Layout</DBadge>
+                        </div>
+                    </DCardHeader>
+                    <DCardContent class="space-y-4">
+                        <!-- Preview/Screenshot Area -->
+                        <div class="relative aspect-video bg-muted rounded-lg border overflow-hidden">
+                            <div class="absolute inset-0 flex items-start justify-start p-4">
+                                <div class="w-full space-y-3">
+                                    <!-- Stats Cards Preview -->
+                                    <div class="grid grid-cols-4 gap-2">
+                                        <div class="bg-background rounded border p-2 space-y-1">
+                                            <div class="h-2 w-12 bg-foreground/10 rounded"></div>
+                                            <div class="h-3 w-16 bg-foreground/20 rounded"></div>
+                                        </div>
+                                        <div class="bg-background rounded border p-2 space-y-1">
+                                            <div class="h-2 w-12 bg-foreground/10 rounded"></div>
+                                            <div class="h-3 w-16 bg-foreground/20 rounded"></div>
+                                        </div>
+                                        <div class="bg-background rounded border p-2 space-y-1">
+                                            <div class="h-2 w-12 bg-foreground/10 rounded"></div>
+                                            <div class="h-3 w-16 bg-foreground/20 rounded"></div>
+                                        </div>
+                                        <div class="bg-background rounded border p-2 space-y-1">
+                                            <div class="h-2 w-12 bg-foreground/10 rounded"></div>
+                                            <div class="h-3 w-16 bg-foreground/20 rounded"></div>
+                                        </div>
+                                    </div>
+                                    <!-- Chart Preview -->
+                                    <div class="bg-background rounded border p-3 space-y-2">
+                                        <div class="h-2 w-20 bg-foreground/10 rounded"></div>
+                                        <div class="h-16 bg-gradient-to-t from-primary/20 to-primary/5 rounded"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="space-y-2">
+                            <p class="text-sm text-muted-foreground">
+                                A comprehensive analytics dashboard with stats cards, interactive charts, recent activity tables,
+                                and team member sections. Perfect for admin panels and analytics applications.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">Charts</DBadge>
+                                <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">Tables</DBadge>
+                                <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">Stats Cards</DBadge>
+                                <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">Responsive</DBadge>
+                            </div>
+                        </div>
+                    </DCardContent>
+                    <DCardFooter>
+                        <div class="flex items-center text-sm text-primary">
+                            View Block
+                            <svg class="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </div>
+                    </DCardFooter>
+                </DCard>
+            </a>
+
+            <!-- Settings Block -->
+            <a href="/blocks/settings" class="block group">
+                <DCard class="h-full hover:shadow-lg transition-all duration-300 hover:border-primary">
+                    <DCardHeader>
+                        <div class="flex items-start justify-between">
+                            <div class="space-y-1">
+                                <DCardTitle class="group-hover:text-primary transition-colors">Settings</DCardTitle>
+                                <DCardDescription>Account settings and preferences</DCardDescription>
+                            </div>
+                            <DBadge Variant="DBadgeVariant.Default">Page</DBadge>
+                        </div>
+                    </DCardHeader>
+                    <DCardContent class="space-y-4">
+                        <!-- Preview/Screenshot Area -->
+                        <div class="relative aspect-video bg-muted rounded-lg border overflow-hidden">
+                            <div class="absolute inset-0 flex items-start justify-start p-4">
+                                <div class="w-full space-y-3">
+                                    <!-- Tabs Preview -->
+                                    <div class="flex gap-2 border-b pb-2">
+                                        <div class="h-6 w-16 bg-primary/20 rounded"></div>
+                                        <div class="h-6 w-20 bg-foreground/5 rounded"></div>
+                                        <div class="h-6 w-18 bg-foreground/5 rounded"></div>
+                                    </div>
+                                    <!-- Form Fields Preview -->
+                                    <div class="bg-background rounded border p-3 space-y-2">
+                                        <div class="h-2 w-16 bg-foreground/10 rounded"></div>
+                                        <div class="h-8 bg-foreground/5 rounded border"></div>
+                                        <div class="h-2 w-16 bg-foreground/10 rounded"></div>
+                                        <div class="h-8 bg-foreground/5 rounded border"></div>
+                                        <div class="flex items-center gap-2 mt-3">
+                                            <div class="h-4 w-4 bg-foreground/10 rounded"></div>
+                                            <div class="h-2 w-24 bg-foreground/10 rounded"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="space-y-2">
+                            <p class="text-sm text-muted-foreground">
+                                A complete settings page with tabbed navigation for profile, notifications, and appearance settings.
+                                Includes form validation, avatar upload, and theme customization.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">Tabs</DBadge>
+                                <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">Forms</DBadge>
+                                <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">Validation</DBadge>
+                                <DBadge Variant="DBadgeVariant.Secondary" class="text-xs">Theme</DBadge>
+                            </div>
+                        </div>
+                    </DCardContent>
+                    <DCardFooter>
+                        <div class="flex items-center text-sm text-primary">
+                            View Block
+                            <svg class="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </div>
+                    </DCardFooter>
+                </DCard>
+            </a>
+        </div>
+    </section>
+
+    <DSeparator />
+
+    <section class="space-y-6">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">How to Use Blocks</h2>
+            <p class="text-muted-foreground">
+                Follow these simple steps to integrate blocks into your application
+            </p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-3">
+            <DCard>
+                <DCardHeader>
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">1</div>
+                        <DCardTitle>Browse and Select</DCardTitle>
+                    </div>
+                </DCardHeader>
+                <DCardContent>
+                    <p class="text-sm text-muted-foreground">
+                        Browse the available blocks and choose the one that fits your needs. Click on it to view the full implementation and features.
+                    </p>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">2</div>
+                        <DCardTitle>Copy the Code</DCardTitle>
+                    </div>
+                </DCardHeader>
+                <DCardContent>
+                    <p class="text-sm text-muted-foreground">
+                        Copy the complete component code from the block's documentation page. Each block includes full source code with all necessary imports.
+                    </p>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">3</div>
+                        <DCardTitle>Customize and Use</DCardTitle>
+                    </div>
+                </DCardHeader>
+                <DCardContent>
+                    <p class="text-sm text-muted-foreground">
+                        Paste the code into your project and customize it to match your requirements. Modify colors, text, behavior, and connect to your backend.
+                    </p>
+                </DCardContent>
+            </DCard>
+        </div>
+    </section>
+
+    <DSeparator />
+
+    <section class="space-y-6">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">More Blocks Coming Soon</h2>
+            <p class="text-muted-foreground">
+                We're continuously adding new blocks to help you build applications faster
+            </p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="grid gap-6 md:grid-cols-2">
+                    <div class="space-y-2">
+                        <h3 class="text-lg font-semibold">Planned Blocks</h3>
+                        <ul class="space-y-2 text-sm text-muted-foreground">
+                            <li class="flex items-start gap-2">
+                                <svg class="h-5 w-5 text-muted-foreground flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span>E-commerce product listings and shopping cart</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="h-5 w-5 text-muted-foreground flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span>User profile pages with settings</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="h-5 w-5 text-muted-foreground flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span>Pricing tables and subscription pages</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <svg class="h-5 w-5 text-muted-foreground flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span>Contact forms and newsletter signups</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-lg font-semibold">Request a Block</h3>
+                        <p class="text-sm text-muted-foreground mb-4">
+                            Have an idea for a block that would be useful? Let us know! We're always looking to add blocks that solve real-world problems.
+                        </p>
+                        <DButton Variant="DButtonVariant.Outline">
+                            <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                            Suggest a Block
+                        </DButton>
+                    </div>
+                </div>
+            </DCardContent>
+        </DCard>
+    </section>
+</div>

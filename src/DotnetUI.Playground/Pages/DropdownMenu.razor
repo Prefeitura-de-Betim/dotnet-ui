@@ -1,0 +1,492 @@
+@page "/dropdown-menu"
+
+<PageTitle>Dropdown Menu - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Dropdown Menu</h1>
+        <p class="text-xl text-muted-foreground">
+            Displays a menu to the user, such as a set of actions or functions, triggered by a button.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-8">
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Basic Dropdown</h2>
+            <p class="text-sm text-muted-foreground">
+                A simple dropdown menu with basic items
+            </p>
+            <div class="flex items-center justify-start">
+                <DDropdownMenu @bind-Open="@basicOpen">
+                    <DDropdownMenuTrigger>
+                        <DButton Variant="DButtonVariant.Outline">
+                            Open Menu
+                        </DButton>
+                    </DDropdownMenuTrigger>
+                    <DDropdownMenuContent>
+                        <DDropdownMenuLabel>My Account</DDropdownMenuLabel>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Profile"))">
+                            <LuUser class="mr-2 h-4 w-4" />
+                            <span>Profile</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Billing"))">
+                            <LuCreditCard class="mr-2 h-4 w-4" />
+                            <span>Billing</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Settings"))">
+                            <LuSettings class="mr-2 h-4 w-4" />
+                            <span>Settings</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Logout"))">
+                            <LuLogOut class="mr-2 h-4 w-4" />
+                            <span>Log out</span>
+                        </DDropdownMenuItem>
+                    </DDropdownMenuContent>
+                </DDropdownMenu>
+            </div>
+            @if (!string.IsNullOrEmpty(lastAction))
+            {
+                <p class="text-sm text-muted-foreground">
+                    Last action: <span class="font-medium">@lastAction</span>
+                </p>
+            }
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">With Checkboxes</h2>
+            <p class="text-sm text-muted-foreground">
+                Dropdown menu items with checkbox selections for toggleable options
+            </p>
+            <div class="flex items-center justify-start">
+                <DDropdownMenu @bind-Open="@checkboxOpen">
+                    <DDropdownMenuTrigger>
+                        <DButton Variant="DButtonVariant.Outline">
+                            <LuSettings class="mr-2 h-4 w-4" />
+                            View Options
+                        </DButton>
+                    </DDropdownMenuTrigger>
+                    <DDropdownMenuContent>
+                        <DDropdownMenuLabel>Appearance</DDropdownMenuLabel>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuItem OnClick="@(() => showStatusBar = !showStatusBar)">
+                            <div class="flex items-center w-full">
+                                <DCheckbox @bind-Checked="@showStatusBar" class="mr-2" />
+                                <span>Status Bar</span>
+                            </div>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => showActivityBar = !showActivityBar)">
+                            <div class="flex items-center w-full">
+                                <DCheckbox @bind-Checked="@showActivityBar" class="mr-2" />
+                                <span>Activity Bar</span>
+                            </div>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => showPanel = !showPanel)">
+                            <div class="flex items-center w-full">
+                                <DCheckbox @bind-Checked="@showPanel" class="mr-2" />
+                                <span>Panel</span>
+                            </div>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuItem OnClick="@(() => showSidebar = !showSidebar)">
+                            <div class="flex items-center w-full">
+                                <DCheckbox @bind-Checked="@showSidebar" class="mr-2" />
+                                <span>Sidebar</span>
+                            </div>
+                        </DDropdownMenuItem>
+                    </DDropdownMenuContent>
+                </DDropdownMenu>
+            </div>
+            <div class="rounded-lg border p-4 space-y-2 max-w-md">
+                <p class="text-sm font-medium">Selected Options:</p>
+                <ul class="text-sm text-muted-foreground space-y-1">
+                    <li>Status Bar: <span class="font-medium">@(showStatusBar ? "Visible" : "Hidden")</span></li>
+                    <li>Activity Bar: <span class="font-medium">@(showActivityBar ? "Visible" : "Hidden")</span></li>
+                    <li>Panel: <span class="font-medium">@(showPanel ? "Visible" : "Hidden")</span></li>
+                    <li>Sidebar: <span class="font-medium">@(showSidebar ? "Visible" : "Hidden")</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">With Radio Items</h2>
+            <p class="text-sm text-muted-foreground">
+                Dropdown menu with radio group for mutually exclusive selections
+            </p>
+            <div class="flex items-center justify-start">
+                <DDropdownMenu @bind-Open="@radioOpen">
+                    <DDropdownMenuTrigger>
+                        <DButton Variant="DButtonVariant.Outline">
+                            <LuMonitor class="mr-2 h-4 w-4" />
+                            Theme: @selectedTheme
+                        </DButton>
+                    </DDropdownMenuTrigger>
+                    <DDropdownMenuContent>
+                        <DDropdownMenuLabel>Select Theme</DDropdownMenuLabel>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuItem OnClick="@(() => SelectTheme("Light"))">
+                            <div class="flex items-center w-full justify-between">
+                                <div class="flex items-center">
+                                    <LuSun class="mr-2 h-4 w-4" />
+                                    <span>Light</span>
+                                </div>
+                                @if (selectedTheme == "Light")
+                                {
+                                    <LuCheck class="h-4 w-4" />
+                                }
+                            </div>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => SelectTheme("Dark"))">
+                            <div class="flex items-center w-full justify-between">
+                                <div class="flex items-center">
+                                    <LuMoon class="mr-2 h-4 w-4" />
+                                    <span>Dark</span>
+                                </div>
+                                @if (selectedTheme == "Dark")
+                                {
+                                    <LuCheck class="h-4 w-4" />
+                                }
+                            </div>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => SelectTheme("System"))">
+                            <div class="flex items-center w-full justify-between">
+                                <div class="flex items-center">
+                                    <LuMonitor class="mr-2 h-4 w-4" />
+                                    <span>System</span>
+                                </div>
+                                @if (selectedTheme == "System")
+                                {
+                                    <LuCheck class="h-4 w-4" />
+                                }
+                            </div>
+                        </DDropdownMenuItem>
+                    </DDropdownMenuContent>
+                </DDropdownMenu>
+            </div>
+            <p class="text-sm text-muted-foreground">
+                Current theme: <span class="font-medium">@selectedTheme</span>
+            </p>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Context Menu Style</h2>
+            <p class="text-sm text-muted-foreground">
+                A comprehensive dropdown menu with grouping and keyboard shortcuts
+            </p>
+            <div class="flex items-center justify-start">
+                <DDropdownMenu @bind-Open="@contextOpen">
+                    <DDropdownMenuTrigger>
+                        <DButton Variant="DButtonVariant.Outline">
+                            <LuMoreVertical class="h-4 w-4" />
+                        </DButton>
+                    </DDropdownMenuTrigger>
+                    <DDropdownMenuContent class="w-56">
+                        <DDropdownMenuLabel>Actions</DDropdownMenuLabel>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("New File"))">
+                            <LuFilePlus class="mr-2 h-4 w-4" />
+                            <span>New File</span>
+                            <span class="ml-auto text-xs text-muted-foreground">Ctrl+N</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("New Folder"))">
+                            <LuFolderPlus class="mr-2 h-4 w-4" />
+                            <span>New Folder</span>
+                            <span class="ml-auto text-xs text-muted-foreground">Ctrl+Shift+N</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Copy"))">
+                            <LuCopy class="mr-2 h-4 w-4" />
+                            <span>Copy</span>
+                            <span class="ml-auto text-xs text-muted-foreground">Ctrl+C</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Cut"))">
+                            <LuScissors class="mr-2 h-4 w-4" />
+                            <span>Cut</span>
+                            <span class="ml-auto text-xs text-muted-foreground">Ctrl+X</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Paste"))">
+                            <LuClipboard class="mr-2 h-4 w-4" />
+                            <span>Paste</span>
+                            <span class="ml-auto text-xs text-muted-foreground">Ctrl+V</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Delete"))" Class="text-destructive focus:text-destructive">
+                            <LuTrash2 class="mr-2 h-4 w-4" />
+                            <span>Delete</span>
+                            <span class="ml-auto text-xs">Del</span>
+                        </DDropdownMenuItem>
+                    </DDropdownMenuContent>
+                </DDropdownMenu>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">With Icons and Descriptions</h2>
+            <p class="text-sm text-muted-foreground">
+                Enhanced menu items with icons and secondary text
+            </p>
+            <div class="flex items-center justify-start">
+                <DDropdownMenu @bind-Open="@enhancedOpen">
+                    <DDropdownMenuTrigger>
+                        <DButton Variant="DButtonVariant.Outline">
+                            <LuPlus class="mr-2 h-4 w-4" />
+                            New
+                        </DButton>
+                    </DDropdownMenuTrigger>
+                    <DDropdownMenuContent class="w-64">
+                        <DDropdownMenuLabel>Create New</DDropdownMenuLabel>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Project"))">
+                            <div class="flex items-start w-full">
+                                <LuFolder class="mr-2 h-4 w-4 mt-0.5" />
+                                <div class="flex flex-col">
+                                    <span class="font-medium">Project</span>
+                                    <span class="text-xs text-muted-foreground">Create a new project workspace</span>
+                                </div>
+                            </div>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Component"))">
+                            <div class="flex items-start w-full">
+                                <LuFileCode class="mr-2 h-4 w-4 mt-0.5" />
+                                <div class="flex flex-col">
+                                    <span class="font-medium">Component</span>
+                                    <span class="text-xs text-muted-foreground">Add a new Blazor component</span>
+                                </div>
+                            </div>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Page"))">
+                            <div class="flex items-start w-full">
+                                <LuFile class="mr-2 h-4 w-4 mt-0.5" />
+                                <div class="flex flex-col">
+                                    <span class="font-medium">Page</span>
+                                    <span class="text-xs text-muted-foreground">Create a new page with routing</span>
+                                </div>
+                            </div>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Service"))">
+                            <div class="flex items-start w-full">
+                                <LuCode class="mr-2 h-4 w-4 mt-0.5" />
+                                <div class="flex flex-col">
+                                    <span class="font-medium">Service</span>
+                                    <span class="text-xs text-muted-foreground">Add a new service class</span>
+                                </div>
+                            </div>
+                        </DDropdownMenuItem>
+                    </DDropdownMenuContent>
+                </DDropdownMenu>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Button Variants</h2>
+            <p class="text-sm text-muted-foreground">
+                Dropdown menus with different button trigger styles
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+                <DDropdownMenu>
+                    <DDropdownMenuTrigger>
+                        <DButton Variant="DButtonVariant.Default">
+                            Default
+                            <LuChevronDown class="ml-2 h-4 w-4" />
+                        </DButton>
+                    </DDropdownMenuTrigger>
+                    <DDropdownMenuContent>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Edit"))">
+                            <LuPencil class="mr-2 h-4 w-4" />
+                            <span>Edit</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Duplicate"))">
+                            <LuCopy class="mr-2 h-4 w-4" />
+                            <span>Duplicate</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Archive"))">
+                            <LuArchive class="mr-2 h-4 w-4" />
+                            <span>Archive</span>
+                        </DDropdownMenuItem>
+                    </DDropdownMenuContent>
+                </DDropdownMenu>
+
+                <DDropdownMenu>
+                    <DDropdownMenuTrigger>
+                        <DButton Variant="DButtonVariant.Secondary">
+                            Secondary
+                            <LuChevronDown class="ml-2 h-4 w-4" />
+                        </DButton>
+                    </DDropdownMenuTrigger>
+                    <DDropdownMenuContent>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Export"))">
+                            <LuDownload class="mr-2 h-4 w-4" />
+                            <span>Export</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Print"))">
+                            <LuPrinter class="mr-2 h-4 w-4" />
+                            <span>Print</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Share"))">
+                            <LuShare2 class="mr-2 h-4 w-4" />
+                            <span>Share</span>
+                        </DDropdownMenuItem>
+                    </DDropdownMenuContent>
+                </DDropdownMenu>
+
+                <DDropdownMenu>
+                    <DDropdownMenuTrigger>
+                        <DButton Variant="DButtonVariant.Ghost" SizeVariant="DButtonSizeVariant.Icon">
+                            <LuMoreHorizontal class="h-4 w-4" />
+                        </DButton>
+                    </DDropdownMenuTrigger>
+                    <DDropdownMenuContent>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("View"))">
+                            <LuEye class="mr-2 h-4 w-4" />
+                            <span>View</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Edit"))">
+                            <LuPencil class="mr-2 h-4 w-4" />
+                            <span>Edit</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Delete"))" Class="text-destructive focus:text-destructive">
+                            <LuTrash2 class="mr-2 h-4 w-4" />
+                            <span>Delete</span>
+                        </DDropdownMenuItem>
+                    </DDropdownMenuContent>
+                </DDropdownMenu>
+            </div>
+        </div>
+
+        <DSeparator />
+
+        <div class="space-y-4">
+            <h2 class="text-2xl font-semibold tracking-tight">Complex Example</h2>
+            <p class="text-sm text-muted-foreground">
+                A full-featured dropdown menu combining multiple patterns
+            </p>
+            <div class="flex items-center justify-start">
+                <DDropdownMenu @bind-Open="@complexOpen">
+                    <DDropdownMenuTrigger>
+                        <DButton Variant="DButtonVariant.Outline">
+                            <LuUser class="mr-2 h-4 w-4" />
+                            @currentUser
+                            <LuChevronDown class="ml-2 h-4 w-4" />
+                        </DButton>
+                    </DDropdownMenuTrigger>
+                    <DDropdownMenuContent class="w-56">
+                        <DDropdownMenuLabel>
+                            <div class="flex flex-col space-y-1">
+                                <p class="text-sm font-medium leading-none">@currentUser</p>
+                                <p class="text-xs leading-none text-muted-foreground">user@example.com</p>
+                            </div>
+                        </DDropdownMenuLabel>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Profile"))">
+                            <LuUser class="mr-2 h-4 w-4" />
+                            <span>Profile</span>
+                            <span class="ml-auto text-xs text-muted-foreground">Ctrl+P</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Team"))">
+                            <LuUsers class="mr-2 h-4 w-4" />
+                            <span>Team</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuLabel>Preferences</DDropdownMenuLabel>
+                        <DDropdownMenuItem OnClick="@(() => notifications = !notifications)">
+                            <div class="flex items-center w-full justify-between">
+                                <div class="flex items-center">
+                                    <LuBell class="mr-2 h-4 w-4" />
+                                    <span>Notifications</span>
+                                </div>
+                                <DCheckbox @bind-Checked="@notifications" />
+                            </div>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => emailDigest = !emailDigest)">
+                            <div class="flex items-center w-full justify-between">
+                                <div class="flex items-center">
+                                    <LuMail class="mr-2 h-4 w-4" />
+                                    <span>Email Digest</span>
+                                </div>
+                                <DCheckbox @bind-Checked="@emailDigest" />
+                            </div>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Settings"))">
+                            <LuSettings class="mr-2 h-4 w-4" />
+                            <span>Settings</span>
+                            <span class="ml-auto text-xs text-muted-foreground">Ctrl+,</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Keyboard shortcuts"))">
+                            <LuKeyboard class="mr-2 h-4 w-4" />
+                            <span>Keyboard shortcuts</span>
+                            <span class="ml-auto text-xs text-muted-foreground">Ctrl+K</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Support"))">
+                            <LuLifeBuoy class="mr-2 h-4 w-4" />
+                            <span>Support</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("API"))">
+                            <LuCloud class="mr-2 h-4 w-4" />
+                            <span>API</span>
+                        </DDropdownMenuItem>
+                        <DDropdownMenuSeparator />
+                        <DDropdownMenuItem OnClick="@(() => HandleAction("Log out"))">
+                            <LuLogOut class="mr-2 h-4 w-4" />
+                            <span>Log out</span>
+                            <span class="ml-auto text-xs text-muted-foreground">Shift+Ctrl+Q</span>
+                        </DDropdownMenuItem>
+                    </DDropdownMenuContent>
+                </DDropdownMenu>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private bool basicOpen = false;
+    private bool checkboxOpen = false;
+    private bool radioOpen = false;
+    private bool contextOpen = false;
+    private bool enhancedOpen = false;
+    private bool complexOpen = false;
+
+    private string lastAction = string.Empty;
+    private string currentUser = "John Doe";
+
+    // Checkbox states
+    private bool showStatusBar = true;
+    private bool showActivityBar = true;
+    private bool showPanel = false;
+    private bool showSidebar = true;
+
+    // Radio states
+    private string selectedTheme = "System";
+
+    // Complex example states
+    private bool notifications = true;
+    private bool emailDigest = false;
+
+    private void HandleAction(string action)
+    {
+        lastAction = action;
+        StateHasChanged();
+    }
+
+    private void SelectTheme(string theme)
+    {
+        selectedTheme = theme;
+        StateHasChanged();
+    }
+}

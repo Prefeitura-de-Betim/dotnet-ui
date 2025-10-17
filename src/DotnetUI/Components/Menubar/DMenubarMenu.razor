@@ -1,0 +1,8 @@
+@namespace DotnetUI.Components
+@inherits DMenubarMenuBase
+
+<div @attributes="AdditionalAttributes" class="relative">
+    <CascadingValue Value="this">
+        @ChildContent
+    </CascadingValue>
+</div>

@@ -1,0 +1,56 @@
+@namespace DotnetUI.Components
+@inherits DCalendarBase
+
+<div @attributes="AdditionalAttributes" class="@ComputedClass">
+    <div class="flex items-center justify-between p-3">
+        <button type="button" class="h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100" @onclick="PreviousMonth">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+        <div class="text-sm font-medium">
+            @CurrentMonth.ToString("MMMM yyyy")
+        </div>
+        <button type="button" class="h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100" @onclick="NextMonth">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+    </div>
+    <div class="p-3 pt-0">
+        <table class="w-full border-collapse">
+            <thead>
+                <tr>
+                    @foreach (var day in new[] { "Su", "Mo", "Tu", "We", "Th", "Fr", "Sa" })
+                    {
+                        <th class="text-muted-foreground rounded-md w-9 font-normal text-[0.8rem]">@day</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var week in GetCalendarWeeks())
+                {
+                    <tr>
+                        @foreach (var day in week)
+                        {
+                            <td class="p-0 text-center text-sm">
+                                @if (day.HasValue)
+                                {
+                                    <button type="button"
+                                            class="@GetDayButtonClass(day.Value)"
+                                            @onclick="() => SelectDate(day.Value)">
+                                        @day.Value.Day
+                                    </button>
+                                }
+                                else
+                                {
+                                    <div class="h-9 w-9"></div>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

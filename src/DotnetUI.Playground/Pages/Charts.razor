@@ -1,0 +1,242 @@
+@page "/charts"
+
+<PageTitle>Charts - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Charts</h1>
+        <p class="text-xl text-muted-foreground">
+            Beautiful and responsive chart components for data visualization
+        </p>
+        <DBadge Variant="DBadgeVariant.Secondary">Coming Soon - DChart component not yet implemented</DBadge>
+    </div>
+
+    <DSeparator />
+
+    <!-- Bar Chart Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Bar Chart</h2>
+            <p class="text-muted-foreground mb-4">Display data as vertical bars, perfect for comparing values across categories.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Monthly Revenue</DCardTitle>
+                <DCardDescription>Revenue comparison for the first half of 2024</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="flex items-center justify-center h-[350px] bg-muted/30 rounded-md">
+                    <p class="text-muted-foreground">Chart component placeholder - DChart not yet implemented</p>
+                </div>
+            </DCardContent>
+            <DCardFooter>
+                <div class="flex items-center gap-2 text-sm text-muted-foreground">
+                    <div class="flex items-center gap-1">
+                        <div class="w-3 h-3 rounded-sm bg-primary"></div>
+                        <span>Revenue ($)</span>
+                    </div>
+                </div>
+            </DCardFooter>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Line Chart Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Line Chart</h2>
+            <p class="text-muted-foreground mb-4">Track trends and changes over time with smooth line visualizations.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>User Growth</DCardTitle>
+                <DCardDescription>Active users trend over the past 12 months</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="flex items-center justify-center h-[350px] bg-muted/30 rounded-md">
+                    <p class="text-muted-foreground">Chart component placeholder - DChart not yet implemented</p>
+                </div>
+            </DCardContent>
+            <DCardFooter>
+                <div class="flex items-center gap-4 text-sm text-muted-foreground">
+                    <div class="flex items-center gap-1">
+                        <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                        <span>Active Users</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        <span>New Signups</span>
+                    </div>
+                </div>
+            </DCardFooter>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Pie Chart Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Pie Chart</h2>
+            <p class="text-muted-foreground mb-4">Show proportions and percentages with circular pie charts.</p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Market Share</DCardTitle>
+                    <DCardDescription>Distribution by product category</DCardDescription>
+                </DCardHeader>
+                <DCardContent>
+                    <div class="flex items-center justify-center h-[300px] bg-muted/30 rounded-md">
+                        <p class="text-muted-foreground">Chart placeholder</p>
+                    </div>
+                </DCardContent>
+                <DCardFooter>
+                    <div class="flex flex-wrap gap-4 text-sm text-muted-foreground">
+                        <div class="flex items-center gap-1">
+                            <div class="w-3 h-3 rounded-sm bg-blue-500"></div>
+                            <span>Mobile (40%)</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <div class="w-3 h-3 rounded-sm bg-green-500"></div>
+                            <span>Desktop (30%)</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <div class="w-3 h-3 rounded-sm bg-amber-500"></div>
+                            <span>Tablet (20%)</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <div class="w-3 h-3 rounded-sm bg-purple-500"></div>
+                            <span>Other (10%)</span>
+                        </div>
+                    </div>
+                </DCardFooter>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Doughnut Chart</DCardTitle>
+                    <DCardDescription>Alternative style with center cutout</DCardDescription>
+                </DCardHeader>
+                <DCardContent>
+                    <div class="flex items-center justify-center h-[300px] bg-muted/30 rounded-md">
+                        <p class="text-muted-foreground">Chart placeholder</p>
+                    </div>
+                </DCardContent>
+                <DCardFooter>
+                    <p class="text-sm text-muted-foreground">
+                        Same data structure, different visualization style
+                    </p>
+                </DCardFooter>
+            </DCard>
+        </div>
+    </div>
+
+    <DSeparator />
+
+    <!-- Area Chart Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Area Chart</h2>
+            <p class="text-muted-foreground mb-4">Emphasize the magnitude of change over time with filled area charts.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Website Traffic</DCardTitle>
+                <DCardDescription>Page views and unique visitors for Q4 2024</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="flex items-center justify-center h-[350px] bg-muted/30 rounded-md">
+                    <p class="text-muted-foreground">Chart component placeholder - DChart not yet implemented</p>
+                </div>
+            </DCardContent>
+            <DCardFooter>
+                <div class="flex items-center gap-4 text-sm text-muted-foreground">
+                    <div class="flex items-center gap-1">
+                        <div class="w-3 h-3 rounded-full bg-indigo-500"></div>
+                        <span>Page Views</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <div class="w-3 h-3 rounded-full bg-cyan-500"></div>
+                        <span>Unique Visitors</span>
+                    </div>
+                </div>
+            </DCardFooter>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Best Practices -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Best Practices</h2>
+            <p class="text-muted-foreground mb-4">Guidelines for effective data visualization.</p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Accessibility</DCardTitle>
+                </DCardHeader>
+                <DCardContent class="space-y-2 text-sm text-muted-foreground">
+                    <p>- Provide descriptive titles and labels</p>
+                    <p>- Use high contrast colors for better visibility</p>
+                    <p>- Include text alternatives for screen readers</p>
+                    <p>- Ensure tooltips are keyboard accessible</p>
+                    <p>- Use patterns in addition to colors when possible</p>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Performance</DCardTitle>
+                </DCardHeader>
+                <DCardContent class="space-y-2 text-sm text-muted-foreground">
+                    <p>- Limit data points for large datasets (use aggregation)</p>
+                    <p>- Disable animations for charts with frequent updates</p>
+                    <p>- Use canvas rendering for better performance</p>
+                    <p>- Implement lazy loading for off-screen charts</p>
+                    <p>- Consider virtualization for dashboard views</p>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Design</DCardTitle>
+                </DCardHeader>
+                <DCardContent class="space-y-2 text-sm text-muted-foreground">
+                    <p>- Choose the right chart type for your data</p>
+                    <p>- Use consistent colors across related charts</p>
+                    <p>- Keep designs simple and focused</p>
+                    <p>- Provide context with titles and descriptions</p>
+                    <p>- Use legends and labels effectively</p>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Data Handling</DCardTitle>
+                </DCardHeader>
+                <DCardContent class="space-y-2 text-sm text-muted-foreground">
+                    <p>- Validate data before rendering</p>
+                    <p>- Handle missing or null values gracefully</p>
+                    <p>- Format numbers consistently (decimals, currency)</p>
+                    <p>- Use appropriate scales and ranges</p>
+                    <p>- Update charts efficiently when data changes</p>
+                </DCardContent>
+            </DCard>
+        </div>
+    </div>
+</div>
+
+@* DChart component not yet implemented - code section commented out
+@code {
+    // All chart data and configuration code removed until DChart component is implemented
+}
+*@

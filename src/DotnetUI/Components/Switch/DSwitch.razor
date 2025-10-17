@@ -1,0 +1,12 @@
+@namespace DotnetUI.Components
+@inherits DSwitchBase
+
+<button type="button"
+        role="switch"
+        aria-checked="@Checked"
+        @attributes="AdditionalAttributes"
+        class="@ComputedClass"
+        disabled="@Disabled"
+        @onclick="HandleClick">
+    <span class="@ThumbClass" data-state="@(Checked ? "checked" : "unchecked")"></span>
+</button>

@@ -1,0 +1,581 @@
+@page "/resizable"
+
+<PageTitle>Resizable - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Resizable</h1>
+        <p class="text-xl text-muted-foreground">
+            Accessible resizable panel groups and layouts with customizable handle indicators.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <!-- Basic Horizontal Resizable Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Horizontal Layout</h2>
+            <p class="text-muted-foreground mb-4">A basic horizontal resizable layout with two panels.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Drag the handle to resize panels horizontally</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DResizable Direction="horizontal" Class="h-[300px] w-full rounded-lg border">
+                    <DResizablePanel DefaultSize="50" Class="p-6">
+                        <div class="flex h-full items-center justify-center">
+                            <span class="font-semibold">Left Panel</span>
+                        </div>
+                    </DResizablePanel>
+                    <DResizableHandle />
+                    <DResizablePanel DefaultSize="50" Class="p-6">
+                        <div class="flex h-full items-center justify-center">
+                            <span class="font-semibold">Right Panel</span>
+                        </div>
+                    </DResizablePanel>
+                </DResizable>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>&lt;DResizable Direction="horizontal" Class="h-[300px] w-full rounded-lg border"&gt;
+    &lt;DResizablePanel DefaultSize="50" Class="p-6"&gt;
+        &lt;div class="flex h-full items-center justify-center"&gt;
+            &lt;span class="font-semibold"&gt;Left Panel&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/DResizablePanel&gt;
+    &lt;DResizableHandle /&gt;
+    &lt;DResizablePanel DefaultSize="50" Class="p-6"&gt;
+        &lt;div class="flex h-full items-center justify-center"&gt;
+            &lt;span class="font-semibold"&gt;Right Panel&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/DResizablePanel&gt;
+&lt;/DResizable&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Vertical Resizable Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Vertical Layout</h2>
+            <p class="text-muted-foreground mb-4">A vertical resizable layout with stacked panels.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Drag the handle to resize panels vertically</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DResizable Direction="vertical" Class="h-[400px] w-full rounded-lg border">
+                    <DResizablePanel DefaultSize="40" Class="p-6">
+                        <div class="flex h-full items-center justify-center">
+                            <span class="font-semibold">Top Panel</span>
+                        </div>
+                    </DResizablePanel>
+                    <DResizableHandle />
+                    <DResizablePanel DefaultSize="60" Class="p-6">
+                        <div class="flex h-full items-center justify-center">
+                            <span class="font-semibold">Bottom Panel</span>
+                        </div>
+                    </DResizablePanel>
+                </DResizable>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>&lt;DResizable Direction="vertical" Class="h-[400px] w-full rounded-lg border"&gt;
+    &lt;DResizablePanel DefaultSize="40" Class="p-6"&gt;
+        &lt;div class="flex h-full items-center justify-center"&gt;
+            &lt;span class="font-semibold"&gt;Top Panel&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/DResizablePanel&gt;
+    &lt;DResizableHandle /&gt;
+    &lt;DResizablePanel DefaultSize="60" Class="p-6"&gt;
+        &lt;div class="flex h-full items-center justify-center"&gt;
+            &lt;span class="font-semibold"&gt;Bottom Panel&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/DResizablePanel&gt;
+&lt;/DResizable&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Multiple Panels Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Multiple Panels</h2>
+            <p class="text-muted-foreground mb-4">Create layouts with three or more resizable panels.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Three panel horizontal layout with different default sizes</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DResizable Direction="horizontal" Class="h-[300px] w-full rounded-lg border">
+                    <DResizablePanel DefaultSize="25" Class="p-6">
+                        <div class="flex h-full items-center justify-center">
+                            <span class="font-semibold">Sidebar</span>
+                        </div>
+                    </DResizablePanel>
+                    <DResizableHandle />
+                    <DResizablePanel DefaultSize="50" Class="p-6">
+                        <div class="flex h-full items-center justify-center">
+                            <span class="font-semibold">Main Content</span>
+                        </div>
+                    </DResizablePanel>
+                    <DResizableHandle />
+                    <DResizablePanel DefaultSize="25" Class="p-6">
+                        <div class="flex h-full items-center justify-center">
+                            <span class="font-semibold">Details</span>
+                        </div>
+                    </DResizablePanel>
+                </DResizable>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>&lt;DResizable Direction="horizontal" Class="h-[300px] w-full rounded-lg border"&gt;
+    &lt;DResizablePanel DefaultSize="25" Class="p-6"&gt;
+        &lt;div class="flex h-full items-center justify-center"&gt;
+            &lt;span class="font-semibold"&gt;Sidebar&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/DResizablePanel&gt;
+    &lt;DResizableHandle /&gt;
+    &lt;DResizablePanel DefaultSize="50" Class="p-6"&gt;
+        &lt;div class="flex h-full items-center justify-center"&gt;
+            &lt;span class="font-semibold"&gt;Main Content&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/DResizablePanel&gt;
+    &lt;DResizableHandle /&gt;
+    &lt;DResizablePanel DefaultSize="25" Class="p-6"&gt;
+        &lt;div class="flex h-full items-center justify-center"&gt;
+            &lt;span class="font-semibold"&gt;Details&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/DResizablePanel&gt;
+&lt;/DResizable&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Nested Resizable Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Nested Layouts</h2>
+            <p class="text-muted-foreground mb-4">Combine horizontal and vertical resizable layouts for complex UI structures.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Nested resizable panels with both horizontal and vertical splits</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DResizable Direction="horizontal" Class="h-[500px] w-full rounded-lg border">
+                    <DResizablePanel DefaultSize="30" Class="p-6">
+                        <div class="flex h-full items-center justify-center bg-muted/50 rounded">
+                            <span class="font-semibold">Navigation</span>
+                        </div>
+                    </DResizablePanel>
+                    <DResizableHandle />
+                    <DResizablePanel DefaultSize="70">
+                        <DResizable Direction="vertical" Class="h-full">
+                            <DResizablePanel DefaultSize="60" Class="p-6">
+                                <div class="flex h-full items-center justify-center bg-muted/30 rounded">
+                                    <span class="font-semibold">Content Area</span>
+                                </div>
+                            </DResizablePanel>
+                            <DResizableHandle />
+                            <DResizablePanel DefaultSize="40" Class="p-6">
+                                <div class="flex h-full items-center justify-center bg-muted/50 rounded">
+                                    <span class="font-semibold">Output Panel</span>
+                                </div>
+                            </DResizablePanel>
+                        </DResizable>
+                    </DResizablePanel>
+                </DResizable>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>&lt;DResizable Direction="horizontal" Class="h-[500px] w-full rounded-lg border"&gt;
+    &lt;DResizablePanel DefaultSize="30" Class="p-6"&gt;
+        &lt;div class="flex h-full items-center justify-center bg-muted/50 rounded"&gt;
+            &lt;span class="font-semibold"&gt;Navigation&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/DResizablePanel&gt;
+    &lt;DResizableHandle /&gt;
+    &lt;DResizablePanel DefaultSize="70"&gt;
+        &lt;DResizable Direction="vertical" Class="h-full"&gt;
+            &lt;DResizablePanel DefaultSize="60" Class="p-6"&gt;
+                &lt;div class="flex h-full items-center justify-center bg-muted/30 rounded"&gt;
+                    &lt;span class="font-semibold"&gt;Content Area&lt;/span&gt;
+                &lt;/div&gt;
+            &lt;/DResizablePanel&gt;
+            &lt;DResizableHandle /&gt;
+            &lt;DResizablePanel DefaultSize="40" Class="p-6"&gt;
+                &lt;div class="flex h-full items-center justify-center bg-muted/50 rounded"&gt;
+                    &lt;span class="font-semibold"&gt;Output Panel&lt;/span&gt;
+                &lt;/div&gt;
+            &lt;/DResizablePanel&gt;
+        &lt;/DResizable&gt;
+    &lt;/DResizablePanel&gt;
+&lt;/DResizable&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- IDE-Style Layout Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">IDE-Style Layout</h2>
+            <p class="text-muted-foreground mb-4">A practical example resembling a code editor with multiple panes.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Code editor layout with explorer, editor, and terminal</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DResizable Direction="horizontal" Class="h-[600px] w-full rounded-lg border">
+                    <DResizablePanel DefaultSize="20" MinSize="15" MaxSize="30" Class="border-r">
+                        <div class="h-full p-4 space-y-4">
+                            <h3 class="font-semibold text-sm">Explorer</h3>
+                            <div class="space-y-2 text-sm text-muted-foreground">
+                                <div>📁 src</div>
+                                <div class="pl-4">📁 components</div>
+                                <div class="pl-8">📄 Button.razor</div>
+                                <div class="pl-8">📄 Card.razor</div>
+                                <div class="pl-4">📁 pages</div>
+                                <div class="pl-8">📄 Index.razor</div>
+                            </div>
+                        </div>
+                    </DResizablePanel>
+                    <DResizableHandle />
+                    <DResizablePanel DefaultSize="80">
+                        <DResizable Direction="vertical" Class="h-full">
+                            <DResizablePanel DefaultSize="70" Class="border-b">
+                                <div class="h-full p-4">
+                                    <h3 class="font-semibold text-sm mb-2">Editor</h3>
+                                    <pre class="text-xs text-muted-foreground"><code>@@page "/example"
+
+&lt;div class="container"&gt;
+    &lt;h1&gt;Hello World&lt;/h1&gt;
+    &lt;p&gt;Welcome to DotnetUI&lt;/p&gt;
+&lt;/div&gt;
+
+@@code {
+    // Your code here
+}</code></pre>
+                                </div>
+                            </DResizablePanel>
+                            <DResizableHandle />
+                            <DResizablePanel DefaultSize="30" MinSize="20">
+                                <div class="h-full p-4">
+                                    <h3 class="font-semibold text-sm mb-2">Terminal</h3>
+                                    <div class="text-xs text-muted-foreground font-mono">
+                                        <div>$ dotnet run</div>
+                                        <div class="text-green-600">Building...</div>
+                                        <div class="text-green-600">Application started successfully.</div>
+                                    </div>
+                                </div>
+                            </DResizablePanel>
+                        </DResizable>
+                    </DResizablePanel>
+                </DResizable>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>&lt;DResizable Direction="horizontal" Class="h-[600px] w-full rounded-lg border"&gt;
+    &lt;DResizablePanel DefaultSize="20" MinSize="15" MaxSize="30" Class="border-r"&gt;
+        &lt;!-- Explorer content --&gt;
+    &lt;/DResizablePanel&gt;
+    &lt;DResizableHandle /&gt;
+    &lt;DResizablePanel DefaultSize="80"&gt;
+        &lt;DResizable Direction="vertical" Class="h-full"&gt;
+            &lt;DResizablePanel DefaultSize="70" Class="border-b"&gt;
+                &lt;!-- Editor content --&gt;
+            &lt;/DResizablePanel&gt;
+            &lt;DResizableHandle /&gt;
+            &lt;DResizablePanel DefaultSize="30" MinSize="20"&gt;
+                &lt;!-- Terminal content --&gt;
+            &lt;/DResizablePanel&gt;
+        &lt;/DResizable&gt;
+    &lt;/DResizablePanel&gt;
+&lt;/DResizable&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Size Constraints Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Size Constraints</h2>
+            <p class="text-muted-foreground mb-4">Control panel sizing with MinSize and MaxSize properties.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Left panel constrained between 20% and 40% width</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DResizable Direction="horizontal" Class="h-[300px] w-full rounded-lg border">
+                    <DResizablePanel DefaultSize="30" MinSize="20" MaxSize="40" Class="p-6">
+                        <div class="flex h-full flex-col items-center justify-center">
+                            <span class="font-semibold mb-2">Constrained Panel</span>
+                            <span class="text-xs text-muted-foreground">Min: 20% | Max: 40%</span>
+                        </div>
+                    </DResizablePanel>
+                    <DResizableHandle />
+                    <DResizablePanel DefaultSize="70" Class="p-6">
+                        <div class="flex h-full items-center justify-center">
+                            <span class="font-semibold">Flexible Panel</span>
+                        </div>
+                    </DResizablePanel>
+                </DResizable>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>&lt;DResizable Direction="horizontal" Class="h-[300px] w-full rounded-lg border"&gt;
+    &lt;DResizablePanel DefaultSize="30" MinSize="20" MaxSize="40" Class="p-6"&gt;
+        &lt;div class="flex h-full flex-col items-center justify-center"&gt;
+            &lt;span class="font-semibold mb-2"&gt;Constrained Panel&lt;/span&gt;
+            &lt;span class="text-xs text-muted-foreground"&gt;Min: 20% | Max: 40%&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/DResizablePanel&gt;
+    &lt;DResizableHandle /&gt;
+    &lt;DResizablePanel DefaultSize="70" Class="p-6"&gt;
+        &lt;div class="flex h-full items-center justify-center"&gt;
+            &lt;span class="font-semibold"&gt;Flexible Panel&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/DResizablePanel&gt;
+&lt;/DResizable&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- API Reference -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">API Reference</h2>
+            <p class="text-muted-foreground mb-4">Component properties and their usage.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DResizable</DCardTitle>
+                <DCardDescription>The root resizable container component</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Direction</td>
+                                <td class="p-2 text-muted-foreground">string</td>
+                                <td class="p-2 text-muted-foreground">"horizontal"</td>
+                                <td class="p-2">Layout direction: "horizontal" or "vertical"</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Child content (panels and handles)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DResizablePanel</DCardTitle>
+                <DCardDescription>Individual resizable panel component</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">DefaultSize</td>
+                                <td class="p-2 text-muted-foreground">double</td>
+                                <td class="p-2 text-muted-foreground">50</td>
+                                <td class="p-2">Initial size as percentage (0-100)</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">MinSize</td>
+                                <td class="p-2 text-muted-foreground">double?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Minimum size as percentage (0-100)</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">MaxSize</td>
+                                <td class="p-2 text-muted-foreground">double?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Maximum size as percentage (0-100)</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Content to display in the panel</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DResizableHandle</DCardTitle>
+                <DCardDescription>Draggable handle for resizing panels</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Usage Notes -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Usage Notes</h2>
+            <p class="text-muted-foreground mb-4">Important considerations when using the Resizable component.</p>
+        </div>
+
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="space-y-4 text-sm">
+                    <div>
+                        <h4 class="font-semibold mb-2">Panel Sizing</h4>
+                        <p class="text-muted-foreground">
+                            Panel sizes are specified as percentages (0-100). The sum of DefaultSize values for all panels should equal 100 for optimal layout behavior.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-2">Direction Context</h4>
+                        <p class="text-muted-foreground">
+                            The Direction property is cascaded from DResizable to child components. DResizableHandle automatically adjusts its cursor and orientation based on the parent direction.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-2">Nesting Layouts</h4>
+                        <p class="text-muted-foreground">
+                            When nesting DResizable components, ensure each nested instance has a defined height (for vertical layouts) or width (for horizontal layouts) to function properly.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-2">Accessibility</h4>
+                        <p class="text-muted-foreground">
+                            The resize handles include focus-visible indicators for keyboard navigation and are marked with data attributes for proper interaction states.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-2">Size Constraints</h4>
+                        <p class="text-muted-foreground">
+                            Use MinSize and MaxSize to prevent panels from becoming too small or too large. These constraints help maintain usable layouts across different screen sizes.
+                        </p>
+                    </div>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>

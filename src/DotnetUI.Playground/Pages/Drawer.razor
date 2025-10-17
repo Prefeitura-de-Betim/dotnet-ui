@@ -1,0 +1,799 @@
+@page "/drawer"
+
+<PageTitle>Drawer - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Drawer</h1>
+        <p class="text-xl text-muted-foreground">
+            A panel that slides out from the edge of the screen. Can be used for navigation, forms, or additional content.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <!-- Basic Drawer Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Basic Drawer</h2>
+            <p class="text-muted-foreground mb-4">A simple drawer that slides in from the right side of the screen.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Click the button to open the drawer</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DSheet @bind-Open="basicDrawerOpen">
+                    <DSheetTrigger>
+                        <DButton>Open Drawer</DButton>
+                    </DSheetTrigger>
+                    <DSheetContent>
+                        <DSheetHeader>
+                            <DSheetTitle>Drawer Title</DSheetTitle>
+                            <DSheetDescription>
+                                This is a basic drawer with a title and description.
+                            </DSheetDescription>
+                        </DSheetHeader>
+                        <div class="py-4">
+                            <p class="text-sm text-muted-foreground">
+                                Add your content here. The drawer can contain any content you need.
+                            </p>
+                        </div>
+                    </DSheetContent>
+                </DSheet>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>@@code {
+    private bool basicDrawerOpen = false;
+}
+
+&lt;DSheet @@bind-Open="basicDrawerOpen"&gt;
+    &lt;DSheetTrigger&gt;
+        &lt;DButton&gt;Open Drawer&lt;/DButton&gt;
+    &lt;/DSheetTrigger&gt;
+    &lt;DSheetContent&gt;
+        &lt;DSheetHeader&gt;
+            &lt;DSheetTitle&gt;Drawer Title&lt;/DSheetTitle&gt;
+            &lt;DSheetDescription&gt;
+                This is a basic drawer with a title and description.
+            &lt;/DSheetDescription&gt;
+        &lt;/DSheetHeader&gt;
+        &lt;div class="py-4"&gt;
+            &lt;p&gt;Add your content here.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/DSheetContent&gt;
+&lt;/DSheet&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Drawer Sides Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Drawer from Different Sides</h2>
+            <p class="text-muted-foreground mb-4">The drawer can slide in from any side: top, right, bottom, or left.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>Open drawers from different sides</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+                    <DSheet @bind-Open="topDrawerOpen" Side="top">
+                        <DSheetTrigger>
+                            <DButton Variant="DButtonVariant.Outline" class="w-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+                                    <path d="m18 15-6-6-6 6"/>
+                                </svg>
+                                Top
+                            </DButton>
+                        </DSheetTrigger>
+                        <DSheetContent>
+                            <DSheetHeader>
+                                <DSheetTitle>Top Drawer</DSheetTitle>
+                                <DSheetDescription>
+                                    This drawer slides in from the top of the screen.
+                                </DSheetDescription>
+                            </DSheetHeader>
+                            <div class="py-4">
+                                <p class="text-sm">Perfect for notifications or announcements.</p>
+                            </div>
+                        </DSheetContent>
+                    </DSheet>
+
+                    <DSheet @bind-Open="rightDrawerOpen" Side="right">
+                        <DSheetTrigger>
+                            <DButton Variant="DButtonVariant.Outline" class="w-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+                                Right
+                            </DButton>
+                        </DSheetTrigger>
+                        <DSheetContent>
+                            <DSheetHeader>
+                                <DSheetTitle>Right Drawer</DSheetTitle>
+                                <DSheetDescription>
+                                    This drawer slides in from the right side (default).
+                                </DSheetDescription>
+                            </DSheetHeader>
+                            <div class="py-4">
+                                <p class="text-sm">Commonly used for navigation or settings.</p>
+                            </div>
+                        </DSheetContent>
+                    </DSheet>
+
+                    <DSheet @bind-Open="bottomDrawerOpen" Side="bottom">
+                        <DSheetTrigger>
+                            <DButton Variant="DButtonVariant.Outline" class="w-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+                                    <path d="m6 9 6 6 6-6"/>
+                                </svg>
+                                Bottom
+                            </DButton>
+                        </DSheetTrigger>
+                        <DSheetContent>
+                            <DSheetHeader>
+                                <DSheetTitle>Bottom Drawer</DSheetTitle>
+                                <DSheetDescription>
+                                    This drawer slides in from the bottom of the screen.
+                                </DSheetDescription>
+                            </DSheetHeader>
+                            <div class="py-4">
+                                <p class="text-sm">Great for mobile-friendly actions or filters.</p>
+                            </div>
+                        </DSheetContent>
+                    </DSheet>
+
+                    <DSheet @bind-Open="leftDrawerOpen" Side="left">
+                        <DSheetTrigger>
+                            <DButton Variant="DButtonVariant.Outline" class="w-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+                                    <path d="m15 18-6-6 6-6"/>
+                                </svg>
+                                Left
+                            </DButton>
+                        </DSheetTrigger>
+                        <DSheetContent>
+                            <DSheetHeader>
+                                <DSheetTitle>Left Drawer</DSheetTitle>
+                                <DSheetDescription>
+                                    This drawer slides in from the left side.
+                                </DSheetDescription>
+                            </DSheetHeader>
+                            <div class="py-4">
+                                <p class="text-sm">Ideal for primary navigation menus.</p>
+                            </div>
+                        </DSheetContent>
+                    </DSheet>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>&lt;!-- Top --&gt;
+&lt;DSheet @@bind-Open="topDrawerOpen" Side="top"&gt;
+    &lt;DSheetTrigger&gt;
+        &lt;DButton&gt;Top&lt;/DButton&gt;
+    &lt;/DSheetTrigger&gt;
+    &lt;DSheetContent&gt;
+        &lt;DSheetHeader&gt;
+            &lt;DSheetTitle&gt;Top Drawer&lt;/DSheetTitle&gt;
+            &lt;DSheetDescription&gt;Content here&lt;/DSheetDescription&gt;
+        &lt;/DSheetHeader&gt;
+    &lt;/DSheetContent&gt;
+&lt;/DSheet&gt;
+
+&lt;!-- Right (default) --&gt;
+&lt;DSheet @@bind-Open="rightDrawerOpen" Side="right"&gt;
+    &lt;DSheetContent&gt;...&lt;/DSheetContent&gt;
+&lt;/DSheet&gt;
+
+&lt;!-- Bottom --&gt;
+&lt;DSheet @@bind-Open="bottomDrawerOpen" Side="bottom"&gt;
+    &lt;DSheetContent&gt;...&lt;/DSheetContent&gt;
+&lt;/DSheet&gt;
+
+&lt;!-- Left --&gt;
+&lt;DSheet @@bind-Open="leftDrawerOpen" Side="left"&gt;
+    &lt;DSheetContent&gt;...&lt;/DSheetContent&gt;
+&lt;/DSheet&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Drawer with Form Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Drawer with Form</h2>
+            <p class="text-muted-foreground mb-4">Use a drawer to collect user input without navigating away from the current page.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>A drawer containing a form for user profile editing</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DSheet @bind-Open="formDrawerOpen">
+                    <DSheetTrigger>
+                        <DButton>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+                                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            Edit Profile
+                        </DButton>
+                    </DSheetTrigger>
+                    <DSheetContent>
+                        <DSheetHeader>
+                            <DSheetTitle>Edit Profile</DSheetTitle>
+                            <DSheetDescription>
+                                Make changes to your profile here. Click save when you're done.
+                            </DSheetDescription>
+                        </DSheetHeader>
+                        <div class="space-y-4 py-4">
+                            <div class="space-y-2">
+                                <DLabel For="name">Name</DLabel>
+                                <DInput Id="name" @bind-Value="profileName" Placeholder="Enter your name" />
+                            </div>
+                            <div class="space-y-2">
+                                <DLabel For="username">Username</DLabel>
+                                <DInput Id="username" @bind-Value="profileUsername" Placeholder="Enter username" />
+                            </div>
+                            <div class="space-y-2">
+                                <DLabel For="email">Email</DLabel>
+                                <DInput Id="email" @bind-Value="profileEmail" Type="email" Placeholder="email@example.com" />
+                            </div>
+                            <div class="space-y-2">
+                                <DLabel For="bio">Bio</DLabel>
+                                <textarea id="bio" @bind="profileBio"
+                                          class="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                          placeholder="Tell us about yourself"></textarea>
+                            </div>
+                        </div>
+                        <DSheetFooter>
+                            <DButton Variant="DButtonVariant.Outline" @onclick="() => formDrawerOpen = false">Cancel</DButton>
+                            <DButton @onclick="SaveProfile">Save Changes</DButton>
+                        </DSheetFooter>
+                    </DSheetContent>
+                </DSheet>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>@@code {
+    private bool formDrawerOpen = false;
+    private string profileName = "John Doe";
+    private string profileUsername = "johndoe";
+    private string profileEmail = "john@example.com";
+    private string profileBio = "";
+
+    private void SaveProfile()
+    {
+        // Save logic here
+        formDrawerOpen = false;
+    }
+}
+
+&lt;DSheet @@bind-Open="formDrawerOpen"&gt;
+    &lt;DSheetTrigger&gt;
+        &lt;DButton&gt;Edit Profile&lt;/DButton&gt;
+    &lt;/DSheetTrigger&gt;
+    &lt;DSheetContent&gt;
+        &lt;DSheetHeader&gt;
+            &lt;DSheetTitle&gt;Edit Profile&lt;/DSheetTitle&gt;
+            &lt;DSheetDescription&gt;
+                Make changes to your profile here.
+            &lt;/DSheetDescription&gt;
+        &lt;/DSheetHeader&gt;
+        &lt;div class="space-y-4 py-4"&gt;
+            &lt;div class="space-y-2"&gt;
+                &lt;DLabel For="name"&gt;Name&lt;/DLabel&gt;
+                &lt;DInput Id="name" @@bind-Value="profileName" /&gt;
+            &lt;/div&gt;
+            &lt;!-- More form fields... --&gt;
+        &lt;/div&gt;
+        &lt;DSheetFooter&gt;
+            &lt;DButton Variant="DButtonVariant.Outline"
+                     @@onclick="() => formDrawerOpen = false"&gt;
+                Cancel
+            &lt;/DButton&gt;
+            &lt;DButton @@onclick="SaveProfile"&gt;Save Changes&lt;/DButton&gt;
+        &lt;/DSheetFooter&gt;
+    &lt;/DSheetContent&gt;
+&lt;/DSheet&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Navigation Drawer Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Navigation Drawer</h2>
+            <p class="text-muted-foreground mb-4">A common use case for drawers is as a mobile-friendly navigation menu.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>A drawer containing navigation links</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DSheet @bind-Open="navDrawerOpen" Side="left">
+                    <DSheetTrigger>
+                        <DButton Variant="DButtonVariant.Outline">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="4" x2="20" y1="12" y2="12"/>
+                                <line x1="4" x2="20" y1="6" y2="6"/>
+                                <line x1="4" x2="20" y1="18" y2="18"/>
+                            </svg>
+                            <span class="sr-only">Open menu</span>
+                        </DButton>
+                    </DSheetTrigger>
+                    <DSheetContent>
+                        <DSheetHeader>
+                            <DSheetTitle>Navigation</DSheetTitle>
+                            <DSheetDescription>
+                                Browse the application
+                            </DSheetDescription>
+                        </DSheetHeader>
+                        <div class="py-4">
+                            <nav class="space-y-1">
+                                <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all hover:bg-accent hover:text-accent-foreground">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                        <polyline points="9 22 9 12 15 12 15 22"/>
+                                    </svg>
+                                    Home
+                                </a>
+                                <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all hover:bg-accent hover:text-accent-foreground">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                    Users
+                                </a>
+                                <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all hover:bg-accent hover:text-accent-foreground">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="7" height="7" x="3" y="3" rx="1"/>
+                                        <rect width="7" height="7" x="14" y="3" rx="1"/>
+                                        <rect width="7" height="7" x="14" y="14" rx="1"/>
+                                        <rect width="7" height="7" x="3" y="14" rx="1"/>
+                                    </svg>
+                                    Components
+                                </a>
+                                <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all hover:bg-accent hover:text-accent-foreground">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                    Settings
+                                </a>
+                            </nav>
+                        </div>
+                    </DSheetContent>
+                </DSheet>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>&lt;DSheet @@bind-Open="navDrawerOpen" Side="left"&gt;
+    &lt;DSheetTrigger&gt;
+        &lt;DButton Variant="DButtonVariant.Outline"&gt;
+            &lt;!-- Menu icon --&gt;
+        &lt;/DButton&gt;
+    &lt;/DSheetTrigger&gt;
+    &lt;DSheetContent&gt;
+        &lt;DSheetHeader&gt;
+            &lt;DSheetTitle&gt;Navigation&lt;/DSheetTitle&gt;
+            &lt;DSheetDescription&gt;Browse the application&lt;/DSheetDescription&gt;
+        &lt;/DSheetHeader&gt;
+        &lt;div class="py-4"&gt;
+            &lt;nav class="space-y-1"&gt;
+                &lt;a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-all hover:bg-accent"&gt;
+                    &lt;!-- Icon --&gt;
+                    Home
+                &lt;/a&gt;
+                &lt;!-- More navigation items... --&gt;
+            &lt;/nav&gt;
+        &lt;/div&gt;
+    &lt;/DSheetContent&gt;
+&lt;/DSheet&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Responsive Drawer Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Responsive Drawer</h2>
+            <p class="text-muted-foreground mb-4">Programmatically control the drawer state for responsive behavior.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Example</DCardTitle>
+                <DCardDescription>The drawer can be controlled programmatically using the Open parameter</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="space-y-4">
+                    <div class="flex gap-2">
+                        <DButton @onclick="() => responsiveDrawerOpen = true">Open Drawer</DButton>
+                        <DButton Variant="DButtonVariant.Outline" @onclick="() => responsiveDrawerOpen = false">Close Drawer</DButton>
+                        <DButton Variant="DButtonVariant.Secondary" @onclick="() => responsiveDrawerOpen = !responsiveDrawerOpen">Toggle Drawer</DButton>
+                    </div>
+                    <p class="text-sm text-muted-foreground">
+                        Current state: <span class="font-mono">@(responsiveDrawerOpen ? "Open" : "Closed")</span>
+                    </p>
+                </div>
+
+                <DSheet @bind-Open="responsiveDrawerOpen">
+                    <DSheetContent>
+                        <DSheetHeader>
+                            <DSheetTitle>Responsive Drawer</DSheetTitle>
+                            <DSheetDescription>
+                                This drawer is controlled programmatically.
+                            </DSheetDescription>
+                        </DSheetHeader>
+                        <div class="py-4">
+                            <p class="text-sm text-muted-foreground mb-4">
+                                You can control the drawer state from anywhere in your component using the Open parameter.
+                            </p>
+                            <DButton @onclick="() => responsiveDrawerOpen = false" class="w-full">
+                                Close from inside
+                            </DButton>
+                        </div>
+                    </DSheetContent>
+                </DSheet>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Code</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>@@code {
+    private bool responsiveDrawerOpen = false;
+}
+
+&lt;DButton @@onclick="() => responsiveDrawerOpen = true"&gt;
+    Open Drawer
+&lt;/DButton&gt;
+
+&lt;DButton @@onclick="() => responsiveDrawerOpen = false"&gt;
+    Close Drawer
+&lt;/DButton&gt;
+
+&lt;DSheet @@bind-Open="responsiveDrawerOpen"&gt;
+    &lt;DSheetContent&gt;
+        &lt;DSheetHeader&gt;
+            &lt;DSheetTitle&gt;Responsive Drawer&lt;/DSheetTitle&gt;
+        &lt;/DSheetHeader&gt;
+        &lt;div class="py-4"&gt;
+            &lt;DButton @@onclick="() => responsiveDrawerOpen = false"&gt;
+                Close from inside
+            &lt;/DButton&gt;
+        &lt;/div&gt;
+    &lt;/DSheetContent&gt;
+&lt;/DSheet&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- API Reference -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">API Reference</h2>
+            <p class="text-muted-foreground mb-4">Component properties and their usage.</p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DSheet</DCardTitle>
+                <DCardDescription>The root drawer/sheet component</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Open</td>
+                                <td class="p-2 text-muted-foreground">bool</td>
+                                <td class="p-2 text-muted-foreground">false</td>
+                                <td class="p-2">Controls whether the drawer is open or closed</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">OpenChanged</td>
+                                <td class="p-2 text-muted-foreground">EventCallback&lt;bool&gt;</td>
+                                <td class="p-2 text-muted-foreground">-</td>
+                                <td class="p-2">Event callback when the open state changes</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Side</td>
+                                <td class="p-2 text-muted-foreground">string</td>
+                                <td class="p-2 text-muted-foreground">"right"</td>
+                                <td class="p-2">The side from which the drawer slides in: "top", "right", "bottom", or "left"</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">The content of the drawer component</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DSheetTrigger</DCardTitle>
+                <DCardDescription>Button or element that opens the drawer</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Content to display in the trigger (typically a button)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DSheetContent</DCardTitle>
+                <DCardDescription>The container for the drawer content</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">The content to display in the drawer</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DSheetHeader</DCardTitle>
+                <DCardDescription>Container for drawer title and description</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Header content (typically DSheetTitle and DSheetDescription)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DSheetTitle</DCardTitle>
+                <DCardDescription>The title displayed in the drawer header</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">The title text content</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DSheetDescription</DCardTitle>
+                <DCardDescription>The description displayed in the drawer header</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">The description text content</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>DSheetFooter</DCardTitle>
+                <DCardDescription>Container for drawer footer actions</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-2 font-semibold">Property</th>
+                                <th class="text-left p-2 font-semibold">Type</th>
+                                <th class="text-left p-2 font-semibold">Default</th>
+                                <th class="text-left p-2 font-semibold">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">Class</td>
+                                <td class="p-2 text-muted-foreground">string?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Additional CSS classes to apply</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2 font-mono text-xs">ChildContent</td>
+                                <td class="p-2 text-muted-foreground">RenderFragment?</td>
+                                <td class="p-2 text-muted-foreground">null</td>
+                                <td class="p-2">Footer content (typically action buttons)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    private bool basicDrawerOpen = false;
+    private bool topDrawerOpen = false;
+    private bool rightDrawerOpen = false;
+    private bool bottomDrawerOpen = false;
+    private bool leftDrawerOpen = false;
+    private bool formDrawerOpen = false;
+    private bool navDrawerOpen = false;
+    private bool responsiveDrawerOpen = false;
+
+    private string profileName = "John Doe";
+    private string profileUsername = "johndoe";
+    private string profileEmail = "john@example.com";
+    private string profileBio = "";
+
+    private void SaveProfile()
+    {
+        // Save profile logic here
+        formDrawerOpen = false;
+    }
+}

@@ -1,0 +1,372 @@
+﻿@page "/button"
+
+<h1 class="text-3xl font-bold mb-6">Button</h1>
+<p class="text-muted-foreground mb-8">Displays a button or a component that looks like a button.</p>
+
+<section class="mb-12">
+    <h2 class="text-2xl font-semibold mb-4">Default</h2>
+    <p class="text-muted-foreground mb-4">The primary button variant for main actions.</p>
+    <div class="p-6 border rounded-lg bg-card">
+        <DButton>Button</DButton>
+    </div>
+</section>
+
+<section class="mb-12">
+    <h2 class="text-2xl font-semibold mb-4">Variants</h2>
+    <p class="text-muted-foreground mb-4">Different visual styles for various use cases.</p>
+
+    <div class="space-y-6">
+        <div>
+            <h3 class="text-lg font-medium mb-3">Default</h3>
+            <div class="p-6 border rounded-lg bg-card">
+                <DButton>Default</DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Secondary</h3>
+            <div class="p-6 border rounded-lg bg-card">
+                <DButton Variant="DButtonVariant.Secondary">Secondary</DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Destructive</h3>
+            <div class="p-6 border rounded-lg bg-card">
+                <DButton Variant="DButtonVariant.Destructive">Destructive</DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Outline</h3>
+            <div class="p-6 border rounded-lg bg-card">
+                <DButton Variant="DButtonVariant.Outline">Outline</DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Ghost</h3>
+            <div class="p-6 border rounded-lg bg-card">
+                <DButton Variant="DButtonVariant.Ghost">Ghost</DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Link</h3>
+            <div class="p-6 border rounded-lg bg-card">
+                <DButton Variant="DButtonVariant.Link">Link</DButton>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-12">
+    <h2 class="text-2xl font-semibold mb-4">Sizes</h2>
+    <p class="text-muted-foreground mb-4">Different button sizes for various contexts.</p>
+
+    <div class="space-y-6">
+        <div>
+            <h3 class="text-lg font-medium mb-3">Small</h3>
+            <div class="p-6 border rounded-lg bg-card">
+                <DButton SizeVariant="DButtonSizeVariant.Small">Small</DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Default</h3>
+            <div class="p-6 border rounded-lg bg-card">
+                <DButton SizeVariant="DButtonSizeVariant.Default">Default</DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Large</h3>
+            <div class="p-6 border rounded-lg bg-card">
+                <DButton SizeVariant="DButtonSizeVariant.Large">Large</DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Icon</h3>
+            <div class="p-6 border rounded-lg bg-card flex gap-2">
+                <DButton SizeVariant="DButtonSizeVariant.Icon">
+                    <LuChevronRight />
+                </DButton>
+                <DButton Variant="DButtonVariant.Secondary" SizeVariant="DButtonSizeVariant.Icon">
+                    <LuChevronRight />
+                </DButton>
+                <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Icon">
+                    <LuChevronRight />
+                </DButton>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-12">
+    <h2 class="text-2xl font-semibold mb-4">With Icons</h2>
+    <p class="text-muted-foreground mb-4">Buttons can include icons alongside text.</p>
+
+    <div class="space-y-6">
+        <div>
+            <h3 class="text-lg font-medium mb-3">Icon Before Text</h3>
+            <div class="p-6 border rounded-lg bg-card flex gap-2">
+                <DButton>
+                    <LuMailOpen /> Login with Email
+                </DButton>
+                <DButton Variant="DButtonVariant.Secondary">
+                    <LuDownload /> Download
+                </DButton>
+                <DButton Variant="DButtonVariant.Outline">
+                    <LuPlus /> Add Item
+                </DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Icon After Text</h3>
+            <div class="p-6 border rounded-lg bg-card flex gap-2">
+                <DButton>
+                    Continue <LuChevronRight />
+                </DButton>
+                <DButton Variant="DButtonVariant.Secondary">
+                    Next <LuArrowRight />
+                </DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Icon Only (Different Sizes)</h3>
+            <div class="p-6 border rounded-lg bg-card flex items-center gap-2">
+                <DButton SizeVariant="DButtonSizeVariant.Small" Variant="DButtonVariant.Outline">
+                    <LuSearch />
+                </DButton>
+                <DButton SizeVariant="DButtonSizeVariant.Icon" Variant="DButtonVariant.Outline">
+                    <LuSearch />
+                </DButton>
+                <DButton SizeVariant="DButtonSizeVariant.Large" Variant="DButtonVariant.Outline">
+                    <LuSearch />
+                </DButton>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-12">
+    <h2 class="text-2xl font-semibold mb-4">States</h2>
+    <p class="text-muted-foreground mb-4">Different button states for user feedback.</p>
+
+    <div class="space-y-6">
+        <div>
+            <h3 class="text-lg font-medium mb-3">Disabled</h3>
+            <div class="p-6 border rounded-lg bg-card flex gap-2">
+                <DButton Disabled>Default</DButton>
+                <DButton Variant="DButtonVariant.Secondary" Disabled>Secondary</DButton>
+                <DButton Variant="DButtonVariant.Destructive" Disabled>Destructive</DButton>
+                <DButton Variant="DButtonVariant.Outline" Disabled>Outline</DButton>
+                <DButton Variant="DButtonVariant.Ghost" Disabled>Ghost</DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Loading</h3>
+            <div class="p-6 border rounded-lg bg-card flex gap-2">
+                <DButton Disabled>
+                    <LuLoader class="animate-spin" /> Please wait
+                </DButton>
+                <DButton Variant="DButtonVariant.Secondary" Disabled>
+                    <LuLoader class="animate-spin" /> Loading
+                </DButton>
+                <DButton Variant="DButtonVariant.Outline" Disabled>
+                    <LuLoader class="animate-spin" /> Processing
+                </DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Loading Icon Only</h3>
+            <div class="p-6 border rounded-lg bg-card flex gap-2">
+                <DButton SizeVariant="DButtonSizeVariant.Icon" Disabled>
+                    <LuLoader class="animate-spin" />
+                </DButton>
+                <DButton SizeVariant="DButtonSizeVariant.Icon" Variant="DButtonVariant.Secondary" Disabled>
+                    <LuLoader class="animate-spin" />
+                </DButton>
+                <DButton SizeVariant="DButtonSizeVariant.Icon" Variant="DButtonVariant.Outline" Disabled>
+                    <LuLoader class="animate-spin" />
+                </DButton>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-12">
+    <h2 class="text-2xl font-semibold mb-4">Button Types</h2>
+    <p class="text-muted-foreground mb-4">Different HTML button types for form handling.</p>
+
+    <div class="space-y-6">
+        <div>
+            <h3 class="text-lg font-medium mb-3">Button (Default)</h3>
+            <div class="p-6 border rounded-lg bg-card">
+                <DButton Type="DButtonType.Button">Button Type</DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Submit</h3>
+            <div class="p-6 border rounded-lg bg-card">
+                <DButton Type="DButtonType.Submit">Submit Form</DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Reset</h3>
+            <div class="p-6 border rounded-lg bg-card">
+                <DButton Type="DButtonType.Reset" Variant="DButtonVariant.Outline">Reset Form</DButton>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-12">
+    <h2 class="text-2xl font-semibold mb-4">Combinations</h2>
+    <p class="text-muted-foreground mb-4">Examples combining multiple properties.</p>
+
+    <div class="space-y-6">
+        <div>
+            <h3 class="text-lg font-medium mb-3">Variants with Icons and Sizes</h3>
+            <div class="p-6 border rounded-lg bg-card flex flex-wrap gap-2">
+                <DButton SizeVariant="DButtonSizeVariant.Small">
+                    <LuPlus /> Small Default
+                </DButton>
+                <DButton>
+                    <LuPlus /> Default Size
+                </DButton>
+                <DButton SizeVariant="DButtonSizeVariant.Large">
+                    <LuPlus /> Large Default
+                </DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Destructive Actions</h3>
+            <div class="p-6 border rounded-lg bg-card flex gap-2">
+                <DButton Variant="DButtonVariant.Destructive">
+                    <LuTrash /> Delete
+                </DButton>
+                <DButton Variant="DButtonVariant.Destructive" SizeVariant="DButtonSizeVariant.Small">
+                    <LuX /> Remove
+                </DButton>
+                <DButton Variant="DButtonVariant.Destructive" SizeVariant="DButtonSizeVariant.Icon">
+                    <LuTrash />
+                </DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Navigation Actions</h3>
+            <div class="p-6 border rounded-lg bg-card flex gap-2">
+                <DButton Variant="DButtonVariant.Outline">
+                    <LuArrowLeft /> Back
+                </DButton>
+                <DButton Variant="DButtonVariant.Ghost">
+                    <LuHome /> Home
+                </DButton>
+                <DButton>
+                    Next <LuArrowRight />
+                </DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Action Groups</h3>
+            <div class="p-6 border rounded-lg bg-card">
+                <div class="flex gap-2">
+                    <DButton>Save</DButton>
+                    <DButton Variant="DButtonVariant.Outline">Cancel</DButton>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Icon Button Group</h3>
+            <div class="p-6 border rounded-lg bg-card">
+                <div class="inline-flex gap-1">
+                    <DButton SizeVariant="DButtonSizeVariant.Icon" Variant="DButtonVariant.Outline">
+                        <LuAlignLeft />
+                    </DButton>
+                    <DButton SizeVariant="DButtonSizeVariant.Icon" Variant="DButtonVariant.Outline">
+                        <LuAlignCenter />
+                    </DButton>
+                    <DButton SizeVariant="DButtonSizeVariant.Icon" Variant="DButtonVariant.Outline">
+                        <LuAlignRight />
+                    </DButton>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-12">
+    <h2 class="text-2xl font-semibold mb-4">As Child Content</h2>
+    <p class="text-muted-foreground mb-4">Buttons can wrap any child content including complex layouts.</p>
+
+    <div class="space-y-6">
+        <div>
+            <h3 class="text-lg font-medium mb-3">Multiple Icons and Text</h3>
+            <div class="p-6 border rounded-lg bg-card flex gap-2">
+                <DButton Variant="DButtonVariant.Outline">
+                    <LuStar class="fill-current" />
+                    <span>Star</span>
+                    <span class="px-1.5 py-0.5 text-xs bg-muted rounded">12</span>
+                </DButton>
+                <DButton>
+                    <LuGithub />
+                    <span>Star on GitHub</span>
+                </DButton>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium mb-3">Custom Content</h3>
+            <div class="p-6 border rounded-lg bg-card">
+                <DButton Variant="DButtonVariant.Secondary" SizeVariant="DButtonSizeVariant.Large">
+                    <div class="flex items-center gap-2">
+                        <LuZap class="text-yellow-500" />
+                        <div class="flex flex-col items-start">
+                            <span class="text-sm font-semibold">Upgrade Now</span>
+                            <span class="text-xs text-muted-foreground">Get Pro features</span>
+                        </div>
+                    </div>
+                </DButton>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-12">
+    <h2 class="text-2xl font-semibold mb-4">All Variants Overview</h2>
+    <p class="text-muted-foreground mb-4">Quick reference of all button variants in one view.</p>
+
+    <div class="p-6 border rounded-lg bg-card">
+        <div class="grid gap-4">
+            <div class="flex flex-wrap gap-2">
+                <DButton>Default</DButton>
+                <DButton Variant="DButtonVariant.Secondary">Secondary</DButton>
+                <DButton Variant="DButtonVariant.Destructive">Destructive</DButton>
+                <DButton Variant="DButtonVariant.Outline">Outline</DButton>
+                <DButton Variant="DButtonVariant.Ghost">Ghost</DButton>
+                <DButton Variant="DButtonVariant.Link">Link</DButton>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+                <DButton Disabled>Default</DButton>
+                <DButton Variant="DButtonVariant.Secondary" Disabled>Secondary</DButton>
+                <DButton Variant="DButtonVariant.Destructive" Disabled>Destructive</DButton>
+                <DButton Variant="DButtonVariant.Outline" Disabled>Outline</DButton>
+                <DButton Variant="DButtonVariant.Ghost" Disabled>Ghost</DButton>
+                <DButton Variant="DButtonVariant.Link" Disabled>Link</DButton>
+            </div>
+        </div>
+    </div>
+</section>

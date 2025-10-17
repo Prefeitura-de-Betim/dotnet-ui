@@ -1,0 +1,8 @@
+@namespace DotnetUI.Components
+@inherits DTooltipBase
+
+<div @attributes="AdditionalAttributes" class="relative inline-block">
+    <CascadingValue Value="this">
+        @ChildContent
+    </CascadingValue>
+</div>

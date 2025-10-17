@@ -1,0 +1,36 @@
+@page "/skeleton"
+
+<PageTitle>Skeleton - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Skeleton</h1>
+        <p class="text-xl text-muted-foreground">
+            Use to show a placeholder while content is loading
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-8">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Loading Card</DCardTitle>
+                <DCardDescription>Card with skeleton loader</DCardDescription>
+            </DCardHeader>
+            <DCardContent class="space-y-2">
+                <DSkeleton Class="h-4 w-full" />
+                <DSkeleton Class="h-4 w-full" />
+                <DSkeleton Class="h-4 w-3/4" />
+            </DCardContent>
+        </DCard>
+
+        <div class="flex items-center space-x-4">
+            <DSkeleton Class="h-12 w-12 rounded-full" />
+            <div class="space-y-2">
+                <DSkeleton Class="h-4 w-[250px]" />
+                <DSkeleton Class="h-4 w-[200px]" />
+            </div>
+        </div>
+    </div>
+</div>

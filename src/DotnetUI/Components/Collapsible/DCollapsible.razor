@@ -1,0 +1,8 @@
+@namespace DotnetUI.Components
+@inherits DCollapsibleBase
+
+<div @attributes="AdditionalAttributes" class="@ComputedClass">
+    <CascadingValue Value="this">
+        @ChildContent
+    </CascadingValue>
+</div>

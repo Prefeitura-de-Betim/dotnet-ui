@@ -1,0 +1,6 @@
+@namespace DotnetUI.Components
+@inherits DProgressBase
+
+<div @attributes="AdditionalAttributes" class="@ContainerClass">
+    <div class="@IndicatorClass" style="transform: translateX(-@((100 - Value))%)" />
+</div>

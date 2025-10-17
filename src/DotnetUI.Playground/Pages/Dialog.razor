@@ -1,0 +1,343 @@
+@page "/dialog"
+
+<PageTitle>Dialog - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Dialog</h1>
+        <p class="text-xl text-muted-foreground">
+            A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-8">
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Basic Dialog</h2>
+                <p class="text-sm text-muted-foreground">
+                    A simple modal dialog with trigger button and content.
+                </p>
+            </div>
+            <DDialog @bind-Open="basicOpen">
+                <DDialogTrigger>
+                    <DButton>Open Dialog</DButton>
+                </DDialogTrigger>
+                <DDialogContent>
+                    <DDialogHeader>
+                        <DDialogTitle>Are you absolutely sure?</DDialogTitle>
+                        <DDialogDescription>
+                            This action cannot be undone. This will permanently delete your account
+                            and remove your data from our servers.
+                        </DDialogDescription>
+                    </DDialogHeader>
+                </DDialogContent>
+            </DDialog>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Dialog with Actions</h2>
+                <p class="text-sm text-muted-foreground">
+                    A dialog with footer actions for user confirmation.
+                </p>
+            </div>
+            <DDialog @bind-Open="confirmOpen">
+                <DDialogTrigger>
+                    <DButton Variant="DButtonVariant.Outline">Edit Profile</DButton>
+                </DDialogTrigger>
+                <DDialogContent>
+                    <DDialogHeader>
+                        <DDialogTitle>Edit profile</DDialogTitle>
+                        <DDialogDescription>
+                            Make changes to your profile here. Click save when you're done.
+                        </DDialogDescription>
+                    </DDialogHeader>
+                    <div class="grid gap-4 py-4">
+                        <div class="grid grid-cols-4 items-center gap-4">
+                            <DLabel For="name" class="text-right">Name</DLabel>
+                            <DInput Id="name" Value="Pedro Duarte" Class="col-span-3" />
+                        </div>
+                        <div class="grid grid-cols-4 items-center gap-4">
+                            <DLabel For="username" class="text-right">Username</DLabel>
+                            <DInput Id="username" Value="pedrodu" Class="col-span-3" />
+                        </div>
+                    </div>
+                    <DDialogFooter>
+                        <DButton Type="DButtonType.Submit" @onclick="() => confirmOpen = false">Save changes</DButton>
+                    </DDialogFooter>
+                </DDialogContent>
+            </DDialog>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Dialog with Form</h2>
+                <p class="text-sm text-muted-foreground">
+                    A dialog containing a complete form with multiple input fields.
+                </p>
+            </div>
+            <DDialog @bind-Open="formOpen">
+                <DDialogTrigger>
+                    <DButton>
+                        <LuPlus class="mr-2 h-4 w-4" />
+                        Add Team Member
+                    </DButton>
+                </DDialogTrigger>
+                <DDialogContent>
+                    <DDialogHeader>
+                        <DDialogTitle>Add team member</DDialogTitle>
+                        <DDialogDescription>
+                            Invite a new member to join your team. Fill in their details below.
+                        </DDialogDescription>
+                    </DDialogHeader>
+                    <div class="grid gap-4 py-4">
+                        <div class="grid gap-2">
+                            <DLabel For="email">Email</DLabel>
+                            <DInput Id="email" Type="email" Placeholder="john@example.com" />
+                        </div>
+                        <div class="grid gap-2">
+                            <DLabel For="role">Role</DLabel>
+                            <DInput Id="role" Placeholder="Developer" />
+                        </div>
+                        <div class="grid gap-2">
+                            <DLabel For="message">Message</DLabel>
+                            <DTextarea Id="message" Placeholder="Optional welcome message..." />
+                        </div>
+                    </div>
+                    <DDialogFooter>
+                        <DButton Variant="DButtonVariant.Outline" @onclick="() => formOpen = false">Cancel</DButton>
+                        <DButton @onclick="() => formOpen = false">Send Invite</DButton>
+                    </DDialogFooter>
+                </DDialogContent>
+            </DDialog>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Scrollable Dialog</h2>
+                <p class="text-sm text-muted-foreground">
+                    A dialog with scrollable content when the content exceeds the viewport height.
+                </p>
+            </div>
+            <DDialog @bind-Open="scrollOpen">
+                <DDialogTrigger>
+                    <DButton Variant="DButtonVariant.Secondary">View Terms</DButton>
+                </DDialogTrigger>
+                <DDialogContent>
+                    <DDialogHeader>
+                        <DDialogTitle>Terms and Conditions</DDialogTitle>
+                        <DDialogDescription>
+                            Please read our terms and conditions carefully.
+                        </DDialogDescription>
+                    </DDialogHeader>
+                    <div class="max-h-[400px] overflow-y-auto pr-4">
+                        <div class="space-y-4 text-sm">
+                            <p>
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                            </p>
+                            <p>
+                                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                                Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                            </p>
+                            <p>
+                                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium,
+                                totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+                            </p>
+                            <p>
+                                Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores
+                                eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.
+                            </p>
+                            <p>
+                                At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti
+                                quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa.
+                            </p>
+                            <p>
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                            </p>
+                        </div>
+                    </div>
+                    <DDialogFooter>
+                        <DButton @onclick="() => scrollOpen = false">I Agree</DButton>
+                    </DDialogFooter>
+                </DDialogContent>
+            </DDialog>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Custom Sizes</h2>
+                <p class="text-sm text-muted-foreground">
+                    Dialogs with different custom width sizes using the Class parameter.
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-4">
+                <DDialog @bind-Open="smallOpen">
+                    <DDialogTrigger>
+                        <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small">Small Dialog</DButton>
+                    </DDialogTrigger>
+                    <DDialogContent Class="max-w-sm">
+                        <DDialogHeader>
+                            <DDialogTitle>Small Dialog</DDialogTitle>
+                            <DDialogDescription>
+                                This is a smaller dialog with max-w-sm class.
+                            </DDialogDescription>
+                        </DDialogHeader>
+                        <div class="py-4">
+                            <p class="text-sm">Perfect for quick confirmations or small forms.</p>
+                        </div>
+                    </DDialogContent>
+                </DDialog>
+
+                <DDialog @bind-Open="mediumOpen">
+                    <DDialogTrigger>
+                        <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small">Medium Dialog</DButton>
+                    </DDialogTrigger>
+                    <DDialogContent Class="max-w-md">
+                        <DDialogHeader>
+                            <DDialogTitle>Medium Dialog</DDialogTitle>
+                            <DDialogDescription>
+                                This is a medium-sized dialog with max-w-md class.
+                            </DDialogDescription>
+                        </DDialogHeader>
+                        <div class="py-4">
+                            <p class="text-sm">Suitable for forms with moderate amount of fields.</p>
+                        </div>
+                    </DDialogContent>
+                </DDialog>
+
+                <DDialog @bind-Open="largeOpen">
+                    <DDialogTrigger>
+                        <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small">Large Dialog</DButton>
+                    </DDialogTrigger>
+                    <DDialogContent Class="max-w-2xl">
+                        <DDialogHeader>
+                            <DDialogTitle>Large Dialog</DDialogTitle>
+                            <DDialogDescription>
+                                This is a larger dialog with max-w-2xl class for more complex content.
+                            </DDialogDescription>
+                        </DDialogHeader>
+                        <div class="grid gap-4 py-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <DLabel For="first">First Name</DLabel>
+                                    <DInput Id="first" />
+                                </div>
+                                <div>
+                                    <DLabel For="last">Last Name</DLabel>
+                                    <DInput Id="last" />
+                                </div>
+                            </div>
+                            <div>
+                                <DLabel For="bio">Biography</DLabel>
+                                <DTextarea Id="bio" Placeholder="Tell us about yourself..." />
+                            </div>
+                        </div>
+                        <DDialogFooter>
+                            <DButton Variant="DButtonVariant.Outline" @onclick="() => largeOpen = false">Cancel</DButton>
+                            <DButton @onclick="() => largeOpen = false">Save</DButton>
+                        </DDialogFooter>
+                    </DDialogContent>
+                </DDialog>
+            </div>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Destructive Action</h2>
+                <p class="text-sm text-muted-foreground">
+                    A dialog confirming a destructive action with appropriate styling.
+                </p>
+            </div>
+            <DDialog @bind-Open="destructiveOpen">
+                <DDialogTrigger>
+                    <DButton Variant="DButtonVariant.Destructive">Delete Account</DButton>
+                </DDialogTrigger>
+                <DDialogContent>
+                    <DDialogHeader>
+                        <DDialogTitle>Are you absolutely sure?</DDialogTitle>
+                        <DDialogDescription>
+                            This action cannot be undone. This will permanently delete your account
+                            and remove your data from our servers.
+                        </DDialogDescription>
+                    </DDialogHeader>
+                    <div class="bg-destructive/10 border border-destructive/20 rounded-lg p-4">
+                        <div class="flex gap-2">
+                            <LuAlertTriangle class="h-5 w-5 text-destructive" />
+                            <div class="space-y-1">
+                                <p class="text-sm font-medium text-destructive">Warning</p>
+                                <p class="text-sm text-muted-foreground">
+                                    All your projects, files, and team members will be permanently deleted.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <DDialogFooter>
+                        <DButton Variant="DButtonVariant.Outline" @onclick="() => destructiveOpen = false">Cancel</DButton>
+                        <DButton Variant="DButtonVariant.Destructive" @onclick="() => destructiveOpen = false">Delete Account</DButton>
+                    </DDialogFooter>
+                </DDialogContent>
+            </DDialog>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Programmatic Control</h2>
+                <p class="text-sm text-muted-foreground">
+                    Control dialog visibility programmatically using the Open parameter and button events.
+                </p>
+            </div>
+            <div class="flex gap-4">
+                <DButton @onclick="() => programmaticOpen = true">Open with Code</DButton>
+                <DButton Variant="DButtonVariant.Outline" @onclick="() => programmaticOpen = false" Disabled="@(!programmaticOpen)">
+                    Close with Code
+                </DButton>
+            </div>
+            <DDialog @bind-Open="programmaticOpen">
+                <DDialogContent>
+                    <DDialogHeader>
+                        <DDialogTitle>Programmatically Controlled</DDialogTitle>
+                        <DDialogDescription>
+                            This dialog is opened and closed through code using the @@bind-Open parameter.
+                        </DDialogDescription>
+                    </DDialogHeader>
+                    <div class="py-4">
+                        <p class="text-sm text-muted-foreground">
+                            You can control dialog visibility from anywhere in your component using the bound boolean variable.
+                        </p>
+                    </div>
+                    <DDialogFooter>
+                        <DButton @onclick="() => programmaticOpen = false">Close</DButton>
+                    </DDialogFooter>
+                </DDialogContent>
+            </DDialog>
+        </section>
+    </div>
+</div>
+
+@code {
+    private bool basicOpen = false;
+    private bool confirmOpen = false;
+    private bool formOpen = false;
+    private bool scrollOpen = false;
+    private bool smallOpen = false;
+    private bool mediumOpen = false;
+    private bool largeOpen = false;
+    private bool destructiveOpen = false;
+    private bool programmaticOpen = false;
+}

@@ -1,0 +1,508 @@
+@page "/tooltip"
+
+<PageTitle>Tooltip - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Tooltip</h1>
+        <p class="text-xl text-muted-foreground">
+            A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-8">
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Basic Tooltip</h2>
+                <p class="text-sm text-muted-foreground">
+                    A simple tooltip that appears when hovering over the trigger element.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="flex justify-center">
+                        <DTooltipProvider>
+                            <DTooltip>
+                                <DTooltipTrigger>
+                                    <DButton Variant="DButtonVariant.Outline">Hover me</DButton>
+                                </DTooltipTrigger>
+                                <DTooltipContent>
+                                    <p>This is a tooltip</p>
+                                </DTooltipContent>
+                            </DTooltip>
+                        </DTooltipProvider>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Tooltip with Icon</h2>
+                <p class="text-sm text-muted-foreground">
+                    Tooltips can be used with icon buttons to provide helpful information.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="flex justify-center gap-4">
+                        <DTooltipProvider>
+                            <DTooltip>
+                                <DTooltipTrigger>
+                                    <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Icon">
+                                        <LuPlus />
+                                    </DButton>
+                                </DTooltipTrigger>
+                                <DTooltipContent>
+                                    <p>Add new item</p>
+                                </DTooltipContent>
+                            </DTooltip>
+                        </DTooltipProvider>
+
+                        <DTooltipProvider>
+                            <DTooltip>
+                                <DTooltipTrigger>
+                                    <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Icon">
+                                        <LuSettings />
+                                    </DButton>
+                                </DTooltipTrigger>
+                                <DTooltipContent>
+                                    <p>Open settings</p>
+                                </DTooltipContent>
+                            </DTooltip>
+                        </DTooltipProvider>
+
+                        <DTooltipProvider>
+                            <DTooltip>
+                                <DTooltipTrigger>
+                                    <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Icon">
+                                        <LuTrash2 />
+                                    </DButton>
+                                </DTooltipTrigger>
+                                <DTooltipContent>
+                                    <p>Delete item</p>
+                                </DTooltipContent>
+                            </DTooltip>
+                        </DTooltipProvider>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Tooltip with Custom Content</h2>
+                <p class="text-sm text-muted-foreground">
+                    Tooltips can contain rich content including formatted text and multiple elements.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="flex justify-center">
+                        <DTooltipProvider>
+                            <DTooltip>
+                                <DTooltipTrigger>
+                                    <DButton Variant="DButtonVariant.Outline">
+                                        <LuInfo class="mr-2 h-4 w-4" />
+                                        Hover for details
+                                    </DButton>
+                                </DTooltipTrigger>
+                                <DTooltipContent>
+                                    <div class="space-y-1">
+                                        <p class="font-semibold">Keyboard Shortcuts</p>
+                                        <p class="text-xs">Ctrl + C: Copy</p>
+                                        <p class="text-xs">Ctrl + V: Paste</p>
+                                        <p class="text-xs">Ctrl + Z: Undo</p>
+                                    </div>
+                                </DTooltipContent>
+                            </DTooltip>
+                        </DTooltipProvider>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Tooltip on Text</h2>
+                <p class="text-sm text-muted-foreground">
+                    Tooltips can be applied to inline text elements to provide additional context.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="flex justify-center">
+                        <p class="text-sm">
+                            This is a paragraph with a
+                            <DTooltipProvider>
+                                <DTooltip>
+                                    <DTooltipTrigger>
+                                        <span class="font-medium underline decoration-dotted cursor-pointer">tooltip on text</span>
+                                    </DTooltipTrigger>
+                                    <DTooltipContent>
+                                        <p>Additional information appears here</p>
+                                    </DTooltipContent>
+                                </DTooltip>
+                            </DTooltipProvider>
+                            that provides more information.
+                        </p>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Tooltip on Disabled Button</h2>
+                <p class="text-sm text-muted-foreground">
+                    Show a tooltip to explain why a button is disabled.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="flex justify-center">
+                        <DTooltipProvider>
+                            <DTooltip>
+                                <DTooltipTrigger>
+                                    <span class="inline-block">
+                                        <DButton Disabled>
+                                            <LuLock class="mr-2 h-4 w-4" />
+                                            Submit
+                                        </DButton>
+                                    </span>
+                                </DTooltipTrigger>
+                                <DTooltipContent>
+                                    <p>Please fill out all required fields</p>
+                                </DTooltipContent>
+                            </DTooltip>
+                        </DTooltipProvider>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Multiple Tooltips</h2>
+                <p class="text-sm text-muted-foreground">
+                    Multiple tooltip instances can be used together within a single provider.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <DTooltipProvider>
+                        <div class="flex justify-center gap-2">
+                            <DTooltip>
+                                <DTooltipTrigger>
+                                    <DButton Variant="DButtonVariant.Ghost" SizeVariant="DButtonSizeVariant.Icon">
+                                        <LuHome />
+                                    </DButton>
+                                </DTooltipTrigger>
+                                <DTooltipContent>
+                                    <p>Home</p>
+                                </DTooltipContent>
+                            </DTooltip>
+
+                            <DTooltip>
+                                <DTooltipTrigger>
+                                    <DButton Variant="DButtonVariant.Ghost" SizeVariant="DButtonSizeVariant.Icon">
+                                        <LuSearch />
+                                    </DButton>
+                                </DTooltipTrigger>
+                                <DTooltipContent>
+                                    <p>Search</p>
+                                </DTooltipContent>
+                            </DTooltip>
+
+                            <DTooltip>
+                                <DTooltipTrigger>
+                                    <DButton Variant="DButtonVariant.Ghost" SizeVariant="DButtonSizeVariant.Icon">
+                                        <LuBell />
+                                    </DButton>
+                                </DTooltipTrigger>
+                                <DTooltipContent>
+                                    <p>Notifications</p>
+                                </DTooltipContent>
+                            </DTooltip>
+
+                            <DTooltip>
+                                <DTooltipTrigger>
+                                    <DButton Variant="DButtonVariant.Ghost" SizeVariant="DButtonSizeVariant.Icon">
+                                        <LuUser />
+                                    </DButton>
+                                </DTooltipTrigger>
+                                <DTooltipContent>
+                                    <p>Profile</p>
+                                </DTooltipContent>
+                            </DTooltip>
+                        </div>
+                    </DTooltipProvider>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Controlled Tooltip</h2>
+                <p class="text-sm text-muted-foreground">
+                    Control the tooltip's open state programmatically using the Open parameter.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="space-y-4">
+                        <div class="flex justify-center">
+                            <DTooltipProvider>
+                                <DTooltip @bind-Open="controlledOpen">
+                                    <DTooltipTrigger>
+                                        <DButton Variant="DButtonVariant.Outline">Controlled tooltip</DButton>
+                                    </DTooltipTrigger>
+                                    <DTooltipContent>
+                                        <p>This tooltip is controlled</p>
+                                    </DTooltipContent>
+                                </DTooltip>
+                            </DTooltipProvider>
+                        </div>
+                        <div class="flex justify-center gap-2">
+                            <DButton Variant="DButtonVariant.Secondary" SizeVariant="DButtonSizeVariant.Small" @onclick="() => controlledOpen = true">
+                                Show
+                            </DButton>
+                            <DButton Variant="DButtonVariant.Secondary" SizeVariant="DButtonSizeVariant.Small" @onclick="() => controlledOpen = false">
+                                Hide
+                            </DButton>
+                        </div>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Tooltip with Badge</h2>
+                <p class="text-sm text-muted-foreground">
+                    Combine tooltips with other components like badges for enhanced UI.
+                </p>
+            </div>
+            <DCard class="w-full max-w-md">
+                <DCardContent class="pt-6">
+                    <div class="flex justify-center gap-4">
+                        <DTooltipProvider>
+                            <DTooltip>
+                                <DTooltipTrigger>
+                                    <DBadge Variant="DBadgeVariant.Default" class="cursor-pointer">
+                                        New
+                                    </DBadge>
+                                </DTooltipTrigger>
+                                <DTooltipContent>
+                                    <p>Feature released this week</p>
+                                </DTooltipContent>
+                            </DTooltip>
+                        </DTooltipProvider>
+
+                        <DTooltipProvider>
+                            <DTooltip>
+                                <DTooltipTrigger>
+                                    <DBadge Variant="DBadgeVariant.Secondary" class="cursor-pointer">
+                                        Beta
+                                    </DBadge>
+                                </DTooltipTrigger>
+                                <DTooltipContent>
+                                    <p>Feature in beta testing</p>
+                                </DTooltipContent>
+                            </DTooltip>
+                        </DTooltipProvider>
+
+                        <DTooltipProvider>
+                            <DTooltip>
+                                <DTooltipTrigger>
+                                    <DBadge Variant="DBadgeVariant.Destructive" class="cursor-pointer">
+                                        Deprecated
+                                    </DBadge>
+                                </DTooltipTrigger>
+                                <DTooltipContent>
+                                    <p>This feature will be removed in v2.0</p>
+                                </DTooltipContent>
+                            </DTooltip>
+                        </DTooltipProvider>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Usage Example</h2>
+                <p class="text-sm text-muted-foreground">
+                    Here's how to use the Tooltip component in your application.
+                </p>
+            </div>
+            <DCard class="w-full">
+                <DCardContent class="pt-6">
+                    <div class="space-y-4">
+                        <div class="rounded-lg bg-muted p-4">
+                            <pre class="text-sm"><code>&lt;DTooltipProvider&gt;
+    &lt;DTooltip&gt;
+        &lt;DTooltipTrigger&gt;
+            &lt;DButton Variant="DButtonVariant.Outline"&gt;Hover me&lt;/DButton&gt;
+        &lt;/DTooltipTrigger&gt;
+        &lt;DTooltipContent&gt;
+            &lt;p&gt;This is a tooltip&lt;/p&gt;
+        &lt;/DTooltipContent&gt;
+    &lt;/DTooltip&gt;
+&lt;/DTooltipProvider&gt;</code></pre>
+                        </div>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Component Structure</h2>
+                <p class="text-sm text-muted-foreground">
+                    The Tooltip component is composed of several sub-components that work together.
+                </p>
+            </div>
+            <DCard class="w-full">
+                <DCardContent class="pt-6">
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="font-semibold mb-2">DTooltipProvider</h3>
+                            <p class="text-sm text-muted-foreground">
+                                Wraps your application or tooltip groups to provide shared configuration. Use this to wrap multiple tooltips for consistent behavior.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold mb-2">DTooltip</h3>
+                            <p class="text-sm text-muted-foreground">
+                                The root component that manages the tooltip state. Supports two-way binding with the Open parameter.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold mb-2">DTooltipTrigger</h3>
+                            <p class="text-sm text-muted-foreground">
+                                The element that triggers the tooltip to show on mouse enter and hide on mouse leave. Can wrap any content.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold mb-2">DTooltipContent</h3>
+                            <p class="text-sm text-muted-foreground">
+                                The content displayed in the tooltip. Automatically positioned above the trigger element with proper styling and animations.
+                            </p>
+                        </div>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">API Reference</h2>
+                <p class="text-sm text-muted-foreground">
+                    Available parameters and their descriptions.
+                </p>
+            </div>
+            <DCard class="w-full">
+                <DCardContent class="pt-6">
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="font-semibold mb-3">DTooltip</h3>
+                            <div class="space-y-2">
+                                <div class="grid grid-cols-3 gap-4 text-sm">
+                                    <div class="font-medium">Parameter</div>
+                                    <div class="font-medium">Type</div>
+                                    <div class="font-medium">Description</div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-4 text-sm py-2 border-t">
+                                    <div class="font-mono text-xs">Open</div>
+                                    <div class="text-muted-foreground">bool</div>
+                                    <div class="text-muted-foreground">Controls the open state of the tooltip</div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-4 text-sm py-2 border-t">
+                                    <div class="font-mono text-xs">OpenChanged</div>
+                                    <div class="text-muted-foreground">EventCallback&lt;bool&gt;</div>
+                                    <div class="text-muted-foreground">Event callback for when the open state changes</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="font-semibold mb-3">DTooltipContent</h3>
+                            <div class="space-y-2">
+                                <div class="grid grid-cols-3 gap-4 text-sm">
+                                    <div class="font-medium">Parameter</div>
+                                    <div class="font-medium">Type</div>
+                                    <div class="font-medium">Description</div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-4 text-sm py-2 border-t">
+                                    <div class="font-mono text-xs">Class</div>
+                                    <div class="text-muted-foreground">string?</div>
+                                    <div class="text-muted-foreground">Additional CSS classes to apply to the tooltip content</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+
+        <DSeparator />
+
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Accessibility</h2>
+                <p class="text-sm text-muted-foreground">
+                    The Tooltip component follows accessibility best practices.
+                </p>
+            </div>
+            <DCard class="w-full">
+                <DCardContent class="pt-6">
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-start gap-2">
+                            <LuCheck class="h-4 w-4 mt-0.5 text-green-600" />
+                            <span>Tooltip content has <code class="text-xs bg-muted px-1 py-0.5 rounded">role="tooltip"</code> for screen reader support</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <LuCheck class="h-4 w-4 mt-0.5 text-green-600" />
+                            <span>Automatically shows on mouse enter and hides on mouse leave</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <LuCheck class="h-4 w-4 mt-0.5 text-green-600" />
+                            <span>Proper z-index layering ensures tooltips appear above other content</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <LuCheck class="h-4 w-4 mt-0.5 text-green-600" />
+                            <span>Smooth fade-in and zoom animations for better user experience</span>
+                        </li>
+                    </ul>
+                </DCardContent>
+            </DCard>
+        </section>
+    </div>
+</div>
+
+@code {
+    private bool controlledOpen = false;
+}

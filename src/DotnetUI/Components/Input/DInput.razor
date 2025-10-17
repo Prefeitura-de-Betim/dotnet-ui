@@ -1,0 +1,11 @@
+@namespace DotnetUI.Components
+@inherits DInputBase
+
+<input @attributes="AdditionalAttributes"
+       type="@Type"
+       class="@ComputedClass"
+       value="@Value"
+       placeholder="@Placeholder"
+       disabled="@Disabled"
+       readonly="@ReadOnly"
+       @oninput="HandleInput" />

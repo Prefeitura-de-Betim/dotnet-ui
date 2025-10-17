@@ -1,0 +1,782 @@
+@page "/select"
+
+<PageTitle>Select - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Select</h1>
+        <p class="text-xl text-muted-foreground">
+            Displays a list of options for the user to pick from - triggered by a button
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Basic Select</h2>
+            <p class="text-muted-foreground">
+                A simple select component for choosing a single option from a list
+            </p>
+        </div>
+        <div class="flex justify-center">
+            <div class="w-full max-w-md space-y-4">
+                <DSelect @bind-Value="@basicValue" @bind-Open="@basicOpen">
+                    <DSelectTrigger Placeholder="Select a fruit...">
+                    </DSelectTrigger>
+                    <DSelectContent>
+                        @foreach (var fruit in fruits)
+                        {
+                            <DSelectItem Value="@fruit.Value">
+                                @fruit.Label
+                            </DSelectItem>
+                        }
+                    </DSelectContent>
+                </DSelect>
+                @if (!string.IsNullOrEmpty(basicValue))
+                {
+                    <div class="p-4 border rounded-md bg-muted/50">
+                        <p class="text-sm text-muted-foreground">
+                            Selected: <span class="font-semibold text-foreground">@fruits.FirstOrDefault(f => f.Value == basicValue)?.Label</span>
+                        </p>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <DSeparator />
+
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Select with Groups</h2>
+            <p class="text-muted-foreground">
+                Organize options into logical groups for better navigation
+            </p>
+        </div>
+        <div class="flex justify-center">
+            <div class="w-full max-w-md space-y-4">
+                <DSelect @bind-Value="@groupValue" @bind-Open="@groupOpen">
+                    <DSelectTrigger Placeholder="Select a timezone...">
+                    </DSelectTrigger>
+                    <DSelectContent Class="max-h-96 overflow-y-auto">
+                        @foreach (var region in timezones)
+                        {
+                            <div class="px-2 py-1.5 text-sm font-semibold text-muted-foreground">
+                                @region.Key
+                            </div>
+                            @foreach (var timezone in region.Value)
+                            {
+                                <DSelectItem Value="@timezone.Value">
+                                    @timezone.Label
+                                </DSelectItem>
+                            }
+                        }
+                    </DSelectContent>
+                </DSelect>
+                @if (!string.IsNullOrEmpty(groupValue))
+                {
+                    <DAlert>
+                        <LuClock class="h-4 w-4" />
+                        <DAlertTitle>Timezone Selected</DAlertTitle>
+                        <DAlertDescription>
+                            You selected @GetTimezoneLabelByValue(groupValue)
+                        </DAlertDescription>
+                    </DAlert>
+                }
+            </div>
+        </div>
+    </section>
+
+    <DSeparator />
+
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Select with Custom Content</h2>
+            <p class="text-muted-foreground">
+                Rich select items with icons, descriptions, and badges
+            </p>
+        </div>
+        <div class="flex justify-center">
+            <div class="w-full max-w-md space-y-4">
+                <DSelect @bind-Value="@customValue" @bind-Open="@customOpen">
+                    <DSelectTrigger Placeholder="Select a status...">
+                    </DSelectTrigger>
+                    <DSelectContent>
+                        @foreach (var status in statuses)
+                        {
+                            <DSelectItem Value="@status.Value" Class="flex items-center gap-2">
+                                @if (status.Icon == "circle-check")
+                                {
+                                    <LuCircleCheck class="h-4 w-4 text-green-600" />
+                                }
+                                else if (status.Icon == "circle-x")
+                                {
+                                    <LuCircleX class="h-4 w-4 text-red-600" />
+                                }
+                                else if (status.Icon == "circle-alert")
+                                {
+                                    <LuCircleAlert class="h-4 w-4 text-yellow-600" />
+                                }
+                                else if (status.Icon == "circle")
+                                {
+                                    <LuCircle class="h-4 w-4 text-gray-400" />
+                                }
+                                <div class="flex-1">
+                                    <div>@status.Label</div>
+                                    <div class="text-xs text-muted-foreground">@status.Description</div>
+                                </div>
+                            </DSelectItem>
+                        }
+                    </DSelectContent>
+                </DSelect>
+                @if (!string.IsNullOrEmpty(customValue))
+                {
+                    var selected = statuses.FirstOrDefault(s => s.Value == customValue);
+                    if (selected != null)
+                    {
+                        <DCard>
+                            <DCardHeader>
+                                <DCardTitle class="flex items-center gap-2">
+                                    @if (selected.Icon == "circle-check")
+                                    {
+                                        <LuCircleCheck class="h-5 w-5 text-green-600" />
+                                    }
+                                    else if (selected.Icon == "circle-x")
+                                    {
+                                        <LuCircleX class="h-5 w-5 text-red-600" />
+                                    }
+                                    else if (selected.Icon == "circle-alert")
+                                    {
+                                        <LuCircleAlert class="h-5 w-5 text-yellow-600" />
+                                    }
+                                    else if (selected.Icon == "circle")
+                                    {
+                                        <LuCircle class="h-5 w-5 text-gray-400" />
+                                    }
+                                    @selected.Label
+                                </DCardTitle>
+                                <DCardDescription>@selected.Description</DCardDescription>
+                            </DCardHeader>
+                        </DCard>
+                    }
+                }
+            </div>
+        </div>
+    </section>
+
+    <DSeparator />
+
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Select Sizes</h2>
+            <p class="text-muted-foreground">
+                Different sizes for various use cases
+            </p>
+        </div>
+        <div class="flex justify-center">
+            <div class="w-full max-w-md space-y-6">
+                <div class="space-y-2">
+                    <DLabel>Small Select</DLabel>
+                    <DSelect @bind-Value="@sizeSmallValue" @bind-Open="@sizeSmallOpen">
+                        <DSelectTrigger Placeholder="Select size..." Class="h-8 text-xs">
+                        </DSelectTrigger>
+                        <DSelectContent>
+                            @foreach (var size in sizes)
+                            {
+                                <DSelectItem Value="@size.Value" Class="text-xs">
+                                    @size.Label
+                                </DSelectItem>
+                            }
+                        </DSelectContent>
+                    </DSelect>
+                </div>
+
+                <div class="space-y-2">
+                    <DLabel>Default Select</DLabel>
+                    <DSelect @bind-Value="@sizeDefaultValue" @bind-Open="@sizeDefaultOpen">
+                        <DSelectTrigger Placeholder="Select size...">
+                        </DSelectTrigger>
+                        <DSelectContent>
+                            @foreach (var size in sizes)
+                            {
+                                <DSelectItem Value="@size.Value">
+                                    @size.Label
+                                </DSelectItem>
+                            }
+                        </DSelectContent>
+                    </DSelect>
+                </div>
+
+                <div class="space-y-2">
+                    <DLabel>Large Select</DLabel>
+                    <DSelect @bind-Value="@sizeLargeValue" @bind-Open="@sizeLargeOpen">
+                        <DSelectTrigger Placeholder="Select size..." Class="h-12 text-base">
+                        </DSelectTrigger>
+                        <DSelectContent>
+                            @foreach (var size in sizes)
+                            {
+                                <DSelectItem Value="@size.Value" Class="text-base">
+                                    @size.Label
+                                </DSelectItem>
+                            }
+                        </DSelectContent>
+                    </DSelect>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <DSeparator />
+
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Form Integration</h2>
+            <p class="text-muted-foreground">
+                Using select components within forms with labels
+            </p>
+        </div>
+        <div class="flex justify-center">
+            <div class="w-full max-w-md">
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Account Settings</DCardTitle>
+                        <DCardDescription>
+                            Update your account preferences
+                        </DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="space-y-6">
+                        <div class="space-y-2">
+                            <DLabel>Language</DLabel>
+                            <DSelect @bind-Value="@formLanguageValue" @bind-Open="@formLanguageOpen">
+                                <DSelectTrigger Placeholder="Select language...">
+                                </DSelectTrigger>
+                                <DSelectContent>
+                                    @foreach (var language in languages)
+                                    {
+                                        <DSelectItem Value="@language.Value">
+                                            @language.Label
+                                        </DSelectItem>
+                                    }
+                                </DSelectContent>
+                            </DSelect>
+                            <p class="text-xs text-muted-foreground">
+                                Choose your preferred language
+                            </p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <DLabel>Theme</DLabel>
+                            <DSelect @bind-Value="@formThemeValue" @bind-Open="@formThemeOpen">
+                                <DSelectTrigger Placeholder="Select theme...">
+                                </DSelectTrigger>
+                                <DSelectContent>
+                                    @foreach (var theme in themes)
+                                    {
+                                        <DSelectItem Value="@theme.Value">
+                                            @if (theme.Icon == "sun")
+                                            {
+                                                <LuSun class="h-4 w-4 mr-2 inline" />
+                                            }
+                                            else if (theme.Icon == "moon")
+                                            {
+                                                <LuMoon class="h-4 w-4 mr-2 inline" />
+                                            }
+                                            else if (theme.Icon == "laptop")
+                                            {
+                                                <LuLaptop class="h-4 w-4 mr-2 inline" />
+                                            }
+                                            @theme.Label
+                                        </DSelectItem>
+                                    }
+                                </DSelectContent>
+                            </DSelect>
+                            <p class="text-xs text-muted-foreground">
+                                Choose how the interface looks
+                            </p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <DLabel>Email Frequency</DLabel>
+                            <DSelect @bind-Value="@formEmailValue" @bind-Open="@formEmailOpen">
+                                <DSelectTrigger Placeholder="Select frequency...">
+                                </DSelectTrigger>
+                                <DSelectContent>
+                                    @foreach (var frequency in emailFrequencies)
+                                    {
+                                        <DSelectItem Value="@frequency.Value">
+                                            @frequency.Label
+                                        </DSelectItem>
+                                    }
+                                </DSelectContent>
+                            </DSelect>
+                            <p class="text-xs text-muted-foreground">
+                                How often you receive email notifications
+                            </p>
+                        </div>
+                    </DCardContent>
+                    <DCardFooter>
+                        <DButton Class="w-full">Save Preferences</DButton>
+                    </DCardFooter>
+                </DCard>
+            </div>
+        </div>
+    </section>
+
+    <DSeparator />
+
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Component API</h2>
+            <p class="text-muted-foreground">
+                Understanding the Select component structure and properties
+            </p>
+        </div>
+        <div class="space-y-6">
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>DSelect</DCardTitle>
+                    <DCardDescription>The root select component container</DCardDescription>
+                </DCardHeader>
+                <DCardContent class="space-y-2">
+                    <div class="grid grid-cols-3 gap-2 text-sm">
+                        <div class="font-semibold">Property</div>
+                        <div class="font-semibold">Type</div>
+                        <div class="font-semibold">Description</div>
+
+                        <div class="font-mono text-xs">Value</div>
+                        <div class="text-muted-foreground">string?</div>
+                        <div>The currently selected value</div>
+
+                        <div class="font-mono text-xs">ValueChanged</div>
+                        <div class="text-muted-foreground">EventCallback&lt;string&gt;</div>
+                        <div>Callback when value changes</div>
+
+                        <div class="font-mono text-xs">Open</div>
+                        <div class="text-muted-foreground">bool</div>
+                        <div>Controls dropdown open state</div>
+
+                        <div class="font-mono text-xs">OpenChanged</div>
+                        <div class="text-muted-foreground">EventCallback&lt;bool&gt;</div>
+                        <div>Callback when open state changes</div>
+
+                        <div class="font-mono text-xs">Class</div>
+                        <div class="text-muted-foreground">string?</div>
+                        <div>Additional CSS classes</div>
+
+                        <div class="font-mono text-xs">ChildContent</div>
+                        <div class="text-muted-foreground">RenderFragment?</div>
+                        <div>Child components (trigger and content)</div>
+                    </div>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>DSelectTrigger</DCardTitle>
+                    <DCardDescription>The button that toggles the select dropdown</DCardDescription>
+                </DCardHeader>
+                <DCardContent class="space-y-2">
+                    <div class="grid grid-cols-3 gap-2 text-sm">
+                        <div class="font-semibold">Property</div>
+                        <div class="font-semibold">Type</div>
+                        <div class="font-semibold">Description</div>
+
+                        <div class="font-mono text-xs">Placeholder</div>
+                        <div class="text-muted-foreground">string</div>
+                        <div>Text shown when no value is selected</div>
+
+                        <div class="font-mono text-xs">Class</div>
+                        <div class="text-muted-foreground">string?</div>
+                        <div>Additional CSS classes</div>
+                    </div>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>DSelectContent</DCardTitle>
+                    <DCardDescription>The container for select items</DCardDescription>
+                </DCardHeader>
+                <DCardContent class="space-y-2">
+                    <div class="grid grid-cols-3 gap-2 text-sm">
+                        <div class="font-semibold">Property</div>
+                        <div class="font-semibold">Type</div>
+                        <div class="font-semibold">Description</div>
+
+                        <div class="font-mono text-xs">Class</div>
+                        <div class="text-muted-foreground">string?</div>
+                        <div>Additional CSS classes</div>
+
+                        <div class="font-mono text-xs">ChildContent</div>
+                        <div class="text-muted-foreground">RenderFragment?</div>
+                        <div>Select items to display</div>
+                    </div>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>DSelectItem</DCardTitle>
+                    <DCardDescription>Individual selectable option</DCardDescription>
+                </DCardHeader>
+                <DCardContent class="space-y-2">
+                    <div class="grid grid-cols-3 gap-2 text-sm">
+                        <div class="font-semibold">Property</div>
+                        <div class="font-semibold">Type</div>
+                        <div class="font-semibold">Description</div>
+
+                        <div class="font-mono text-xs">Value</div>
+                        <div class="text-muted-foreground">string?</div>
+                        <div>The value of this item</div>
+
+                        <div class="font-mono text-xs">Class</div>
+                        <div class="text-muted-foreground">string?</div>
+                        <div>Additional CSS classes</div>
+
+                        <div class="font-mono text-xs">ChildContent</div>
+                        <div class="text-muted-foreground">RenderFragment?</div>
+                        <div>Content to display in the item</div>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </div>
+    </section>
+
+    <DSeparator />
+
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Usage Examples</h2>
+            <p class="text-muted-foreground">
+                Code examples for implementing different select patterns
+            </p>
+        </div>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Basic Select</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="p-4 rounded-md bg-muted overflow-x-auto text-xs"><code>&lt;DSelect @@bind-Value="@@selectedValue" @@bind-Open="@@isOpen"&gt;
+    &lt;DSelectTrigger Placeholder="Select an option..."&gt;
+    &lt;/DSelectTrigger&gt;
+    &lt;DSelectContent&gt;
+        &lt;DSelectItem Value="option1"&gt;Option 1&lt;/DSelectItem&gt;
+        &lt;DSelectItem Value="option2"&gt;Option 2&lt;/DSelectItem&gt;
+        &lt;DSelectItem Value="option3"&gt;Option 3&lt;/DSelectItem&gt;
+    &lt;/DSelectContent&gt;
+&lt;/DSelect&gt;
+
+@@code {
+    private string selectedValue = "";
+    private bool isOpen = false;
+}</code></pre>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Select with Groups</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="p-4 rounded-md bg-muted overflow-x-auto text-xs"><code>&lt;DSelect @@bind-Value="@@selectedValue" @@bind-Open="@@isOpen"&gt;
+    &lt;DSelectTrigger Placeholder="Select an option..."&gt;
+    &lt;/DSelectTrigger&gt;
+    &lt;DSelectContent&gt;
+        &lt;div class="px-2 py-1.5 text-sm font-semibold text-muted-foreground"&gt;
+            Group 1
+        &lt;/div&gt;
+        &lt;DSelectItem Value="option1"&gt;Option 1&lt;/DSelectItem&gt;
+        &lt;DSelectItem Value="option2"&gt;Option 2&lt;/DSelectItem&gt;
+
+        &lt;div class="px-2 py-1.5 text-sm font-semibold text-muted-foreground"&gt;
+            Group 2
+        &lt;/div&gt;
+        &lt;DSelectItem Value="option3"&gt;Option 3&lt;/DSelectItem&gt;
+        &lt;DSelectItem Value="option4"&gt;Option 4&lt;/DSelectItem&gt;
+    &lt;/DSelectContent&gt;
+&lt;/DSelect&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Select with Icons</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="p-4 rounded-md bg-muted overflow-x-auto text-xs"><code>&lt;DSelect @@bind-Value="@@selectedValue" @@bind-Open="@@isOpen"&gt;
+    &lt;DSelectTrigger Placeholder="Select theme..."&gt;
+    &lt;/DSelectTrigger&gt;
+    &lt;DSelectContent&gt;
+        &lt;DSelectItem Value="light"&gt;
+            &lt;LuSun class="h-4 w-4 mr-2 inline" /&gt;
+            Light
+        &lt;/DSelectItem&gt;
+        &lt;DSelectItem Value="dark"&gt;
+            &lt;LuMoon class="h-4 w-4 mr-2 inline" /&gt;
+            Dark
+        &lt;/DSelectItem&gt;
+        &lt;DSelectItem Value="system"&gt;
+            &lt;LuLaptop class="h-4 w-4 mr-2 inline" /&gt;
+            System
+        &lt;/DSelectItem&gt;
+    &lt;/DSelectContent&gt;
+&lt;/DSelect&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Select in Forms</DCardTitle>
+            </DCardHeader>
+            <DCardContent>
+                <pre class="p-4 rounded-md bg-muted overflow-x-auto text-xs"><code>&lt;div class="space-y-2"&gt;
+    &lt;DLabel&gt;Country&lt;/DLabel&gt;
+    &lt;DSelect @@bind-Value="@@country" @@bind-Open="@@countryOpen"&gt;
+        &lt;DSelectTrigger Placeholder="Select country..."&gt;
+        &lt;/DSelectTrigger&gt;
+        &lt;DSelectContent&gt;
+            &lt;DSelectItem Value="us"&gt;United States&lt;/DSelectItem&gt;
+            &lt;DSelectItem Value="uk"&gt;United Kingdom&lt;/DSelectItem&gt;
+            &lt;DSelectItem Value="ca"&gt;Canada&lt;/DSelectItem&gt;
+        &lt;/DSelectContent&gt;
+    &lt;/DSelect&gt;
+    &lt;p class="text-xs text-muted-foreground"&gt;
+        Select your country of residence
+    &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </DCardContent>
+        </DCard>
+    </section>
+
+    <DSeparator />
+
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Best Practices</h2>
+            <p class="text-muted-foreground">
+                Guidelines for creating effective select interfaces
+            </p>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle class="flex items-center gap-2">
+                        <LuCheckCircle class="h-5 w-5 text-green-600" />
+                        Do
+                    </DCardTitle>
+                </DCardHeader>
+                <DCardContent>
+                    <ul class="list-disc list-inside space-y-2 text-sm">
+                        <li>Use clear, descriptive placeholder text</li>
+                        <li>Group related options together</li>
+                        <li>Keep option labels concise and scannable</li>
+                        <li>Show the selected value in the trigger</li>
+                        <li>Use consistent styling across selects</li>
+                        <li>Provide visual feedback for selection</li>
+                        <li>Consider using icons for visual clarity</li>
+                        <li>Add helper text below the select when needed</li>
+                    </ul>
+                </DCardContent>
+            </DCard>
+
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle class="flex items-center gap-2">
+                        <LuXCircle class="h-5 w-5 text-red-600" />
+                        Don't
+                    </DCardTitle>
+                </DCardHeader>
+                <DCardContent>
+                    <ul class="list-disc list-inside space-y-2 text-sm">
+                        <li>Use generic placeholder text like "Select..."</li>
+                        <li>Overwhelm users with too many options</li>
+                        <li>Forget to handle empty or null states</li>
+                        <li>Use select for 2-3 options (use radio instead)</li>
+                        <li>Make the dropdown too narrow to read</li>
+                        <li>Hide important information in tooltips</li>
+                        <li>Use ambiguous option labels</li>
+                        <li>Forget about keyboard navigation</li>
+                    </ul>
+                </DCardContent>
+            </DCard>
+        </div>
+    </section>
+
+    <DSeparator />
+
+    <section class="space-y-4">
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Accessibility</h2>
+            <p class="text-muted-foreground">
+                Built-in accessibility features of the Select component
+            </p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <ul class="space-y-3 text-sm">
+                    <li class="flex gap-2">
+                        <LuCheck class="h-5 w-5 text-green-600 shrink-0" />
+                        <div>
+                            <strong>ARIA Roles:</strong> Uses proper <code class="text-xs bg-muted px-1 py-0.5 rounded">role="combobox"</code> and <code class="text-xs bg-muted px-1 py-0.5 rounded">role="listbox"</code> attributes
+                        </div>
+                    </li>
+                    <li class="flex gap-2">
+                        <LuCheck class="h-5 w-5 text-green-600 shrink-0" />
+                        <div>
+                            <strong>Keyboard Navigation:</strong> Supports Space/Enter to open, Arrow keys to navigate, and Escape to close
+                        </div>
+                    </li>
+                    <li class="flex gap-2">
+                        <LuCheck class="h-5 w-5 text-green-600 shrink-0" />
+                        <div>
+                            <strong>Screen Reader Support:</strong> Announces selected values and state changes with <code class="text-xs bg-muted px-1 py-0.5 rounded">aria-expanded</code> and <code class="text-xs bg-muted px-1 py-0.5 rounded">aria-selected</code>
+                        </div>
+                    </li>
+                    <li class="flex gap-2">
+                        <LuCheck class="h-5 w-5 text-green-600 shrink-0" />
+                        <div>
+                            <strong>Focus Management:</strong> Maintains focus on the trigger and properly manages focus within the dropdown
+                        </div>
+                    </li>
+                    <li class="flex gap-2">
+                        <LuCheck class="h-5 w-5 text-green-600 shrink-0" />
+                        <div>
+                            <strong>Visual Indicators:</strong> Clear visual feedback for selected items with checkmark icons
+                        </div>
+                    </li>
+                </ul>
+            </DCardContent>
+        </DCard>
+    </section>
+</div>
+
+@code {
+    // Basic Select
+    private string basicValue = "";
+    private bool basicOpen = false;
+
+    private List<FruitItem> fruits = new()
+    {
+        new("apple", "Apple"),
+        new("banana", "Banana"),
+        new("orange", "Orange"),
+        new("grape", "Grape"),
+        new("mango", "Mango"),
+        new("strawberry", "Strawberry"),
+        new("pineapple", "Pineapple"),
+        new("watermelon", "Watermelon")
+    };
+
+    // Grouped Select
+    private string groupValue = "";
+    private bool groupOpen = false;
+
+    private Dictionary<string, List<TimezoneItem>> timezones = new()
+    {
+        ["North America"] = new()
+        {
+            new("est", "Eastern Standard Time (EST)"),
+            new("cst", "Central Standard Time (CST)"),
+            new("mst", "Mountain Standard Time (MST)"),
+            new("pst", "Pacific Standard Time (PST)")
+        },
+        ["Europe"] = new()
+        {
+            new("gmt", "Greenwich Mean Time (GMT)"),
+            new("cet", "Central European Time (CET)"),
+            new("eet", "Eastern European Time (EET)")
+        },
+        ["Asia"] = new()
+        {
+            new("ist", "India Standard Time (IST)"),
+            new("jst", "Japan Standard Time (JST)"),
+            new("cst-china", "China Standard Time (CST)")
+        }
+    };
+
+    private string GetTimezoneLabelByValue(string value)
+    {
+        foreach (var region in timezones.Values)
+        {
+            var timezone = region.FirstOrDefault(t => t.Value == value);
+            if (timezone != null)
+                return timezone.Label;
+        }
+        return "";
+    }
+
+    // Custom Content Select
+    private string customValue = "";
+    private bool customOpen = false;
+
+    private List<StatusItem> statuses = new()
+    {
+        new("completed", "Completed", "Task has been completed successfully", "circle-check"),
+        new("in-progress", "In Progress", "Task is currently being worked on", "circle-alert"),
+        new("failed", "Failed", "Task encountered an error", "circle-x"),
+        new("pending", "Pending", "Task is waiting to be started", "circle")
+    };
+
+    // Size Variants
+    private string sizeSmallValue = "";
+    private bool sizeSmallOpen = false;
+    private string sizeDefaultValue = "";
+    private bool sizeDefaultOpen = false;
+    private string sizeLargeValue = "";
+    private bool sizeLargeOpen = false;
+
+    private List<SizeItem> sizes = new()
+    {
+        new("xs", "Extra Small"),
+        new("sm", "Small"),
+        new("md", "Medium"),
+        new("lg", "Large"),
+        new("xl", "Extra Large")
+    };
+
+    // Form Integration
+    private string formLanguageValue = "";
+    private bool formLanguageOpen = false;
+    private string formThemeValue = "";
+    private bool formThemeOpen = false;
+    private string formEmailValue = "";
+    private bool formEmailOpen = false;
+
+    private List<LanguageItem> languages = new()
+    {
+        new("en", "English"),
+        new("es", "Spanish"),
+        new("fr", "French"),
+        new("de", "German"),
+        new("it", "Italian"),
+        new("pt", "Portuguese"),
+        new("ja", "Japanese"),
+        new("zh", "Chinese")
+    };
+
+    private List<ThemeItem> themes = new()
+    {
+        new("light", "Light", "sun"),
+        new("dark", "Dark", "moon"),
+        new("system", "System", "laptop")
+    };
+
+    private List<FrequencyItem> emailFrequencies = new()
+    {
+        new("realtime", "Real-time"),
+        new("daily", "Daily Digest"),
+        new("weekly", "Weekly Summary"),
+        new("never", "Never")
+    };
+
+    // Data Models
+    private record FruitItem(string Value, string Label);
+    private record TimezoneItem(string Value, string Label);
+    private record StatusItem(string Value, string Label, string Description, string Icon);
+    private record SizeItem(string Value, string Label);
+    private record LanguageItem(string Value, string Label);
+    private record ThemeItem(string Value, string Label, string Icon);
+    private record FrequencyItem(string Value, string Label);
+}

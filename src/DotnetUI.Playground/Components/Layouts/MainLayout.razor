@@ -1,0 +1,161 @@
+﻿@inherits LayoutComponentBase
+@using DotnetUI.Playground.Services
+@inject ThemeService ThemeService
+@implements IDisposable
+
+<div class="@($"{ThemeService.Theme}")">
+    <div class="min-h-screen bg-background text-foreground">
+        <!-- Top Navigation -->
+        <header class="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+            <div class="container flex h-14 items-center">
+                <div class="mr-4 flex">
+                    <a href="/" class="mr-6 flex items-center space-x-2">
+                        <span class="hidden font-bold sm:inline-block">DotnetUI</span>
+                    </a>
+                    <nav class="flex items-center space-x-6 text-sm font-medium">
+                        <a href="/" class="transition-colors hover:text-foreground/80 text-foreground">Home</a>
+                        <a href="/components" class="transition-colors hover:text-foreground/80 text-foreground/60">Components</a>
+                        <a href="/examples" class="transition-colors hover:text-foreground/80 text-foreground/60">Examples</a>
+                    </nav>
+                </div>
+                <div class="flex flex-1 items-center justify-between space-x-2 md:justify-end">
+                    <nav class="flex items-center space-x-2">
+                        <DButton Variant="DButtonVariant.Ghost" Size="DButtonSizeVariant.Icon" @onclick="ToggleTheme">
+                            @if (ThemeService.IsDark)
+                            {
+                                <span class="text-xl">☀️</span>
+                            }
+                            else
+                            {
+                                <span class="text-xl">🌙</span>
+                            }
+                        </DButton>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex">
+            <!-- Sidebar -->
+            <aside class="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 border-r md:block">
+                <div class="h-full overflow-y-auto py-6 pr-6 lg:py-8">
+                    <nav class="grid items-start gap-2 px-4 text-sm font-medium">
+                        <div class="mb-4">
+                            <h4 class="mb-2 rounded-md px-2 py-1 text-sm font-semibold">Getting Started</h4>
+                            <div class="grid grid-flow-row auto-rows-max gap-1">
+                                <a href="/" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">
+                                    Introduction
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h4 class="mb-2 rounded-md px-2 py-1 text-sm font-semibold">Components</h4>
+                            <div class="grid grid-flow-row auto-rows-max gap-1">
+                                <a href="/accordion" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Accordion</a>
+                                <a href="/alert" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Alert</a>
+                                <a href="/alert-dialog" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Alert Dialog</a>
+                                <a href="/aspect-ratio" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Aspect Ratio</a>
+                                <a href="/avatar" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Avatar</a>
+                                <a href="/badge" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Badge</a>
+                                <a href="/breadcrumb" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Breadcrumb</a>
+                                <a href="/button" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Button</a>
+                                <a href="/calendar" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Calendar</a>
+                                <a href="/card" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Card</a>
+                                <a href="/carousel" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Carousel</a>
+                                <a href="/charts" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Charts</a>
+                                <a href="/checkbox" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Checkbox</a>
+                                <a href="/collapsible" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Collapsible</a>
+                                <a href="/combobox" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Combobox</a>
+                                <a href="/command" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Command</a>
+                                <a href="/context-menu" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Context Menu</a>
+                                <a href="/data-table" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Data Table</a>
+                                <a href="/date-picker" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Date Picker</a>
+                                <a href="/dialog" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Dialog</a>
+                                <a href="/drawer" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Drawer</a>
+                                <a href="/dropdown-menu" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Dropdown Menu</a>
+                                <a href="/form" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Form</a>
+                                <a href="/hover-card" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Hover Card</a>
+                                <a href="/input" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Input</a>
+                                <a href="/input-otp" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Input OTP</a>
+                                <a href="/label" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Label</a>
+                                <a href="/menubar" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Menubar</a>
+                                <a href="/navigation-menu" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Navigation Menu</a>
+                                <a href="/pagination" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Pagination</a>
+                                <a href="/popover" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Popover</a>
+                                <a href="/progress" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Progress</a>
+                                <a href="/radio-group" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Radio Group</a>
+                                <a href="/resizable" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Resizable</a>
+                                <a href="/scroll-area" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Scroll Area</a>
+                                <a href="/select" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Select</a>
+                                <a href="/separator" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Separator</a>
+                                <a href="/sheet" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Sheet</a>
+                                <a href="/skeleton" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Skeleton</a>
+                                <a href="/slider" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Slider</a>
+                                <a href="/sonner" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Sonner</a>
+                                <a href="/switch" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Switch</a>
+                                <a href="/table" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Table</a>
+                                <a href="/tabs" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Tabs</a>
+                                <a href="/textarea" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Textarea</a>
+                                <a href="/toast" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Toast</a>
+                                <a href="/toggle" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Toggle</a>
+                                <a href="/tooltip" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Tooltip</a>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <h4 class="mb-2 rounded-md px-2 py-1 text-sm font-semibold">Blocks</h4>
+                            <div class="grid grid-flow-row auto-rows-max gap-1">
+                                <a href="/blocks" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Overview</a>
+                                <a href="/blocks/authentication-form" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Authentication</a>
+                                <a href="/blocks/dashboard" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Dashboard</a>
+                                <a href="/blocks/settings" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Settings</a>
+                                <a href="/blocks/pricing" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Pricing</a>
+                                <a href="/blocks/email-list" class="group flex items-center rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground">Email List</a>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="flex-1">
+                <div class="container py-6 lg:py-10">
+                    @Body
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="border-t py-6 md:py-0">
+            <div class="container flex flex-col items-center justify-between gap-4 md:h-24 md:flex-row">
+                <p class="text-center text-sm leading-loose text-muted-foreground md:text-left">
+                    Built with <span class="font-medium">DotnetUI</span>. Inspired by <a href="https://ui.shadcn.com" target="_blank" class="font-medium underline underline-offset-4">shadcn/ui</a>.
+                </p>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        ThemeService.OnThemeChanged += StateHasChanged;
+    }
+
+    private void ToggleTheme()
+    {
+        ThemeService.ToggleTheme();
+    }
+
+    public void Dispose()
+    {
+        ThemeService.OnThemeChanged -= StateHasChanged;
+    }
+}

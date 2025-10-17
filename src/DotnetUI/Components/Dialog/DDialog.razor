@@ -1,0 +1,8 @@
+@namespace DotnetUI.Components
+@inherits DDialogBase
+
+<div @attributes="AdditionalAttributes">
+    <CascadingValue Value="this">
+        @ChildContent
+    </CascadingValue>
+</div>

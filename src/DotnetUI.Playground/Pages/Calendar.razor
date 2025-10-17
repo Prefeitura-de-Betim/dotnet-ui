@@ -1,0 +1,303 @@
+@page "/calendar"
+
+<PageTitle>Calendar - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Calendar</h1>
+        <p class="text-xl text-muted-foreground">
+            A date picker component with month navigation and date selection
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <div class="space-y-8">
+        <!-- Basic Calendar -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Basic Calendar</h2>
+                <p class="text-muted-foreground">
+                    A simple calendar with no date selected by default
+                </p>
+            </div>
+            <div class="flex justify-center">
+                <DCalendar />
+            </div>
+        </section>
+
+        <DSeparator />
+
+        <!-- Calendar with Selected Date -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Date Selection</h2>
+                <p class="text-muted-foreground">
+                    Calendar with a pre-selected date and two-way binding
+                </p>
+            </div>
+            <div class="space-y-4">
+                <div class="flex justify-center">
+                    <DCalendar @bind-SelectedDate="selectedDate" />
+                </div>
+                @if (selectedDate.HasValue)
+                {
+                    <div class="flex justify-center">
+                        <DCard class="max-w-md">
+                            <DCardHeader>
+                                <DCardTitle>Selected Date</DCardTitle>
+                                <DCardDescription>The date you have selected</DCardDescription>
+                            </DCardHeader>
+                            <DCardContent>
+                                <p class="text-lg font-medium">@selectedDate.Value.ToString("dddd, MMMM dd, yyyy")</p>
+                            </DCardContent>
+                            <DCardFooter>
+                                <DButton Variant="DButtonVariant.Outline" @onclick="ClearSelection">
+                                    Clear Selection
+                                </DButton>
+                            </DCardFooter>
+                        </DCard>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <DSeparator />
+
+        <!-- Multiple Calendars -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Multiple Calendars</h2>
+                <p class="text-muted-foreground">
+                    Display multiple calendars for date range selection
+                </p>
+            </div>
+            <div class="space-y-4">
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <DCalendar @bind-SelectedDate="startDate" />
+                    <DCalendar @bind-SelectedDate="endDate" />
+                </div>
+                @if (startDate.HasValue && endDate.HasValue)
+                {
+                    <div class="flex justify-center">
+                        <DCard class="max-w-md">
+                            <DCardHeader>
+                                <DCardTitle>Date Range</DCardTitle>
+                                <DCardDescription>The date range you have selected</DCardDescription>
+                            </DCardHeader>
+                            <DCardContent class="space-y-2">
+                                <div>
+                                    <span class="text-sm font-medium">Start Date:</span>
+                                    <p class="text-base">@startDate.Value.ToString("MMMM dd, yyyy")</p>
+                                </div>
+                                <div>
+                                    <span class="text-sm font-medium">End Date:</span>
+                                    <p class="text-base">@endDate.Value.ToString("MMMM dd, yyyy")</p>
+                                </div>
+                                @if (endDate.Value >= startDate.Value)
+                                {
+                                    var days = (endDate.Value - startDate.Value).Days + 1;
+                                    <div>
+                                        <span class="text-sm font-medium">Duration:</span>
+                                        <p class="text-base">@days day@(days != 1 ? "s" : "")</p>
+                                    </div>
+                                }
+                            </DCardContent>
+                            <DCardFooter class="flex gap-2">
+                                <DButton Variant="DButtonVariant.Outline" @onclick="ClearDateRange">
+                                    Clear Range
+                                </DButton>
+                            </DCardFooter>
+                        </DCard>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <DSeparator />
+
+        <!-- Custom Styling -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Custom Styling</h2>
+                <p class="text-muted-foreground">
+                    Calendar with custom CSS classes for styling
+                </p>
+            </div>
+            <div class="flex justify-center">
+                <DCalendar Class="shadow-lg" @bind-SelectedDate="customStyledDate" />
+            </div>
+        </section>
+
+        <DSeparator />
+
+        <!-- Form Integration -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Form Integration</h2>
+                <p class="text-muted-foreground">
+                    Calendar integrated with form fields
+                </p>
+            </div>
+            <div class="flex justify-center">
+                <DCard class="w-full max-w-md">
+                    <DCardHeader>
+                        <DCardTitle>Schedule Meeting</DCardTitle>
+                        <DCardDescription>Select a date for your meeting</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="space-y-4">
+                        <div class="space-y-2">
+                            <DLabel For="meeting-title">Meeting Title</DLabel>
+                            <DInput Id="meeting-title" Placeholder="Enter meeting title" @bind-Value="meetingTitle" />
+                        </div>
+                        <div class="space-y-2">
+                            <DLabel>Meeting Date</DLabel>
+                            <DCalendar @bind-SelectedDate="meetingDate" />
+                        </div>
+                        @if (!string.IsNullOrEmpty(meetingTitle) && meetingDate.HasValue)
+                        {
+                            <DAlert>
+                                <DAlertTitle>Meeting Scheduled</DAlertTitle>
+                                <DAlertDescription>
+                                    @meetingTitle is scheduled for @meetingDate.Value.ToString("MMMM dd, yyyy")
+                                </DAlertDescription>
+                            </DAlert>
+                        }
+                    </DCardContent>
+                    <DCardFooter class="flex justify-between">
+                        <DButton Variant="DButtonVariant.Outline" @onclick="ResetForm">Reset</DButton>
+                        <DButton Disabled="@(!IsFormValid())">Schedule</DButton>
+                    </DCardFooter>
+                </DCard>
+            </div>
+        </section>
+
+        <DSeparator />
+
+        <!-- Usage Examples -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">Usage</h2>
+                <p class="text-muted-foreground">
+                    How to use the Calendar component in your application
+                </p>
+            </div>
+            <div class="space-y-4">
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Basic Usage</DCardTitle>
+                    </DCardHeader>
+                    <DCardContent>
+                        <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>&lt;DCalendar /&gt;</code></pre>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>With Two-Way Binding</DCardTitle>
+                    </DCardHeader>
+                    <DCardContent>
+                        <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>&lt;DCalendar @@bind-SelectedDate="selectedDate" /&gt;
+
+@@code {
+    private DateTime? selectedDate = DateTime.Today;
+}</code></pre>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>With Custom Styling</DCardTitle>
+                    </DCardHeader>
+                    <DCardContent>
+                        <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>&lt;DCalendar Class="shadow-lg border-2" @@bind-SelectedDate="selectedDate" /&gt;</code></pre>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Event Handling</DCardTitle>
+                    </DCardHeader>
+                    <DCardContent>
+                        <pre class="bg-muted p-4 rounded-md overflow-x-auto"><code>&lt;DCalendar SelectedDateChanged="OnDateChanged" /&gt;
+
+@@code {
+    private void OnDateChanged(DateTime? date)
+    {
+        // Handle date change
+        Console.WriteLine($"Selected date: {date}");
+    }
+}</code></pre>
+                    </DCardContent>
+                </DCard>
+            </div>
+        </section>
+
+        <DSeparator />
+
+        <!-- API Reference -->
+        <section class="space-y-4">
+            <div class="space-y-2">
+                <h2 class="text-2xl font-semibold tracking-tight">API Reference</h2>
+                <p class="text-muted-foreground">
+                    Component parameters and properties
+                </p>
+            </div>
+            <DCard>
+                <DCardHeader>
+                    <DCardTitle>Parameters</DCardTitle>
+                </DCardHeader>
+                <DCardContent>
+                    <div class="space-y-4">
+                        <div class="border-b pb-4">
+                            <h3 class="font-semibold text-sm mb-2">SelectedDate</h3>
+                            <p class="text-sm text-muted-foreground mb-1">Type: <code class="bg-muted px-1 rounded">DateTime?</code></p>
+                            <p class="text-sm text-muted-foreground">The currently selected date. Supports two-way binding with @@bind-SelectedDate.</p>
+                        </div>
+                        <div class="border-b pb-4">
+                            <h3 class="font-semibold text-sm mb-2">SelectedDateChanged</h3>
+                            <p class="text-sm text-muted-foreground mb-1">Type: <code class="bg-muted px-1 rounded">EventCallback&lt;DateTime?&gt;</code></p>
+                            <p class="text-sm text-muted-foreground">Event callback that fires when a date is selected.</p>
+                        </div>
+                        <div class="pb-4">
+                            <h3 class="font-semibold text-sm mb-2">Class</h3>
+                            <p class="text-sm text-muted-foreground mb-1">Type: <code class="bg-muted px-1 rounded">string?</code></p>
+                            <p class="text-sm text-muted-foreground">Additional CSS classes to apply to the calendar container.</p>
+                        </div>
+                    </div>
+                </DCardContent>
+            </DCard>
+        </section>
+    </div>
+</div>
+
+@code {
+    private DateTime? selectedDate = DateTime.Today;
+    private DateTime? startDate;
+    private DateTime? endDate;
+    private DateTime? customStyledDate;
+    private DateTime? meetingDate;
+    private string meetingTitle = "";
+
+    private void ClearSelection()
+    {
+        selectedDate = null;
+    }
+
+    private void ClearDateRange()
+    {
+        startDate = null;
+        endDate = null;
+    }
+
+    private void ResetForm()
+    {
+        meetingTitle = "";
+        meetingDate = null;
+    }
+
+    private bool IsFormValid()
+    {
+        return !string.IsNullOrWhiteSpace(meetingTitle) && meetingDate.HasValue;
+    }
+}

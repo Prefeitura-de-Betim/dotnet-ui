@@ -1,0 +1,11 @@
+@namespace DotnetUI.Components
+@inherits DPaginationLinkBase
+
+<a @attributes="AdditionalAttributes"
+   href="@Href"
+   aria-current="@(IsActive ? "page" : null)"
+   class="@ComputedClass"
+   @onclick="HandleClick"
+   @onclick:preventDefault="true">
+    @ChildContent
+</a>

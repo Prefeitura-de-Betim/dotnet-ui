@@ -1,0 +1,11 @@
+@namespace DotnetUI.Components
+@inherits DContextMenuBase
+
+<div @attributes="AdditionalAttributes"
+     class="relative inline-block"
+     @oncontextmenu="HandleContextMenu"
+     @oncontextmenu:preventDefault="true">
+    <CascadingValue Value="this">
+        @ChildContent
+    </CascadingValue>
+</div>
