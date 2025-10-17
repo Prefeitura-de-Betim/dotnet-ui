@@ -30,9 +30,14 @@
                             Class="w-12 h-12 text-center text-lg font-semibold"
                             Value="@fourDigitOtp[index]"
                             ValueChanged="@(value => HandleOtpInput(fourDigitOtp, index, value, 4))"
-                            @onkeydown="@(e => HandleKeyDown(fourDigitOtp, index, e, 4))"
-                            @onpaste="@(e => HandlePaste(fourDigitOtp, index, e, 4))"
-                            AdditionalAttributes="@(new Dictionary<string, object> { { "maxlength", "1" }, { "inputmode", "numeric" }, { "pattern", "[0-9]*" }, { "autocomplete", "one-time-code" } })"
+                            AdditionalAttributes="@(new Dictionary<string, object> {
+                                { "maxlength", "1" },
+                                { "inputmode", "numeric" },
+                                { "pattern", "[0-9]*" },
+                                { "autocomplete", "one-time-code" },
+                                { "onkeydown", EventCallback.Factory.Create<KeyboardEventArgs>(this, e => HandleKeyDown(fourDigitOtp, index, e, 4)) },
+                                { "onpaste", EventCallback.Factory.Create<ClipboardEventArgs>(this, e => HandlePaste(fourDigitOtp, index, e, 4)) }
+                            })"
                         />
                     }
                 </div>
@@ -65,9 +70,14 @@
                             Class="w-12 h-12 text-center text-lg font-semibold"
                             Value="@sixDigitOtp[index]"
                             ValueChanged="@(value => HandleOtpInput(sixDigitOtp, index, value, 6))"
-                            @onkeydown="@(e => HandleKeyDown(sixDigitOtp, index, e, 6))"
-                            @onpaste="@(e => HandlePaste(sixDigitOtp, index, e, 6))"
-                            AdditionalAttributes="@(new Dictionary<string, object> { { "maxlength", "1" }, { "inputmode", "numeric" }, { "pattern", "[0-9]*" }, { "autocomplete", "one-time-code" } })"
+                            AdditionalAttributes="@(new Dictionary<string, object> {
+                                { "maxlength", "1" },
+                                { "inputmode", "numeric" },
+                                { "pattern", "[0-9]*" },
+                                { "autocomplete", "one-time-code" },
+                                { "onkeydown", EventCallback.Factory.Create<KeyboardEventArgs>(this, e => HandleKeyDown(sixDigitOtp, index, e, 6)) },
+                                { "onpaste", EventCallback.Factory.Create<ClipboardEventArgs>(this, e => HandlePaste(sixDigitOtp, index, e, 6)) }
+                            })"
                         />
                     }
                 </div>
@@ -107,10 +117,14 @@
                                 Class="@($"w-12 h-12 text-center text-lg font-semibold {(validationError ? "border-destructive focus-visible:ring-destructive" : "")}")"
                                 Value="@validatedOtp[index]"
                                 ValueChanged="@(value => HandleOtpInput(validatedOtp, index, value, 6, true))"
-                                @onkeydown="@(e => HandleKeyDown(validatedOtp, index, e, 6))"
-                                @onpaste="@(e => HandlePaste(validatedOtp, index, e, 6))"
-                                Disabled="@isValidating"
-                                AdditionalAttributes="@(new Dictionary<string, object> { { "maxlength", "1" }, { "inputmode", "numeric" }, { "pattern", "[0-9]*" }, { "autocomplete", "one-time-code" } })"
+                                AdditionalAttributes="@(new Dictionary<string, object> {
+                                { "maxlength", "1" },
+                                { "inputmode", "numeric" },
+                                { "pattern", "[0-9]*" },
+                                { "autocomplete", "one-time-code" },
+                                { "onkeydown", EventCallback.Factory.Create<KeyboardEventArgs>(this, e => HandleKeyDown(validatedOtp, index, e, 6)) },
+                                { "onpaste", EventCallback.Factory.Create<ClipboardEventArgs>(this, e => HandlePaste(validatedOtp, index, e, 6)) }
+                            })"
                             />
                         }
                     </div>
@@ -175,9 +189,14 @@
                                 Class="w-12 h-12 text-center text-lg font-semibold"
                                 Value="@groupedOtp[index]"
                                 ValueChanged="@(value => HandleOtpInput(groupedOtp, index, value, 6))"
-                                @onkeydown="@(e => HandleKeyDown(groupedOtp, index, e, 6))"
-                                @onpaste="@(e => HandlePaste(groupedOtp, index, e, 6))"
-                                AdditionalAttributes="@(new Dictionary<string, object> { { "maxlength", "1" }, { "inputmode", "numeric" }, { "pattern", "[0-9]*" }, { "autocomplete", "one-time-code" } })"
+                                AdditionalAttributes="@(new Dictionary<string, object> {
+                                { "maxlength", "1" },
+                                { "inputmode", "numeric" },
+                                { "pattern", "[0-9]*" },
+                                { "autocomplete", "one-time-code" },
+                                { "onkeydown", EventCallback.Factory.Create<KeyboardEventArgs>(this, e => HandleKeyDown(groupedOtp, index, e, 6)) },
+                                { "onpaste", EventCallback.Factory.Create<ClipboardEventArgs>(this, e => HandlePaste(groupedOtp, index, e, 6)) }
+                            })"
                             />
                         }
                     </div>
@@ -193,9 +212,14 @@
                                 Class="w-12 h-12 text-center text-lg font-semibold"
                                 Value="@groupedOtp[index]"
                                 ValueChanged="@(value => HandleOtpInput(groupedOtp, index, value, 6))"
-                                @onkeydown="@(e => HandleKeyDown(groupedOtp, index, e, 6))"
-                                @onpaste="@(e => HandlePaste(groupedOtp, index, e, 6))"
-                                AdditionalAttributes="@(new Dictionary<string, object> { { "maxlength", "1" }, { "inputmode", "numeric" }, { "pattern", "[0-9]*" }, { "autocomplete", "one-time-code" } })"
+                                AdditionalAttributes="@(new Dictionary<string, object> {
+                                { "maxlength", "1" },
+                                { "inputmode", "numeric" },
+                                { "pattern", "[0-9]*" },
+                                { "autocomplete", "one-time-code" },
+                                { "onkeydown", EventCallback.Factory.Create<KeyboardEventArgs>(this, e => HandleKeyDown(groupedOtp, index, e, 6)) },
+                                { "onpaste", EventCallback.Factory.Create<ClipboardEventArgs>(this, e => HandlePaste(groupedOtp, index, e, 6)) }
+                            })"
                             />
                         }
                     </div>
@@ -236,9 +260,14 @@
                                 Class="w-12 h-12 text-center text-lg font-semibold"
                                 Value="@twoFactorOtp[index]"
                                 ValueChanged="@(value => HandleOtpInput(twoFactorOtp, index, value, 6))"
-                                @onkeydown="@(e => HandleKeyDown(twoFactorOtp, index, e, 6))"
-                                @onpaste="@(e => HandlePaste(twoFactorOtp, index, e, 6))"
-                                AdditionalAttributes="@(new Dictionary<string, object> { { "maxlength", "1" }, { "inputmode", "numeric" }, { "pattern", "[0-9]*" }, { "autocomplete", "one-time-code" } })"
+                                AdditionalAttributes="@(new Dictionary<string, object> {
+                                { "maxlength", "1" },
+                                { "inputmode", "numeric" },
+                                { "pattern", "[0-9]*" },
+                                { "autocomplete", "one-time-code" },
+                                { "onkeydown", EventCallback.Factory.Create<KeyboardEventArgs>(this, e => HandleKeyDown(twoFactorOtp, index, e, 6)) },
+                                { "onpaste", EventCallback.Factory.Create<ClipboardEventArgs>(this, e => HandlePaste(twoFactorOtp, index, e, 6)) }
+                            })"
                             />
                         }
                     </div>
