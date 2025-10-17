@@ -694,6 +694,12 @@
   .min-h-\[80px\] {
     min-height: 80px;
   }
+  .min-h-\[200px\] {
+    min-height: 200px;
+  }
+  .min-h-\[350px\] {
+    min-height: 350px;
+  }
   .min-h-screen {
     min-height: 100vh;
   }
