@@ -49,7 +49,7 @@
 - ✅ **Empty** - `src/DotnetUI/Components/Empty/` (NEW)
 - ✅ **Progress** - `src/DotnetUI/Components/Progress/`
 - ✅ **Skeleton** - `src/DotnetUI/Components/Skeleton/`
-- ✅ **Sonner** - `src/DotnetUI/Components/Sonner/` (Placeholder)
+- ✅ **Sonner** - `src/DotnetUI/Components/Sonner/` ✅
 - ✅ **Spinner** - `src/DotnetUI/Components/Spinner/` (NEW)
 - ✅ **Toast** - `src/DotnetUI/Components/Toast/`
 
@@ -97,7 +97,6 @@
 ### Componentes Placeholder
 
 1. **Chart** - Estrutura criada, aguardando integração com biblioteca de gráficos
-2. **Sonner** - Estrutura criada, implementação avançada de toast pendente
 
 ### Novos Componentes (Além do shadcn/ui React)
 
@@ -160,10 +159,9 @@ Todos os componentes seguem os princípios shadcn/ui:
 ### Próximos Passos Sugeridos
 
 1. ⚠️ **Chart** - Implementar integração completa com biblioteca de gráficos (ApexCharts ou Chart.js)
-2. ⚠️ **Sonner** - Implementar sistema avançado de toast com fila e animações
-3. 📖 Criar mais exemplos e demos interativos
-6. 🧪 Adicionar testes automatizados
-7. 📚 Expandir documentação com casos de uso
+2. 📖 Criar mais exemplos e demos interativos
+3. 🧪 Adicionar testes automatizados
+4. 📚 Expandir documentação com casos de uso
 
 ---
 
