@@ -1,0 +1,216 @@
+@page "/spinner"
+
+<PageTitle>Spinner - DotnetUI</PageTitle>
+
+<div class="container mx-auto p-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-4xl font-bold tracking-tight">Spinner</h1>
+        <p class="text-xl text-muted-foreground">
+            Display loading states with animated spinners in different sizes.
+        </p>
+    </div>
+
+    <DSeparator />
+
+    <!-- Default Spinner -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Default</h2>
+            <p class="text-muted-foreground mb-4">The default spinner with medium size.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="flex items-center justify-center p-8">
+                    <DSpinner />
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Sizes -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Sizes</h2>
+            <p class="text-muted-foreground mb-4">Spinners come in three different sizes: Small, Default, and Large.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="flex items-center justify-center gap-8 p-8">
+                    <div class="flex flex-col items-center gap-2">
+                        <DSpinner Size="DSpinnerSize.Small" />
+                        <span class="text-sm text-muted-foreground">Small</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <DSpinner Size="DSpinnerSize.Default" />
+                        <span class="text-sm text-muted-foreground">Default</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <DSpinner Size="DSpinnerSize.Large" />
+                        <span class="text-sm text-muted-foreground">Large</span>
+                    </div>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- With Label -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">With Label</h2>
+            <p class="text-muted-foreground mb-4">Add descriptive text next to the spinner.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="flex flex-col items-center justify-center gap-8 p-8">
+                    <DSpinner Label="Loading..." />
+                    <DSpinner Label="Processing your request..." Size="DSpinnerSize.Large" />
+                    <DSpinner Label="Please wait" Size="DSpinnerSize.Small" />
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- In Button -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">In Button</h2>
+            <p class="text-muted-foreground mb-4">Use spinner inside buttons to indicate loading state.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="flex items-center justify-center gap-4 p-8 flex-wrap">
+                    <DButton Disabled="true">
+                        <DSpinner Size="DSpinnerSize.Small" />
+                        <span class="ml-2">Loading</span>
+                    </DButton>
+
+                    <DButton Variant="DButtonVariant.Secondary" Disabled="true">
+                        <DSpinner Size="DSpinnerSize.Small" />
+                        <span class="ml-2">Processing</span>
+                    </DButton>
+
+                    <DButton Variant="DButtonVariant.Outline" Disabled="true">
+                        <DSpinner Size="DSpinnerSize.Small" />
+                        <span class="ml-2">Please wait</span>
+                    </DButton>
+
+                    <DButton Variant="DButtonVariant.Ghost" Disabled="true">
+                        <DSpinner Size="DSpinnerSize.Small" />
+                        <span class="ml-2">Submitting</span>
+                    </DButton>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Colored -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Custom Colors</h2>
+            <p class="text-muted-foreground mb-4">Apply custom colors using the Class parameter.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="flex items-center justify-center gap-8 p-8">
+                    <div class="flex flex-col items-center gap-2">
+                        <DSpinner Class="text-blue-500" />
+                        <span class="text-sm text-muted-foreground">Blue</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <DSpinner Class="text-green-500" />
+                        <span class="text-sm text-muted-foreground">Green</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <DSpinner Class="text-red-500" />
+                        <span class="text-sm text-muted-foreground">Red</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <DSpinner Class="text-purple-500" />
+                        <span class="text-sm text-muted-foreground">Purple</span>
+                    </div>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Usage Example -->
+    <div class="space-y-4">
+        <div>
+            <h2 class="text-2xl font-semibold tracking-tight mb-2">Usage Example</h2>
+            <p class="text-muted-foreground mb-4">Common pattern: Show spinner while data is loading.</p>
+        </div>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="flex flex-col items-center justify-center gap-4 p-8">
+                    @if (isLoading)
+                    {
+                        <DSpinner Label="Loading data..." />
+                    }
+                    else
+                    {
+                        <div class="text-center space-y-2">
+                            <p class="text-lg font-semibold">Data Loaded Successfully!</p>
+                            <p class="text-sm text-muted-foreground">Content would appear here</p>
+                        </div>
+                    }
+                    <DButton @onclick="ToggleLoading" Variant="DButtonVariant.Outline">
+                        @(isLoading ? "Stop Loading" : "Start Loading")
+                    </DButton>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+
+    <DSeparator />
+
+    <!-- Props Documentation -->
+    <div class="space-y-4">
+        <h2 class="text-2xl font-semibold tracking-tight">Props</h2>
+        <DCard>
+            <DCardContent class="pt-6">
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">Size</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">DSpinnerSize</code>
+                            - Controls the size of the spinner. Options: Small, Default, Large. Default is Default.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">Label</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">string?</code>
+                            - Optional text label displayed next to the spinner.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-semibold">Class</h3>
+                        <p class="text-sm text-muted-foreground">
+                            <code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">string?</code>
+                            - Additional CSS classes to apply to the spinner container.
+                        </p>
+                    </div>
+                </div>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    private bool isLoading = false;
+
+    private void ToggleLoading()
+    {
+        isLoading = !isLoading;
+    }
+}
