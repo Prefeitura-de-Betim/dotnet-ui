@@ -1,4 +1,6 @@
 @page "/sonner"
+@using DotnetUI.Services
+@inject ToastService ToastService
 
 <PageTitle>Sonner - DotnetUI</PageTitle>
 
@@ -8,7 +10,6 @@
         <p class="text-xl text-muted-foreground">
             An opinionated toast component for Blazor. Beautiful, customizable, and easy to use.
         </p>
-        <DBadge Variant="DBadgeVariant.Secondary">Coming Soon - DSonner component not yet implemented</DBadge>
     </div>
 
     <DSeparator />
@@ -21,7 +22,7 @@
                     Display a simple toast notification with a message.
                 </p>
             </div>
-            <DButton Disabled="true">Show Toast</DButton>
+            <DButton @onclick="ShowSimpleToast">Show Toast</DButton>
         </section>
 
         <DSeparator />
@@ -33,7 +34,7 @@
                     Show a success notification with a checkmark icon and green styling.
                 </p>
             </div>
-            <DButton Disabled="true">Show Success</DButton>
+            <DButton @onclick="ShowSuccessToast">Show Success</DButton>
         </section>
 
         <DSeparator />
@@ -45,7 +46,7 @@
                     Display an error notification with an error icon and red styling.
                 </p>
             </div>
-            <DButton Variant="DButtonVariant.Destructive" Disabled="true">
+            <DButton Variant="DButtonVariant.Destructive" @onclick="ShowErrorToast">
                 Show Error
             </DButton>
         </section>
@@ -59,7 +60,7 @@
                     Show a warning notification with an alert icon and yellow styling.
                 </p>
             </div>
-            <DButton Variant="DButtonVariant.Outline" Disabled="true">
+            <DButton Variant="DButtonVariant.Outline" @onclick="ShowWarningToast">
                 Show Warning
             </DButton>
         </section>
@@ -73,7 +74,7 @@
                     Display an informational notification with an info icon and blue styling.
                 </p>
             </div>
-            <DButton Variant="DButtonVariant.Secondary" Disabled="true">
+            <DButton Variant="DButtonVariant.Secondary" @onclick="ShowInfoToast">
                 Show Info
             </DButton>
         </section>
@@ -88,8 +89,8 @@
                 </p>
             </div>
             <div class="flex gap-4">
-                <DButton Disabled="true">Show Loading</DButton>
-                <DButton Variant="DButtonVariant.Outline" Disabled="true">
+                <DButton @onclick="ShowLoadingToast" Disabled="@isLoading">Show Loading</DButton>
+                <DButton Variant="DButtonVariant.Outline" @onclick="UpdateLoadingToast" Disabled="@(!isLoading)">
                     Complete Loading
                 </DButton>
             </div>
@@ -104,7 +105,7 @@
                     Include additional context with a description text below the main message.
                 </p>
             </div>
-            <DButton Disabled="true">Show Toast with Description</DButton>
+            <DButton @onclick="ShowToastWithDescription">Show Toast with Description</DButton>
         </section>
 
         <DSeparator />
@@ -116,7 +117,7 @@
                     Add interactive action buttons to your toast notifications.
                 </p>
             </div>
-            <DButton Disabled="true">Show Toast with Action</DButton>
+            <DButton @onclick="ShowToastWithAction">Show Toast with Action</DButton>
         </section>
 
         <DSeparator />
@@ -129,16 +130,16 @@
                 </p>
             </div>
             <div class="flex flex-wrap gap-4">
-                <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small" Disabled="true">
+                <DButton Variant="DButtonVariant.Outline" Size="DButtonSizeVariant.Small" @onclick="() => ShowToastWithDuration(2000)">
                     Short (2s)
                 </DButton>
-                <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small" Disabled="true">
+                <DButton Variant="DButtonVariant.Outline" Size="DButtonSizeVariant.Small" @onclick="() => ShowToastWithDuration(5000)">
                     Medium (5s)
                 </DButton>
-                <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small" Disabled="true">
+                <DButton Variant="DButtonVariant.Outline" Size="DButtonSizeVariant.Small" @onclick="() => ShowToastWithDuration(10000)">
                     Long (10s)
                 </DButton>
-                <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small" Disabled="true">
+                <DButton Variant="DButtonVariant.Outline" Size="DButtonSizeVariant.Small" @onclick="() => ShowToastWithDuration(0)">
                     Infinite
                 </DButton>
             </div>
@@ -154,57 +155,9 @@
                 </p>
             </div>
             <div class="flex gap-4">
-                <DButton Disabled="true">Promise Success</DButton>
-                <DButton Variant="DButtonVariant.Destructive" Disabled="true">
+                <DButton @onclick="ShowPromiseSuccess">Promise Success</DButton>
+                <DButton Variant="DButtonVariant.Destructive" @onclick="ShowPromiseError">
                     Promise Error
-                </DButton>
-            </div>
-        </section>
-
-        <DSeparator />
-
-        <section class="space-y-4">
-            <div class="space-y-2">
-                <h2 class="text-2xl font-semibold tracking-tight">Custom Styling</h2>
-                <p class="text-sm text-muted-foreground">
-                    Customize the appearance of toasts with custom classes and styles.
-                </p>
-            </div>
-            <div class="flex flex-wrap gap-4">
-                <DButton Disabled="true">Custom Styled</DButton>
-                <DButton Variant="DButtonVariant.Secondary" Disabled="true">
-                    Rich Content
-                </DButton>
-            </div>
-        </section>
-
-        <DSeparator />
-
-        <section class="space-y-4">
-            <div class="space-y-2">
-                <h2 class="text-2xl font-semibold tracking-tight">Position Variants</h2>
-                <p class="text-sm text-muted-foreground">
-                    Display toasts in different positions on the screen.
-                </p>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-                <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small" Disabled="true">
-                    Top Left
-                </DButton>
-                <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small" Disabled="true">
-                    Top Center
-                </DButton>
-                <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small" Disabled="true">
-                    Top Right
-                </DButton>
-                <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small" Disabled="true">
-                    Bottom Left
-                </DButton>
-                <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small" Disabled="true">
-                    Bottom Center
-                </DButton>
-                <DButton Variant="DButtonVariant.Outline" SizeVariant="DButtonSizeVariant.Small" Disabled="true">
-                    Bottom Right
                 </DButton>
             </div>
         </section>
@@ -219,8 +172,8 @@
                 </p>
             </div>
             <div class="flex gap-4">
-                <DButton Disabled="true">Show Multiple</DButton>
-                <DButton Variant="DButtonVariant.Outline" Disabled="true">
+                <DButton @onclick="ShowMultipleToasts">Show Multiple</DButton>
+                <DButton Variant="DButtonVariant.Outline" @onclick="DismissAllToasts">
                     Dismiss All
                 </DButton>
             </div>
@@ -236,8 +189,8 @@
                 </p>
             </div>
             <div class="flex gap-4">
-                <DButton Disabled="true">With Close Button</DButton>
-                <DButton Variant="DButtonVariant.Outline" Disabled="true">
+                <DButton @onclick="ShowToastWithCloseButton">With Close Button</DButton>
+                <DButton Variant="DButtonVariant.Outline" @onclick="ShowToastWithoutCloseButton">
                     Without Close Button
                 </DButton>
             </div>
@@ -253,8 +206,8 @@
                 </p>
             </div>
             <div class="flex gap-4">
-                <DButton Disabled="true">Show Updatable Toast</DButton>
-                <DButton Variant="DButtonVariant.Outline" Disabled="true">
+                <DButton @onclick="ShowUpdatableToast" Disabled="@(updateableToastId != null)">Show Updatable Toast</DButton>
+                <DButton Variant="DButtonVariant.Outline" @onclick="UpdateToast" Disabled="@(updateableToastId == null)">
                     Update Toast
                 </DButton>
             </div>
@@ -269,12 +222,11 @@
                     Quick demonstration of all toast variants in sequence.
                 </p>
             </div>
-            <DButton Disabled="true">Show All Variants</DButton>
+            <DButton @onclick="ShowAllVariants">Show All Variants</DButton>
         </section>
     </div>
 </div>
 
-@* DSonner component not yet implemented - code section commented out
 @code {
     private bool isLoading = false;
     private string? loadingToastId = null;
@@ -282,41 +234,59 @@
 
     private void ShowSimpleToast()
     {
-        DSonner.Toast("Event has been created");
+        ToastService.Show("Event has been created");
     }
 
     private void ShowSuccessToast()
     {
-        DSonner.Success("Profile updated successfully", "Your changes have been saved.");
+        ToastService.Success("Profile updated successfully", new ToastOptions
+        {
+            Description = "Your changes have been saved."
+        });
     }
 
     private void ShowErrorToast()
     {
-        DSonner.Error("Failed to save changes", "Please try again later or contact support.");
+        ToastService.Error("Failed to save changes", new ToastOptions
+        {
+            Description = "Please try again later or contact support."
+        });
     }
 
     private void ShowWarningToast()
     {
-        DSonner.Warning("Storage almost full", "You have used 90% of your available storage.");
+        ToastService.Warning("Storage almost full", new ToastOptions
+        {
+            Description = "You have used 90% of your available storage."
+        });
     }
 
     private void ShowInfoToast()
     {
-        DSonner.Info("New features available", "Check out the latest updates in settings.");
+        ToastService.Info("New features available", new ToastOptions
+        {
+            Description = "Check out the latest updates in settings."
+        });
     }
 
-    private async void ShowLoadingToast()
+    private void ShowLoadingToast()
     {
         isLoading = true;
-        loadingToastId = DSonner.Loading("Uploading file...", "Please wait while we process your file.");
-        StateHasChanged();
+        loadingToastId = ToastService.Loading("Uploading file...", new ToastOptions
+        {
+            Description = "Please wait while we process your file.",
+            Important = true
+        });
     }
 
     private void UpdateLoadingToast()
     {
         if (loadingToastId != null)
         {
-            DSonner.Success("File uploaded successfully", "Your file is now available.", loadingToastId);
+            ToastService.UpdateToast(loadingToastId, "File uploaded successfully", ToastType.Success, new ToastOptions
+            {
+                Description = "Your file is now available."
+            });
             isLoading = false;
             loadingToastId = null;
         }
@@ -324,164 +294,161 @@
 
     private void ShowToastWithDescription()
     {
-        DSonner.Toast("Meeting scheduled", "Your meeting with John is scheduled for tomorrow at 10:00 AM.");
+        ToastService.Show("Meeting scheduled", new ToastOptions
+        {
+            Description = "Your meeting with John is scheduled for tomorrow at 10:00 AM."
+        });
     }
 
     private void ShowToastWithAction()
     {
-        DSonner.Toast("Email sent", "Your email has been sent successfully.", new DSonnerOptions
+        ToastService.Show("Email sent", new ToastOptions
         {
-            Action = new DSonnerAction
+            Description = "Your email has been sent successfully.",
+            ActionText = "Undo",
+            OnAction = Microsoft.AspNetCore.Components.EventCallback.Factory.Create(this, () =>
             {
-                Label = "Undo",
-                OnClick = () => DSonner.Success("Email sending cancelled", "The email was not sent.")
-            }
+                ToastService.Success("Email sending cancelled", new ToastOptions
+                {
+                    Description = "The email was not sent."
+                });
+            })
         });
     }
 
-    private void ShowToastWithDuration(double duration)
+    private void ShowToastWithDuration(int duration)
     {
-        var durationText = duration == Infinity ? "never dismiss" : $"dismiss in {duration / 1000}s";
-        DSonner.Toast($"Custom duration toast", $"This toast will {durationText}.", new DSonnerOptions
+        var durationText = duration == 0 ? "never dismiss" : $"dismiss in {duration / 1000}s";
+        ToastService.Show($"Custom duration toast", new ToastOptions
         {
-            Duration = duration
+            Description = $"This toast will {durationText}.",
+            Duration = duration,
+            Important = duration == 0
         });
     }
 
-    private async void ShowPromiseSuccess()
+    private async Task ShowPromiseSuccess()
     {
-        var task = SimulateAsyncOperation(success: true);
-        DSonner.Promise(task, new DSonnerPromiseOptions
-        {
-            Loading = "Processing request...",
-            Success = "Request completed successfully!",
-            Error = "Request failed. Please try again."
-        });
+        await ToastService.Promise(
+            () => SimulateAsyncOperation(success: true),
+            "Processing request...",
+            "Request completed successfully!",
+            "Request failed. Please try again."
+        );
     }
 
-    private async void ShowPromiseError()
+    private async Task ShowPromiseError()
     {
-        var task = SimulateAsyncOperation(success: false);
-        DSonner.Promise(task, new DSonnerPromiseOptions
-        {
-            Loading = "Processing request...",
-            Success = "Request completed successfully!",
-            Error = "Request failed. Please try again."
-        });
+        await ToastService.Promise(
+            () => SimulateAsyncOperation(success: false),
+            "Processing request...",
+            "Request completed successfully!",
+            "Request failed. Please try again."
+        );
     }
 
-    private async Task SimulateAsyncOperation(bool success)
+    private async Task<bool> SimulateAsyncOperation(bool success)
     {
         await Task.Delay(2000);
         if (!success)
         {
             throw new Exception("Simulated error");
         }
+        return true;
     }
 
-    private void ShowCustomStyledToast()
+    private async Task ShowMultipleToasts()
     {
-        DSonner.Toast("Custom styled toast", "This toast has custom styling applied.", new DSonnerOptions
+        ToastService.Success("First notification", new ToastOptions
         {
-            Class = "border-purple-500 bg-purple-50 dark:bg-purple-950",
-            Duration = 5000
+            Description = "This is the first toast."
         });
-    }
-
-    private void ShowRichContentToast()
-    {
-        DSonner.Message(builder =>
+        await Task.Delay(500);
+        ToastService.Info("Second notification", new ToastOptions
         {
-            builder.OpenElement(0, "div");
-            builder.AddAttribute(1, "class", "flex gap-3");
-
-            builder.OpenComponent<LuBell>(2);
-            builder.AddAttribute(3, "class", "h-5 w-5 text-blue-500");
-            builder.CloseComponent();
-
-            builder.OpenElement(4, "div");
-            builder.AddAttribute(5, "class", "grid gap-1");
-
-            builder.OpenElement(6, "div");
-            builder.AddAttribute(7, "class", "font-semibold");
-            builder.AddContent(8, "New notification");
-            builder.CloseElement();
-
-            builder.OpenElement(9, "div");
-            builder.AddAttribute(10, "class", "text-sm text-muted-foreground");
-            builder.AddContent(11, "You have 3 new messages and 2 updates.");
-            builder.CloseElement();
-
-            builder.CloseElement();
-            builder.CloseElement();
+            Description = "This is the second toast."
         });
-    }
-
-    private void ShowPositionedToast(DSonnerPosition position)
-    {
-        DSonner.Toast($"Toast at {position}", "This toast appears in a custom position.", new DSonnerOptions
+        await Task.Delay(500);
+        ToastService.Warning("Third notification", new ToastOptions
         {
-            Position = position
+            Description = "This is the third toast."
         });
-    }
-
-    private void ShowMultipleToasts()
-    {
-        DSonner.Success("First notification", "This is the first toast.");
-        Task.Delay(500).ContinueWith(_ => DSonner.Info("Second notification", "This is the second toast."));
-        Task.Delay(1000).ContinueWith(_ => DSonner.Warning("Third notification", "This is the third toast."));
     }
 
     private void DismissAllToasts()
     {
-        DSonner.DismissAll();
+        ToastService.Clear();
     }
 
     private void ShowToastWithCloseButton()
     {
-        DSonner.Toast("Toast with close button", "Click the X to dismiss this toast.", new DSonnerOptions
+        ToastService.Show("Toast with close button", new ToastOptions
         {
+            Description = "Click the X to dismiss this toast.",
             CloseButton = true
         });
     }
 
     private void ShowToastWithoutCloseButton()
     {
-        DSonner.Toast("Toast without close button", "This toast will auto-dismiss after a few seconds.", new DSonnerOptions
+        ToastService.Show("Toast without close button", new ToastOptions
         {
+            Description = "This toast will auto-dismiss after a few seconds.",
             CloseButton = false
         });
     }
 
     private void ShowUpdatableToast()
     {
-        updateableToastId = DSonner.Toast("Initial message", "This message will be updated...");
+        updateableToastId = ToastService.Show("Initial message", new ToastOptions
+        {
+            Description = "This message will be updated...",
+            Important = true
+        });
     }
 
     private void UpdateToast()
     {
         if (updateableToastId != null)
         {
-            DSonner.Success("Updated message", "The toast has been updated successfully!", updateableToastId);
+            ToastService.UpdateToast(updateableToastId, "Updated message", ToastType.Success, new ToastOptions
+            {
+                Description = "The toast has been updated successfully!"
+            });
             updateableToastId = null;
         }
     }
 
-    private async void ShowAllVariants()
+    private async Task ShowAllVariants()
     {
-        DSonner.Toast("Default toast", "A simple notification message.");
+        ToastService.Show("Default toast", new ToastOptions
+        {
+            Description = "A simple notification message."
+        });
         await Task.Delay(500);
-        DSonner.Success("Success", "Operation completed successfully!");
+        ToastService.Success("Success", new ToastOptions
+        {
+            Description = "Operation completed successfully!"
+        });
         await Task.Delay(500);
-        DSonner.Error("Error", "Something went wrong.");
+        ToastService.Error("Error", new ToastOptions
+        {
+            Description = "Something went wrong."
+        });
         await Task.Delay(500);
-        DSonner.Warning("Warning", "Please review this information.");
+        ToastService.Warning("Warning", new ToastOptions
+        {
+            Description = "Please review this information."
+        });
         await Task.Delay(500);
-        DSonner.Info("Info", "Here's some information for you.");
+        ToastService.Info("Info", new ToastOptions
+        {
+            Description = "Here's some information for you."
+        });
         await Task.Delay(500);
-        DSonner.Loading("Loading", "Processing your request...");
+        ToastService.Loading("Loading", new ToastOptions
+        {
+            Description = "Processing your request..."
+        });
     }
-
-    private const double Infinity = double.PositiveInfinity;
 }
-*@

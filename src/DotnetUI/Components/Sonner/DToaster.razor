@@ -1,0 +1,149 @@
+@namespace DotnetUI.Components
+@using DotnetUI.Services
+@inject ToastService ToastService
+@implements IDisposable
+
+<div class="@GetContainerClass()">
+    @foreach (var toast in ToastService.Toasts)
+    {
+        <div class="@GetToastClass(toast)" role="alert" @key="toast.Id">
+            <div class="flex items-start gap-3">
+                @if (ShowIcon(toast))
+                {
+                    <div class="flex-shrink-0 mt-0.5">
+                        @GetIcon(toast)
+                    </div>
+                }
+
+                <div class="flex-1 min-w-0">
+                    <div class="font-semibold text-sm">@toast.Message</div>
+                    @if (!string.IsNullOrEmpty(toast.Options.Description))
+                    {
+                        <div class="text-sm opacity-90 mt-1">@toast.Options.Description</div>
+                    }
+
+                    @if (HasActions(toast))
+                    {
+                        <div class="flex gap-2 mt-3">
+                            @if (!string.IsNullOrEmpty(toast.Options.ActionText))
+                            {
+                                <button
+                                    type="button"
+                                    class="inline-flex h-8 items-center justify-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground ring-offset-background transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                                    @onclick="() => HandleAction(toast)">
+                                    @toast.Options.ActionText
+                                </button>
+                            }
+                            @if (!string.IsNullOrEmpty(toast.Options.CancelText))
+                            {
+                                <button
+                                    type="button"
+                                    class="inline-flex h-8 items-center justify-center rounded-md border border-input bg-background px-3 text-xs font-medium ring-offset-background transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                                    @onclick="() => HandleCancel(toast)">
+                                    @toast.Options.CancelText
+                                </button>
+                            }
+                        </div>
+                    }
+                </div>
+
+                @if (toast.Options.CloseButton)
+                {
+                    <button
+                        type="button"
+                        class="flex-shrink-0 rounded-md p-1 hover:bg-accent transition-colors"
+                        @onclick="() => ToastService.Remove(toast.Id)"
+                        aria-label="Close">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public ToastPosition Position { get; set; } = ToastPosition.BottomRight;
+    [Parameter] public string? Class { get; set; }
+
+    protected override void OnInitialized()
+    {
+        ToastService.OnChange += StateHasChanged;
+    }
+
+    private string GetContainerClass()
+    {
+        var baseClass = "fixed z-50 flex flex-col gap-2 p-4 w-full max-w-[420px]";
+        var positionClass = Position switch
+        {
+            ToastPosition.TopLeft => "top-0 left-0",
+            ToastPosition.TopCenter => "top-0 left-1/2 -translate-x-1/2",
+            ToastPosition.TopRight => "top-0 right-0",
+            ToastPosition.BottomLeft => "bottom-0 left-0",
+            ToastPosition.BottomCenter => "bottom-0 left-1/2 -translate-x-1/2",
+            ToastPosition.BottomRight => "bottom-0 right-0",
+            _ => "bottom-0 right-0"
+        };
+
+        return $"{baseClass} {positionClass} {Class}";
+    }
+
+    private string GetToastClass(ToastInstance toast)
+    {
+        var baseClass = "group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-md border p-4 pr-6 shadow-lg transition-all";
+
+        var variantClass = toast.Type switch
+        {
+            ToastType.Success => "border-green-500/50 bg-green-50 text-green-900 dark:bg-green-950 dark:text-green-100",
+            ToastType.Info => "border-blue-500/50 bg-blue-50 text-blue-900 dark:bg-blue-950 dark:text-blue-100",
+            ToastType.Warning => "border-yellow-500/50 bg-yellow-50 text-yellow-900 dark:bg-yellow-950 dark:text-yellow-100",
+            ToastType.Error => "border-red-500/50 bg-red-50 text-red-900 dark:bg-red-950 dark:text-red-100",
+            ToastType.Loading => "border-border bg-background text-foreground",
+            _ => "border-border bg-background text-foreground"
+        };
+
+        var animationClass = "data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full";
+
+        return $"{baseClass} {variantClass} {animationClass}";
+    }
+
+    private bool ShowIcon(ToastInstance toast) => toast.Type != ToastType.Default;
+
+    private RenderFragment GetIcon(ToastInstance toast) => toast.Type switch
+    {
+        ToastType.Success => @<span class="text-green-600 dark:text-green-400">✓</span>,
+        ToastType.Info => @<span class="text-blue-600 dark:text-blue-400">ℹ</span>,
+        ToastType.Warning => @<span class="text-yellow-600 dark:text-yellow-400">⚠</span>,
+        ToastType.Error => @<span class="text-red-600 dark:text-red-400">✕</span>,
+        ToastType.Loading => @<span class="animate-spin">⟳</span>,
+        _ => @<span></span>
+    };
+
+    private bool HasActions(ToastInstance toast) =>
+        !string.IsNullOrEmpty(toast.Options.ActionText) || !string.IsNullOrEmpty(toast.Options.CancelText);
+
+    private async Task HandleAction(ToastInstance toast)
+    {
+        if (toast.Options.OnAction.HasValue)
+        {
+            await toast.Options.OnAction.Value.InvokeAsync();
+        }
+        ToastService.Remove(toast.Id);
+    }
+
+    private async Task HandleCancel(ToastInstance toast)
+    {
+        if (toast.Options.OnCancel.HasValue)
+        {
+            await toast.Options.OnCancel.Value.InvokeAsync();
+        }
+        ToastService.Remove(toast.Id);
+    }
+
+    public void Dispose()
+    {
+        ToastService.OnChange -= StateHasChanged;
+    }
+}

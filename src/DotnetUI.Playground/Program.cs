@@ -1,5 +1,6 @@
 using DotnetUI.Playground.Components;
 using DotnetUI.Playground.Services;
+using DotnetUI.Services;
 using TailwindMerge;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services
     .AddSingleton<TwMerge>()
     .AddScoped<ThemeService>()
+    .AddScoped<ToastService>()
     .AddRazorComponents()
     .AddInteractiveServerComponents();
 
