@@ -1,0 +1,86 @@
+@page "/charts/manifoldlearning"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Manifold Learning Map - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Manifold Learning Map</h1>
+        <p class="text-muted-foreground">Visualização de variedades (manifolds) em dados de alta dimensão.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Isomap Embedding</DCardTitle>
+                <DCardDescription>Isometric Mapping para redução dimensional</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[500px]">
+                    <ApexChart TItem="ManifoldDataPoint" Title="Isomap 2D Projection" Options="manifoldOptions">
+                        <ApexPointSeries TItem="ManifoldDataPoint" Items="isomapData" Name="Isomap" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.Dim1)" YAggregate="@(e => e.Average(x => x.Dim2))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>LLE (Locally Linear Embedding)</DCardTitle>
+                <DCardDescription>Preservação de estrutura local no manifold</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[500px]">
+                    <ApexChart TItem="ManifoldDataPoint" Title="LLE Embedding" Options="manifoldOptions">
+                        <ApexPointSeries TItem="ManifoldDataPoint" Items="lleData" Name="LLE" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.Dim1)" YAggregate="@(e => e.Average(x => x.Dim2))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Spectral Embedding</DCardTitle>
+                <DCardDescription>Embedding espectral baseado em autovalores</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[500px]">
+                    <ApexChart TItem="ManifoldDataPoint" Title="Spectral Embedding 2D" Options="manifoldOptions">
+                        <ApexPointSeries TItem="ManifoldDataPoint" Items="spectralData" Name="Spectral" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.Dim1)" YAggregate="@(e => e.Average(x => x.Dim2))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class ManifoldDataPoint { public string Dim1 { get; set; } = string.Empty; public decimal Dim2 { get; set; } }
+
+    private List<ManifoldDataPoint> isomapData = new() {
+        new() { Dim1 = "-6", Dim2 = 8m }, new() { Dim1 = "-4", Dim2 = 6m }, new() { Dim1 = "-2", Dim2 = 4m },
+        new() { Dim1 = "0", Dim2 = 0m }, new() { Dim1 = "2", Dim2 = -4m }, new() { Dim1 = "4", Dim2 = -6m },
+        new() { Dim1 = "6", Dim2 = -8m }
+    };
+
+    private List<ManifoldDataPoint> lleData = new() {
+        new() { Dim1 = "-8", Dim2 = 5m }, new() { Dim1 = "-5", Dim2 = 7m }, new() { Dim1 = "-2", Dim2 = 3m },
+        new() { Dim1 = "1", Dim2 = -2m }, new() { Dim1 = "4", Dim2 = -5m }, new() { Dim1 = "7", Dim2 = -7m }
+    };
+
+    private List<ManifoldDataPoint> spectralData = new() {
+        new() { Dim1 = "-10", Dim2 = 10m }, new() { Dim1 = "-6", Dim2 = 8m }, new() { Dim1 = "-3", Dim2 = 4m },
+        new() { Dim1 = "0", Dim2 = 0m }, new() { Dim1 = "3", Dim2 = -4m }, new() { Dim1 = "6", Dim2 = -8m },
+        new() { Dim1 = "10", Dim2 = -10m }
+    };
+
+    private ApexChartOptions<ManifoldDataPoint> manifoldOptions = new()
+    {
+        Xaxis = new XAxis { Title = new AxisTitle { Text = "Dimension 1" } },
+        Yaxis = new List<YAxis> { new YAxis { Title = new AxisTitle { Text = "Dimension 2" } } }
+    };
+}

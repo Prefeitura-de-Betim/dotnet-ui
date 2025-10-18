@@ -1,0 +1,66 @@
+@page "/charts/chord"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Chord Diagram - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Chord Diagram</h1>
+        <p class="text-muted-foreground">Diagrama circular para visualizar relações e conexões entre entidades.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Migration Flow Chord</DCardTitle>
+                <DCardDescription>Fluxo migratório entre regiões</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="ChordDataPoint" Title="Regional Migration">
+                        <ApexPointSeries TItem="ChordDataPoint" Items="migrationData" Name="Migration" SeriesType="SeriesType.Radar"
+                                         XValue="@(e => e.From)" YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Trade Relations Chord</DCardTitle>
+                <DCardDescription>Relações comerciais entre países</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="ChordDataPoint" Title="Trade Flow">
+                        <ApexPointSeries TItem="ChordDataPoint" Items="tradeData" Name="Trade" SeriesType="SeriesType.PolarArea"
+                                         XValue="@(e => e.From)" YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class ChordDataPoint { public string From { get; set; } = string.Empty; public string To { get; set; } = string.Empty; public decimal Value { get; set; } }
+
+    private List<ChordDataPoint> migrationData = new() {
+        new() { From = "North", To = "South", Value = 15 },
+        new() { From = "North", To = "East", Value = 22 },
+        new() { From = "South", To = "West", Value = 18 },
+        new() { From = "East", To = "West", Value = 25 },
+        new() { From = "East", To = "North", Value = 12 },
+        new() { From = "West", To = "South", Value = 20 }
+    };
+
+    private List<ChordDataPoint> tradeData = new() {
+        new() { From = "USA", To = "China", Value = 450 },
+        new() { From = "USA", To = "EU", Value = 380 },
+        new() { From = "China", To = "EU", Value = 520 },
+        new() { From = "China", To = "Brazil", Value = 280 },
+        new() { From = "EU", To = "Brazil", Value = 210 },
+        new() { From = "Brazil", To = "USA", Value = 190 }
+    };
+}

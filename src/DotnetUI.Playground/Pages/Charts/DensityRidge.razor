@@ -1,0 +1,90 @@
+@page "/charts/densityridge"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Density Ridge Plot - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Empirical Density Ridge Plot</h1>
+        <p class="text-muted-foreground">Múltiplas curvas de densidade empilhadas para comparar distribuições.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Temperature Distribution by Month</DCardTitle>
+                <DCardDescription>Densidade de temperatura ao longo dos meses</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="RidgeDataPoint" Title="Monthly Temperature Density" Options="ridgeOptions">
+                        <ApexPointSeries TItem="RidgeDataPoint" Items="janData" Name="January" SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Temperature)" YAggregate="@(e => e.Sum(x => x.Density))" />
+                        <ApexPointSeries TItem="RidgeDataPoint" Items="febData" Name="February" SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Temperature)" YAggregate="@(e => e.Sum(x => x.Density))" />
+                        <ApexPointSeries TItem="RidgeDataPoint" Items="marData" Name="March" SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Temperature)" YAggregate="@(e => e.Sum(x => x.Density))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Score Distribution by Class</DCardTitle>
+                <DCardDescription>Distribuição de notas por turma</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="RidgeDataPoint" Title="Class Score Distributions" Options="ridgeOptions">
+                        <ApexPointSeries TItem="RidgeDataPoint" Items="classAData" Name="Class A" SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Temperature)" YAggregate="@(e => e.Sum(x => x.Density))" />
+                        <ApexPointSeries TItem="RidgeDataPoint" Items="classBData" Name="Class B" SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Temperature)" YAggregate="@(e => e.Sum(x => x.Density))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class RidgeDataPoint { public string Temperature { get; set; } = string.Empty; public decimal Density { get; set; } }
+
+    private List<RidgeDataPoint> janData = new() {
+        new() { Temperature = "5", Density = 0.1m }, new() { Temperature = "10", Density = 0.25m },
+        new() { Temperature = "15", Density = 0.4m }, new() { Temperature = "20", Density = 0.25m },
+        new() { Temperature = "25", Density = 0.1m }
+    };
+
+    private List<RidgeDataPoint> febData = new() {
+        new() { Temperature = "10", Density = 0.08m }, new() { Temperature = "15", Density = 0.22m },
+        new() { Temperature = "20", Density = 0.38m }, new() { Temperature = "25", Density = 0.28m },
+        new() { Temperature = "30", Density = 0.12m }
+    };
+
+    private List<RidgeDataPoint> marData = new() {
+        new() { Temperature = "15", Density = 0.06m }, new() { Temperature = "20", Density = 0.18m },
+        new() { Temperature = "25", Density = 0.35m }, new() { Temperature = "30", Density = 0.32m },
+        new() { Temperature = "35", Density = 0.15m }
+    };
+
+    private List<RidgeDataPoint> classAData = new() {
+        new() { Temperature = "60", Density = 0.05m }, new() { Temperature = "70", Density = 0.18m },
+        new() { Temperature = "80", Density = 0.35m }, new() { Temperature = "90", Density = 0.28m },
+        new() { Temperature = "100", Density = 0.12m }
+    };
+
+    private List<RidgeDataPoint> classBData = new() {
+        new() { Temperature = "50", Density = 0.08m }, new() { Temperature = "60", Density = 0.22m },
+        new() { Temperature = "70", Density = 0.32m }, new() { Temperature = "80", Density = 0.25m },
+        new() { Temperature = "90", Density = 0.10m }
+    };
+
+    private ApexChartOptions<RidgeDataPoint> ridgeOptions = new()
+    {
+        Stroke = new Stroke { Curve = Curve.Smooth },
+        Fill = new Fill { Type = new List<FillType> { FillType.Gradient }, Opacity = 0.6 }
+    };
+}

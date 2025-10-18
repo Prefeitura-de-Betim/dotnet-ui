@@ -2,241 +2,307 @@
 
 <PageTitle>Charts - DotnetUI</PageTitle>
 
-<div class="container mx-auto p-8 space-y-8">
-    <div class="space-y-2">
+<div class="container mx-auto p-8 space-y-12">
+    <div class="space-y-4">
         <h1 class="text-4xl font-bold tracking-tight">Charts</h1>
         <p class="text-xl text-muted-foreground">
-            Beautiful and responsive chart components for data visualization
+            Data visualization components for creating interactive charts and graphs. Powered by ApexCharts.
         </p>
-        <DBadge Variant="DBadgeVariant.Secondary">Coming Soon - DChart component not yet implemented</DBadge>
     </div>
 
     <DSeparator />
 
-    <!-- Bar Chart Example -->
-    <div class="space-y-4">
+    <!-- Basic Charts Section -->
+    <div class="space-y-6">
         <div>
-            <h2 class="text-2xl font-semibold tracking-tight mb-2">Bar Chart</h2>
-            <p class="text-muted-foreground mb-4">Display data as vertical bars, perfect for comparing values across categories.</p>
+            <h2 class="text-2xl font-bold tracking-tight mb-2">Basic Charts</h2>
+            <p class="text-muted-foreground">Fundamental chart types for data visualization</p>
         </div>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Line Chart</DCardTitle>
+                        <DCardDescription>Display trends over time with connected data points</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
 
-        <DCard>
-            <DCardHeader>
-                <DCardTitle>Monthly Revenue</DCardTitle>
-                <DCardDescription>Revenue comparison for the first half of 2024</DCardDescription>
-            </DCardHeader>
-            <DCardContent>
-                <div class="flex items-center justify-center h-[350px] bg-muted/30 rounded-md">
-                    <p class="text-muted-foreground">Chart component placeholder - DChart not yet implemented</p>
-                </div>
-            </DCardContent>
-            <DCardFooter>
-                <div class="flex items-center gap-2 text-sm text-muted-foreground">
-                    <div class="flex items-center gap-1">
-                        <div class="w-3 h-3 rounded-sm bg-primary"></div>
-                        <span>Revenue ($)</span>
-                    </div>
-                </div>
-            </DCardFooter>
-        </DCard>
-    </div>
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Bar Chart</DCardTitle>
+                        <DCardDescription>Compare values across categories with vertical bars</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
 
-    <DSeparator />
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Column Chart</DCardTitle>
+                        <DCardDescription>Compare values across categories with horizontal bars</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
 
-    <!-- Line Chart Example -->
-    <div class="space-y-4">
-        <div>
-            <h2 class="text-2xl font-semibold tracking-tight mb-2">Line Chart</h2>
-            <p class="text-muted-foreground mb-4">Track trends and changes over time with smooth line visualizations.</p>
-        </div>
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Area Chart</DCardTitle>
+                        <DCardDescription>Show quantitative progression filled with color</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
 
-        <DCard>
-            <DCardHeader>
-                <DCardTitle>User Growth</DCardTitle>
-                <DCardDescription>Active users trend over the past 12 months</DCardDescription>
-            </DCardHeader>
-            <DCardContent>
-                <div class="flex items-center justify-center h-[350px] bg-muted/30 rounded-md">
-                    <p class="text-muted-foreground">Chart component placeholder - DChart not yet implemented</p>
-                </div>
-            </DCardContent>
-            <DCardFooter>
-                <div class="flex items-center gap-4 text-sm text-muted-foreground">
-                    <div class="flex items-center gap-1">
-                        <div class="w-3 h-3 rounded-full bg-blue-500"></div>
-                        <span>Active Users</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
-                        <span>New Signups</span>
-                    </div>
-                </div>
-            </DCardFooter>
-        </DCard>
-    </div>
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Pie Chart</DCardTitle>
+                        <DCardDescription>Display proportions in a circular graph</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
 
-    <DSeparator />
-
-    <!-- Pie Chart Example -->
-    <div class="space-y-4">
-        <div>
-            <h2 class="text-2xl font-semibold tracking-tight mb-2">Pie Chart</h2>
-            <p class="text-muted-foreground mb-4">Show proportions and percentages with circular pie charts.</p>
-        </div>
-
-        <div class="grid gap-6 md:grid-cols-2">
-            <DCard>
-                <DCardHeader>
-                    <DCardTitle>Market Share</DCardTitle>
-                    <DCardDescription>Distribution by product category</DCardDescription>
-                </DCardHeader>
-                <DCardContent>
-                    <div class="flex items-center justify-center h-[300px] bg-muted/30 rounded-md">
-                        <p class="text-muted-foreground">Chart placeholder</p>
-                    </div>
-                </DCardContent>
-                <DCardFooter>
-                    <div class="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                        <div class="flex items-center gap-1">
-                            <div class="w-3 h-3 rounded-sm bg-blue-500"></div>
-                            <span>Mobile (40%)</span>
-                        </div>
-                        <div class="flex items-center gap-1">
-                            <div class="w-3 h-3 rounded-sm bg-green-500"></div>
-                            <span>Desktop (30%)</span>
-                        </div>
-                        <div class="flex items-center gap-1">
-                            <div class="w-3 h-3 rounded-sm bg-amber-500"></div>
-                            <span>Tablet (20%)</span>
-                        </div>
-                        <div class="flex items-center gap-1">
-                            <div class="w-3 h-3 rounded-sm bg-purple-500"></div>
-                            <span>Other (10%)</span>
-                        </div>
-                    </div>
-                </DCardFooter>
-            </DCard>
-
-            <DCard>
-                <DCardHeader>
-                    <DCardTitle>Doughnut Chart</DCardTitle>
-                    <DCardDescription>Alternative style with center cutout</DCardDescription>
-                </DCardHeader>
-                <DCardContent>
-                    <div class="flex items-center justify-center h-[300px] bg-muted/30 rounded-md">
-                        <p class="text-muted-foreground">Chart placeholder</p>
-                    </div>
-                </DCardContent>
-                <DCardFooter>
-                    <p class="text-sm text-muted-foreground">
-                        Same data structure, different visualization style
-                    </p>
-                </DCardFooter>
-            </DCard>
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Donut Chart</DCardTitle>
+                        <DCardDescription>Pie chart with a hollow center</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
         </div>
     </div>
 
     <DSeparator />
 
-    <!-- Area Chart Example -->
-    <div class="space-y-4">
+    <!-- Advanced Charts Section -->
+    <div class="space-y-6">
         <div>
-            <h2 class="text-2xl font-semibold tracking-tight mb-2">Area Chart</h2>
-            <p class="text-muted-foreground mb-4">Emphasize the magnitude of change over time with filled area charts.</p>
+            <h2 class="text-2xl font-bold tracking-tight mb-2">Advanced Charts</h2>
+            <p class="text-muted-foreground">Complex visualizations for detailed analytics</p>
         </div>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Scatter Chart</DCardTitle>
+                        <DCardDescription>Plot relationships between two variables</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
 
-        <DCard>
-            <DCardHeader>
-                <DCardTitle>Website Traffic</DCardTitle>
-                <DCardDescription>Page views and unique visitors for Q4 2024</DCardDescription>
-            </DCardHeader>
-            <DCardContent>
-                <div class="flex items-center justify-center h-[350px] bg-muted/30 rounded-md">
-                    <p class="text-muted-foreground">Chart component placeholder - DChart not yet implemented</p>
-                </div>
-            </DCardContent>
-            <DCardFooter>
-                <div class="flex items-center gap-4 text-sm text-muted-foreground">
-                    <div class="flex items-center gap-1">
-                        <div class="w-3 h-3 rounded-full bg-indigo-500"></div>
-                        <span>Page Views</span>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <div class="w-3 h-3 rounded-full bg-cyan-500"></div>
-                        <span>Unique Visitors</span>
-                    </div>
-                </div>
-            </DCardFooter>
-        </DCard>
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Bubble Chart</DCardTitle>
+                        <DCardDescription>Three-dimensional data with varying bubble sizes</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
+
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Heatmap</DCardTitle>
+                        <DCardDescription>Visualize data density with color intensity</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
+
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Treemap</DCardTitle>
+                        <DCardDescription>Hierarchical data in nested rectangles</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
+
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Radar Chart</DCardTitle>
+                        <DCardDescription>Multivariate data in a circular display</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
+
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Polar Area</DCardTitle>
+                        <DCardDescription>Circular graph with varying segment sizes</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
+        </div>
     </div>
 
     <DSeparator />
 
-    <!-- Best Practices -->
-    <div class="space-y-4">
+    <!-- Financial Charts Section -->
+    <div class="space-y-6">
         <div>
-            <h2 class="text-2xl font-semibold tracking-tight mb-2">Best Practices</h2>
-            <p class="text-muted-foreground mb-4">Guidelines for effective data visualization.</p>
+            <h2 class="text-2xl font-bold tracking-tight mb-2">Financial Charts</h2>
+            <p class="text-muted-foreground">Specialized charts for financial data</p>
         </div>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Candlestick Chart</DCardTitle>
+                        <DCardDescription>Stock price movements with open, high, low, close</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
 
-        <div class="grid gap-6 md:grid-cols-2">
-            <DCard>
-                <DCardHeader>
-                    <DCardTitle>Accessibility</DCardTitle>
-                </DCardHeader>
-                <DCardContent class="space-y-2 text-sm text-muted-foreground">
-                    <p>- Provide descriptive titles and labels</p>
-                    <p>- Use high contrast colors for better visibility</p>
-                    <p>- Include text alternatives for screen readers</p>
-                    <p>- Ensure tooltips are keyboard accessible</p>
-                    <p>- Use patterns in addition to colors when possible</p>
-                </DCardContent>
-            </DCard>
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>OHLC Chart</DCardTitle>
+                        <DCardDescription>Open-high-low-close price visualization</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
 
-            <DCard>
-                <DCardHeader>
-                    <DCardTitle>Performance</DCardTitle>
-                </DCardHeader>
-                <DCardContent class="space-y-2 text-sm text-muted-foreground">
-                    <p>- Limit data points for large datasets (use aggregation)</p>
-                    <p>- Disable animations for charts with frequent updates</p>
-                    <p>- Use canvas rendering for better performance</p>
-                    <p>- Implement lazy loading for off-screen charts</p>
-                    <p>- Consider virtualization for dashboard views</p>
-                </DCardContent>
-            </DCard>
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Range Chart</DCardTitle>
+                        <DCardDescription>Display min-max value ranges over time</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
+        </div>
+    </div>
 
-            <DCard>
-                <DCardHeader>
-                    <DCardTitle>Design</DCardTitle>
-                </DCardHeader>
-                <DCardContent class="space-y-2 text-sm text-muted-foreground">
-                    <p>- Choose the right chart type for your data</p>
-                    <p>- Use consistent colors across related charts</p>
-                    <p>- Keep designs simple and focused</p>
-                    <p>- Provide context with titles and descriptions</p>
-                    <p>- Use legends and labels effectively</p>
-                </DCardContent>
-            </DCard>
+    <DSeparator />
 
-            <DCard>
-                <DCardHeader>
-                    <DCardTitle>Data Handling</DCardTitle>
-                </DCardHeader>
-                <DCardContent class="space-y-2 text-sm text-muted-foreground">
-                    <p>- Validate data before rendering</p>
-                    <p>- Handle missing or null values gracefully</p>
-                    <p>- Format numbers consistently (decimals, currency)</p>
-                    <p>- Use appropriate scales and ranges</p>
-                    <p>- Update charts efficiently when data changes</p>
-                </DCardContent>
-            </DCard>
+    <!-- Specialized Charts Section -->
+    <div class="space-y-6">
+        <div>
+            <h2 class="text-2xl font-bold tracking-tight mb-2">Specialized Charts</h2>
+            <p class="text-muted-foreground">Purpose-specific visualization types</p>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Radial Bar</DCardTitle>
+                        <DCardDescription>Circular progress and comparison charts</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
+
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Funnel Chart</DCardTitle>
+                        <DCardDescription>Visualize stages in a process</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
+
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Timeline Chart</DCardTitle>
+                        <DCardDescription>Display events and milestones chronologically</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
+
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Boxplot</DCardTitle>
+                        <DCardDescription>Statistical distribution visualization</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
+
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Sankey Diagram</DCardTitle>
+                        <DCardDescription>Flow and relationship visualization</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
+
+            <div class="block group">
+                <DCard class="h-full hover:bg-accent transition-colors cursor-pointer">
+                    <DCardHeader>
+                        <DCardTitle>Gauge Chart</DCardTitle>
+                        <DCardDescription>Speedometer-style progress indicator</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent class="text-sm text-muted-foreground">
+                        Coming soon
+                    </DCardContent>
+                </DCard>
+            </div>
         </div>
     </div>
 </div>
-
-@* DChart component not yet implemented - code section commented out
-@code {
-    // All chart data and configuration code removed until DChart component is implemented
-}
-*@

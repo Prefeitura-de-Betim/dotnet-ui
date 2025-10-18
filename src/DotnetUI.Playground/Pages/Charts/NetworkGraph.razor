@@ -1,0 +1,65 @@
+@page "/charts/networkgraph"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Network Graph - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Network Graph (Force-Directed)</h1>
+        <p class="text-muted-foreground">Visualização de redes e conexões entre nós com layout force-directed.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Social Network Graph</DCardTitle>
+                <DCardDescription>Conexões entre usuários em uma rede social</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[500px]">
+                    <ApexChart TItem="NetworkDataPoint" Title="User Connections">
+                        <ApexPointSeries TItem="NetworkDataPoint" Items="networkData" Name="Connections" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.Node)" YAggregate="@(e => e.Sum(x => x.Connections))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Dependency Network</DCardTitle>
+                <DCardDescription>Grafo de dependências entre módulos</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[500px]">
+                    <ApexChart TItem="NetworkDataPoint" Title="Module Dependencies">
+                        <ApexPointSeries TItem="NetworkDataPoint" Items="dependencyData" Name="Dependencies" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.Node)" YAggregate="@(e => e.Sum(x => x.Connections))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class NetworkDataPoint { public string Node { get; set; } = string.Empty; public string Target { get; set; } = string.Empty; public decimal Connections { get; set; } }
+
+    private List<NetworkDataPoint> networkData = new() {
+        new() { Node = "User A", Target = "User B", Connections = 5 },
+        new() { Node = "User A", Target = "User C", Connections = 3 },
+        new() { Node = "User B", Target = "User D", Connections = 8 },
+        new() { Node = "User C", Target = "User E", Connections = 12 },
+        new() { Node = "User D", Target = "User F", Connections = 6 },
+        new() { Node = "User E", Target = "User F", Connections = 9 }
+    };
+
+    private List<NetworkDataPoint> dependencyData = new() {
+        new() { Node = "Core", Target = "UI", Connections = 15 },
+        new() { Node = "Core", Target = "API", Connections = 20 },
+        new() { Node = "UI", Target = "Components", Connections = 35 },
+        new() { Node = "API", Target = "Database", Connections = 25 },
+        new() { Node = "Components", Target = "Utils", Connections = 18 }
+    };
+}

@@ -1,0 +1,84 @@
+@page "/charts/anomalydetection"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Anomaly Detection - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Anomaly Detection Plot</h1>
+        <p class="text-muted-foreground">Detecção e visualização de anomalias em séries temporais.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Time Series Anomaly Detection</DCardTitle>
+                <DCardDescription>Valores normais vs anomalias detectadas</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="AnomalyDataPoint" Title="Anomaly Detection Results" Options="anomalyOptions">
+                        <ApexPointSeries TItem="AnomalyDataPoint" Items="normalData" Name="Normal" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Time)" YAggregate="@(e => e.Average(x => x.Value))" />
+                        <ApexPointSeries TItem="AnomalyDataPoint" Items="anomalyPoints" Name="Anomalies" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.Time)" YAggregate="@(e => e.Average(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Anomaly Score Timeline</DCardTitle>
+                <DCardDescription>Score de anomalia ao longo do tempo</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[350px]">
+                    <ApexChart TItem="AnomalyDataPoint" Title="Anomaly Scores" Options="scoreOptions">
+                        <ApexPointSeries TItem="AnomalyDataPoint" Items="anomalyScores" Name="Anomaly Score" SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Time)" YAggregate="@(e => e.Average(x => x.Value))" />
+                        <ApexPointSeries TItem="AnomalyDataPoint" Items="threshold" Name="Threshold" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Time)" YAggregate="@(e => e.Average(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class AnomalyDataPoint { public string Time { get; set; } = string.Empty; public decimal Value { get; set; } }
+
+    private List<AnomalyDataPoint> normalData = new() {
+        new() { Time = "T1", Value = 100m }, new() { Time = "T2", Value = 105m }, new() { Time = "T3", Value = 102m },
+        new() { Time = "T4", Value = 108m }, new() { Time = "T5", Value = 110m }, new() { Time = "T6", Value = 107m },
+        new() { Time = "T7", Value = 112m }, new() { Time = "T8", Value = 115m }, new() { Time = "T9", Value = 113m },
+        new() { Time = "T10", Value = 118m }
+    };
+
+    private List<AnomalyDataPoint> anomalyPoints = new() {
+        new() { Time = "T3", Value = 150m }, new() { Time = "T7", Value = 75m }
+    };
+
+    private List<AnomalyDataPoint> anomalyScores = new() {
+        new() { Time = "T1", Value = 0.2m }, new() { Time = "T2", Value = 0.3m }, new() { Time = "T3", Value = 0.95m },
+        new() { Time = "T4", Value = 0.25m }, new() { Time = "T5", Value = 0.3m }, new() { Time = "T6", Value = 0.35m },
+        new() { Time = "T7", Value = 0.92m }, new() { Time = "T8", Value = 0.28m }, new() { Time = "T9", Value = 0.32m },
+        new() { Time = "T10", Value = 0.3m }
+    };
+
+    private List<AnomalyDataPoint> threshold = new() {
+        new() { Time = "T1", Value = 0.8m }, new() { Time = "T10", Value = 0.8m }
+    };
+
+    private ApexChartOptions<AnomalyDataPoint> anomalyOptions = new()
+    {
+        Stroke = new Stroke { Curve = Curve.Smooth }
+    };
+
+    private ApexChartOptions<AnomalyDataPoint> scoreOptions = new()
+    {
+        Fill = new Fill { Type = new List<FillType> { FillType.Gradient }, Opacity = 0.4 }
+    };
+}

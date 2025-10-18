@@ -20,7 +20,7 @@
             </p>
             <div class="flex items-center justify-start">
                 <DMenubar>
-                    <DMenubarMenu @bind-Open="@fileOpen">
+                    <DMenubarMenu Open="@fileOpen" OpenChanged="@(v => OnFileMenuOpenChanged(v))">
                         <DMenubarTrigger>File</DMenubarTrigger>
                         <DMenubarContent>
                             <DMenubarItem OnClick="@(() => HandleAction("New File"))">
@@ -63,7 +63,7 @@
                         </DMenubarContent>
                     </DMenubarMenu>
 
-                    <DMenubarMenu @bind-Open="@editOpen">
+                    <DMenubarMenu Open="@editOpen" OpenChanged="@(v => OnEditMenuOpenChanged(v))">
                         <DMenubarTrigger>Edit</DMenubarTrigger>
                         <DMenubarContent>
                             <DMenubarItem OnClick="@(() => HandleAction("Undo"))">
@@ -106,7 +106,7 @@
                         </DMenubarContent>
                     </DMenubarMenu>
 
-                    <DMenubarMenu @bind-Open="@viewOpen">
+                    <DMenubarMenu Open="@viewOpen" OpenChanged="@(v => OnViewMenuOpenChanged(v))">
                         <DMenubarTrigger>View</DMenubarTrigger>
                         <DMenubarContent>
                             <DMenubarItem OnClick="@(() => ToggleCommandPalette())">
@@ -763,5 +763,35 @@
     {
         zenMode = !zenMode;
         StateHasChanged();
+    }
+
+    private void OnFileMenuOpenChanged(bool isOpen)
+    {
+        fileOpen = isOpen;
+        if (isOpen)
+        {
+            editOpen = false;
+            viewOpen = false;
+        }
+    }
+
+    private void OnEditMenuOpenChanged(bool isOpen)
+    {
+        editOpen = isOpen;
+        if (isOpen)
+        {
+            fileOpen = false;
+            viewOpen = false;
+        }
+    }
+
+    private void OnViewMenuOpenChanged(bool isOpen)
+    {
+        viewOpen = isOpen;
+        if (isOpen)
+        {
+            fileOpen = false;
+            editOpen = false;
+        }
     }
 }

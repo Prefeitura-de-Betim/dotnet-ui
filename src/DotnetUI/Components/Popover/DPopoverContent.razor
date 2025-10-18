@@ -3,7 +3,8 @@
 
 @if (Popover?.Open == true)
 {
-    <div @attributes="AdditionalAttributes"
+    <div @ref="ContentElement"
+         @attributes="AdditionalAttributes"
          class="@ComputedClass">
         @ChildContent
     </div>

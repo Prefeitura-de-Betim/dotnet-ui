@@ -1,0 +1,76 @@
+@page "/charts/liftchart"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Lift Chart - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Lift Chart</h1>
+        <p class="text-muted-foreground">Curva de lift para avaliar efetividade de modelos preditivos.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Cumulative Lift Chart</DCardTitle>
+                <DCardDescription>Lift acumulado vs percentil da população</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="LiftDataPoint" Title="Cumulative Lift Curve" Options="liftOptions">
+                        <ApexPointSeries TItem="LiftDataPoint" Items="liftCurveData" Name="Lift" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Percentile)" YAggregate="@(e => e.Average(x => x.Lift))" />
+                        <ApexPointSeries TItem="LiftDataPoint" Items="baselineLift" Name="Baseline" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Percentile)" YAggregate="@(e => e.Average(x => x.Lift))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Incremental Lift</DCardTitle>
+                <DCardDescription>Lift incremental por decil</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="LiftDataPoint" Title="Incremental Lift by Decile">
+                        <ApexPointSeries TItem="LiftDataPoint" Items="incrementalLiftData" Name="Incremental Lift" SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Percentile)" YAggregate="@(e => e.Average(x => x.Lift))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class LiftDataPoint { public string Percentile { get; set; } = string.Empty; public decimal Lift { get; set; } }
+
+    private List<LiftDataPoint> liftCurveData = new() {
+        new() { Percentile = "10%", Lift = 3.5m }, new() { Percentile = "20%", Lift = 2.8m },
+        new() { Percentile = "30%", Lift = 2.3m }, new() { Percentile = "40%", Lift = 2.0m },
+        new() { Percentile = "50%", Lift = 1.7m }, new() { Percentile = "60%", Lift = 1.5m },
+        new() { Percentile = "70%", Lift = 1.3m }, new() { Percentile = "80%", Lift = 1.2m },
+        new() { Percentile = "90%", Lift = 1.1m }, new() { Percentile = "100%", Lift = 1.0m }
+    };
+
+    private List<LiftDataPoint> baselineLift = new() {
+        new() { Percentile = "10%", Lift = 1.0m }, new() { Percentile = "100%", Lift = 1.0m }
+    };
+
+    private List<LiftDataPoint> incrementalLiftData = new() {
+        new() { Percentile = "D1", Lift = 3.5m }, new() { Percentile = "D2", Lift = 2.8m },
+        new() { Percentile = "D3", Lift = 2.3m }, new() { Percentile = "D4", Lift = 2.0m },
+        new() { Percentile = "D5", Lift = 1.7m }, new() { Percentile = "D6", Lift = 1.5m },
+        new() { Percentile = "D7", Lift = 1.3m }, new() { Percentile = "D8", Lift = 1.2m },
+        new() { Percentile = "D9", Lift = 1.1m }, new() { Percentile = "D10", Lift = 0.8m }
+    };
+
+    private ApexChartOptions<LiftDataPoint> liftOptions = new()
+    {
+        Xaxis = new XAxis { Title = new AxisTitle { Text = "Population Percentile" } },
+        Yaxis = new List<YAxis> { new YAxis { Title = new AxisTitle { Text = "Lift" } } }
+    };
+}

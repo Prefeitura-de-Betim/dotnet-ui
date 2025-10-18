@@ -1,0 +1,109 @@
+@page "/charts/grouped-bar"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Grouped Bar Chart - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Grouped Bar Chart</h1>
+        <p class="text-muted-foreground">
+            Gráfico de barras agrupadas para comparação lado a lado.
+        </p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Grouped Bar Chart</DCardTitle>
+                <DCardDescription>Barras agrupadas para comparação direta</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="MultiSeriesData" Title="Sales vs Revenue Comparison">
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="groupedData"
+                                         Name="Sales"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q1))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="groupedData"
+                                         Name="Revenue"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q2))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="groupedData"
+                                         Name="Profit"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q3))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Horizontal Grouped Bars</DCardTitle>
+                <DCardDescription>Barras agrupadas horizontais</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="MultiSeriesData" Title="Regional Performance" Options="horizontalOptions">
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="horizontalData"
+                                         Name="2022"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q1))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="horizontalData"
+                                         Name="2023"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q2))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class MultiSeriesData
+    {
+        public string Category { get; set; } = string.Empty;
+        public decimal Q1 { get; set; }
+        public decimal Q2 { get; set; }
+        public decimal Q3 { get; set; }
+    }
+
+    private List<MultiSeriesData> groupedData = new()
+    {
+        new() { Category = "Q1", Q1 = 44, Q2 = 76, Q3 = 35 },
+        new() { Category = "Q2", Q1 = 53, Q2 = 82, Q3 = 40 },
+        new() { Category = "Q3", Q1 = 57, Q2 = 90, Q3 = 45 },
+        new() { Category = "Q4", Q1 = 63, Q2 = 98, Q3 = 52 }
+    };
+
+    private List<MultiSeriesData> horizontalData = new()
+    {
+        new() { Category = "North", Q1 = 44, Q2 = 55 },
+        new() { Category = "South", Q1 = 53, Q2 = 61 },
+        new() { Category = "East", Q1 = 57, Q2 = 68 },
+        new() { Category = "West", Q1 = 63, Q2 = 75 }
+    };
+
+    private ApexChartOptions<MultiSeriesData> horizontalOptions = new()
+    {
+        PlotOptions = new PlotOptions
+        {
+            Bar = new PlotOptionsBar
+            {
+                Horizontal = true
+            }
+        }
+    };
+}

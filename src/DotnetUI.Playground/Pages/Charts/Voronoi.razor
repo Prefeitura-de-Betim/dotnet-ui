@@ -1,0 +1,65 @@
+@page "/charts/voronoi"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Voronoi Diagram - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Voronoi Diagram</h1>
+        <p class="text-muted-foreground">Diagrama de Voronoi para particionamento espacial baseado em pontos.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Store Territories Voronoi</DCardTitle>
+                <DCardDescription>Áreas de influência de lojas por proximidade</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="VoronoiDataPoint" Title="Store Territory Coverage">
+                        <ApexPointSeries TItem="VoronoiDataPoint" Items="storeData" Name="Coverage Area" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.X)" YAggregate="@(e => e.Average(x => x.Y))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Service Coverage Voronoi</DCardTitle>
+                <DCardDescription>Cobertura de serviço baseada em localização</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="VoronoiDataPoint" Title="Service Area Distribution">
+                        <ApexPointSeries TItem="VoronoiDataPoint" Items="serviceData" Name="Service Points" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.X)" YAggregate="@(e => e.Average(x => x.Y))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class VoronoiDataPoint { public string X { get; set; } = string.Empty; public decimal Y { get; set; } public string Label { get; set; } = string.Empty; }
+
+    private List<VoronoiDataPoint> storeData = new() {
+        new() { X = "10", Y = 15, Label = "Store A" },
+        new() { X = "25", Y = 35, Label = "Store B" },
+        new() { X = "45", Y = 20, Label = "Store C" },
+        new() { X = "60", Y = 50, Label = "Store D" },
+        new() { X = "80", Y = 30, Label = "Store E" }
+    };
+
+    private List<VoronoiDataPoint> serviceData = new() {
+        new() { X = "15", Y = 25, Label = "Point 1" },
+        new() { X = "30", Y = 45, Label = "Point 2" },
+        new() { X = "50", Y = 15, Label = "Point 3" },
+        new() { X = "65", Y = 55, Label = "Point 4" },
+        new() { X = "75", Y = 35, Label = "Point 5" },
+        new() { X = "40", Y = 60, Label = "Point 6" }
+    };
+}

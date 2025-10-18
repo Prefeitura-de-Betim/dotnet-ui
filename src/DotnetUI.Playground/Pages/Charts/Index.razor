@@ -1,0 +1,328 @@
+@page "/charts"
+@using DotnetUI.Components
+
+<PageTitle>Charts - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Charts Gallery</h1>
+        <p class="text-muted-foreground">
+            Coleção completa de 80+ tipos de gráficos para visualização de dados, análise estatística e machine learning.
+        </p>
+    </div>
+
+    <!-- Gráficos Comuns (1-10) -->
+    <div class="space-y-4">
+        <h2 class="text-2xl font-bold">📊 Gráficos Comuns (1-10)</h2>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/bar"))">
+                <DCardHeader><DCardTitle>Bar Chart</DCardTitle><DCardDescription>Gráfico de barras horizontal</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/line"))">
+                <DCardHeader><DCardTitle>Line Chart</DCardTitle><DCardDescription>Gráfico de linhas</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/pie"))">
+                <DCardHeader><DCardTitle>Pie Chart</DCardTitle><DCardDescription>Gráfico de pizza</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/area"))">
+                <DCardHeader><DCardTitle>Area Chart</DCardTitle><DCardDescription>Gráfico de área</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/column"))">
+                <DCardHeader><DCardTitle>Column Chart</DCardTitle><DCardDescription>Barras verticais</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/scatter"))">
+                <DCardHeader><DCardTitle>Scatter Plot</DCardTitle><DCardDescription>Gráfico de dispersão</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/histogram"))">
+                <DCardHeader><DCardTitle>Histogram</DCardTitle><DCardDescription>Histograma</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/donut"))">
+                <DCardHeader><DCardTitle>Donut Chart</DCardTitle><DCardDescription>Pizza com buraco central</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/stacked-bar"))">
+                <DCardHeader><DCardTitle>Stacked Bar</DCardTitle><DCardDescription>Barras empilhadas</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/grouped-bar"))">
+                <DCardHeader><DCardTitle>Grouped Bar</DCardTitle><DCardDescription>Barras agrupadas</DCardDescription></DCardHeader>
+            </DCard>
+        </div>
+    </div>
+
+    <!-- Gráficos Intermediários (11-20) -->
+    <div class="space-y-4">
+        <h2 class="text-2xl font-bold">📈 Gráficos Intermediários (11-20)</h2>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/radar"))">
+                <DCardHeader><DCardTitle>Radar Chart</DCardTitle><DCardDescription>Gráfico de radar</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/bubble"))">
+                <DCardHeader><DCardTitle>Bubble Chart</DCardTitle><DCardDescription>Gráfico de bolhas</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/heatmap"))">
+                <DCardHeader><DCardTitle>Heatmap</DCardTitle><DCardDescription>Mapa de calor</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/treemap"))">
+                <DCardHeader><DCardTitle>TreeMap</DCardTitle><DCardDescription>Mapa de árvore</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/boxplot"))">
+                <DCardHeader><DCardTitle>Box Plot</DCardTitle><DCardDescription>Diagrama de caixa</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/violinplot"))">
+                <DCardHeader><DCardTitle>Violin Plot</DCardTitle><DCardDescription>Gráfico de violino</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/candlestick"))">
+                <DCardHeader><DCardTitle>Candlestick</DCardTitle><DCardDescription>Gráfico de velas</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/waterfall"))">
+                <DCardHeader><DCardTitle>Waterfall</DCardTitle><DCardDescription>Gráfico em cascata</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/funnel"))">
+                <DCardHeader><DCardTitle>Funnel</DCardTitle><DCardDescription>Gráfico de funil</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/gauge"))">
+                <DCardHeader><DCardTitle>Gauge</DCardTitle><DCardDescription>Medidor</DCardDescription></DCardHeader>
+            </DCard>
+        </div>
+    </div>
+
+    <!-- Gráficos Avançados (21-30) -->
+    <div class="space-y-4">
+        <h2 class="text-2xl font-bold">🚀 Gráficos Avançados (21-30)</h2>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/radialbar"))">
+                <DCardHeader><DCardTitle>Radial Bar</DCardTitle><DCardDescription>Barra radial</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/polararea"))">
+                <DCardHeader><DCardTitle>Polar Area</DCardTitle><DCardDescription>Área polar</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/timeline"))">
+                <DCardHeader><DCardTitle>Timeline</DCardTitle><DCardDescription>Linha do tempo</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/gantt"))">
+                <DCardHeader><DCardTitle>Gantt</DCardTitle><DCardDescription>Gráfico de Gantt</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/sankey"))">
+                <DCardHeader><DCardTitle>Sankey</DCardTitle><DCardDescription>Diagrama Sankey</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/chord"))">
+                <DCardHeader><DCardTitle>Chord</DCardTitle><DCardDescription>Diagrama de cordas</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/sunburst"))">
+                <DCardHeader><DCardTitle>Sunburst</DCardTitle><DCardDescription>Diagrama solar</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/parallelcoordinates"))">
+                <DCardHeader><DCardTitle>Parallel Coordinates</DCardTitle><DCardDescription>Coordenadas paralelas</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/streamgraph"))">
+                <DCardHeader><DCardTitle>Stream Graph</DCardTitle><DCardDescription>Gráfico de fluxo</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/bullet"))">
+                <DCardHeader><DCardTitle>Bullet</DCardTitle><DCardDescription>Gráfico bullet</DCardDescription></DCardHeader>
+            </DCard>
+        </div>
+    </div>
+
+    <!-- Gráficos Raros (31-40) -->
+    <div class="space-y-4">
+        <h2 class="text-2xl font-bold">💎 Gráficos Raros (31-40)</h2>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/networkgraph"))">
+                <DCardHeader><DCardTitle>Network Graph</DCardTitle><DCardDescription>Grafo de rede</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/sankeyenergyflow"))">
+                <DCardHeader><DCardTitle>Sankey Energy Flow</DCardTitle><DCardDescription>Fluxo de energia</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/hexbin"))">
+                <DCardHeader><DCardTitle>Hexbin</DCardTitle><DCardDescription>Hexágonos</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/contourplot"))">
+                <DCardHeader><DCardTitle>Contour Plot</DCardTitle><DCardDescription>Curvas de nível</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/densityplot"))">
+                <DCardHeader><DCardTitle>Density Plot</DCardTitle><DCardDescription>Densidade 2D</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/calendarheatmap"))">
+                <DCardHeader><DCardTitle>Calendar Heatmap</DCardTitle><DCardDescription>Calendário térmico</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/matrixplot"))">
+                <DCardHeader><DCardTitle>Matrix Plot</DCardTitle><DCardDescription>Gráfico de matriz</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/voronoi"))">
+                <DCardHeader><DCardTitle>Voronoi</DCardTitle><DCardDescription>Diagrama de Voronoi</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/geomap"))">
+                <DCardHeader><DCardTitle>GeoMap</DCardTitle><DCardDescription>Mapa geográfico</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/surface3d"))">
+                <DCardHeader><DCardTitle>3D Surface</DCardTitle><DCardDescription>Superfície 3D</DCardDescription></DCardHeader>
+            </DCard>
+        </div>
+    </div>
+
+    <!-- Gráficos Estatísticos (1-10) -->
+    <div class="space-y-4">
+        <h2 class="text-2xl font-bold">📉 Gráficos Estatísticos (1-10)</h2>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/ecdf"))">
+                <DCardHeader><DCardTitle>ECDF Plot</DCardTitle><DCardDescription>Distribuição cumulativa</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/qqplot"))">
+                <DCardHeader><DCardTitle>QQ Plot</DCardTitle><DCardDescription>Quantil-quantil</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/ppplot"))">
+                <DCardHeader><DCardTitle>PP Plot</DCardTitle><DCardDescription>Probabilidade-probabilidade</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/lagplot"))">
+                <DCardHeader><DCardTitle>Lag Plot</DCardTitle><DCardDescription>Autocorrelação visual</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/acfplot"))">
+                <DCardHeader><DCardTitle>ACF Plot</DCardTitle><DCardDescription>Autocorrelação</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/pacfplot"))">
+                <DCardHeader><DCardTitle>PACF Plot</DCardTitle><DCardDescription>Autocorrelação parcial</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/residualplot"))">
+                <DCardHeader><DCardTitle>Residual Plot</DCardTitle><DCardDescription>Análise de resíduos</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/errorbarchart"))">
+                <DCardHeader><DCardTitle>Error Bar Chart</DCardTitle><DCardDescription>Barras com erro</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/confidenceinterval"))">
+                <DCardHeader><DCardTitle>Confidence Interval</DCardTitle><DCardDescription>Intervalo de confiança</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/densityridge"))">
+                <DCardHeader><DCardTitle>Density Ridge</DCardTitle><DCardDescription>Ridgeline plot</DCardDescription></DCardHeader>
+            </DCard>
+        </div>
+    </div>
+
+    <!-- Gráficos ML (11-20) -->
+    <div class="space-y-4">
+        <h2 class="text-2xl font-bold">🤖 Gráficos Machine Learning (11-20)</h2>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/roccurve"))">
+                <DCardHeader><DCardTitle>ROC Curve</DCardTitle><DCardDescription>Curva ROC</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/precisionrecall"))">
+                <DCardHeader><DCardTitle>Precision-Recall</DCardTitle><DCardDescription>Precisão vs Recall</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/liftchart"))">
+                <DCardHeader><DCardTitle>Lift Chart</DCardTitle><DCardDescription>Curva de ganho</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/gainchart"))">
+                <DCardHeader><DCardTitle>Gain Chart</DCardTitle><DCardDescription>Curva de ganho acumulado</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/confusionmatrixchart"))">
+                <DCardHeader><DCardTitle>Confusion Matrix</DCardTitle><DCardDescription>Matriz de confusão</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/featureimportance"))">
+                <DCardHeader><DCardTitle>Feature Importance</DCardTitle><DCardDescription>Importância de features</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/shapsummary"))">
+                <DCardHeader><DCardTitle>SHAP Summary</DCardTitle><DCardDescription>SHAP values</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/pdplot"))">
+                <DCardHeader><DCardTitle>PDP Plot</DCardTitle><DCardDescription>Partial Dependence</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/iceplot"))">
+                <DCardHeader><DCardTitle>ICE Plot</DCardTitle><DCardDescription>Individual Conditional</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/decisionboundary"))">
+                <DCardHeader><DCardTitle>Decision Boundary</DCardTitle><DCardDescription>Fronteira de decisão</DCardDescription></DCardHeader>
+            </DCard>
+        </div>
+    </div>
+
+    <!-- Séries Temporais (21-30) -->
+    <div class="space-y-4">
+        <h2 class="text-2xl font-bold">⏰ Séries Temporais (21-30)</h2>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/seasonaldecomposition"))">
+                <DCardHeader><DCardTitle>Seasonal Decomposition</DCardTitle><DCardDescription>Decomposição sazonal</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/rollingstats"))">
+                <DCardHeader><DCardTitle>Rolling Stats</DCardTitle><DCardDescription>Estatísticas móveis</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/forecastvsactual"))">
+                <DCardHeader><DCardTitle>Forecast vs Actual</DCardTitle><DCardDescription>Previsão vs Real</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/lagheatmap"))">
+                <DCardHeader><DCardTitle>Lag Heatmap</DCardTitle><DCardDescription>Mapa de defasagens</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/spectrogram"))">
+                <DCardHeader><DCardTitle>Spectrogram</DCardTitle><DCardDescription>Espectrograma</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/anomalydetection"))">
+                <DCardHeader><DCardTitle>Anomaly Detection</DCardTitle><DCardDescription>Detecção de anomalias</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/cumulativereturn"))">
+                <DCardHeader><DCardTitle>Cumulative Return</DCardTitle><DCardDescription>Retorno acumulado</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/volatilitysmile"))">
+                <DCardHeader><DCardTitle>Volatility Smile</DCardTitle><DCardDescription>Sorriso de volatilidade</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/candlevolume"))">
+                <DCardHeader><DCardTitle>Candle Volume</DCardTitle><DCardDescription>Velas com volume</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/timeseriesclustering"))">
+                <DCardHeader><DCardTitle>Time Series Clustering</DCardTitle><DCardDescription>Clustering temporal</DCardDescription></DCardHeader>
+            </DCard>
+        </div>
+    </div>
+
+    <!-- Multivariados (31-40) -->
+    <div class="space-y-4">
+        <h2 class="text-2xl font-bold">🌐 Multivariados (31-40)</h2>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/correlationheatmap"))">
+                <DCardHeader><DCardTitle>Correlation Heatmap</DCardTitle><DCardDescription>Mapa de correlação</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/pairplot"))">
+                <DCardHeader><DCardTitle>Pair Plot</DCardTitle><DCardDescription>Scatter matrix</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/biplot"))">
+                <DCardHeader><DCardTitle>Biplot</DCardTitle><DCardDescription>PCA biplot</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/tsneplot"))">
+                <DCardHeader><DCardTitle>T-SNE Plot</DCardTitle><DCardDescription>Redução t-SNE</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/umapplot"))">
+                <DCardHeader><DCardTitle>UMAP Plot</DCardTitle><DCardDescription>UMAP embedding</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/dendrogram"))">
+                <DCardHeader><DCardTitle>Dendrogram</DCardTitle><DCardDescription>Dendrograma</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/silhouetteplot"))">
+                <DCardHeader><DCardTitle>Silhouette Plot</DCardTitle><DCardDescription>Análise de silhueta</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/elbowplot"))">
+                <DCardHeader><DCardTitle>Elbow Plot</DCardTitle><DCardDescription>Método do cotovelo</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/correlationcircle"))">
+                <DCardHeader><DCardTitle>Correlation Circle</DCardTitle><DCardDescription>Círculo de correlação</DCardDescription></DCardHeader>
+            </DCard>
+            <DCard Class="hover:border-primary transition-colors cursor-pointer" @onclick="@(() => NavigateTo("/charts/manifoldlearning"))">
+                <DCardHeader><DCardTitle>Manifold Learning</DCardTitle><DCardDescription>Aprendizado de variedades</DCardDescription></DCardHeader>
+            </DCard>
+        </div>
+    </div>
+
+    <DSeparator />
+
+    <DAlert Class="mt-8">
+        <DAlertTitle>Integração com ApexCharts</DAlertTitle>
+        <DAlertDescription>
+            Todos os 80 gráficos utilizam Blazor-ApexCharts v6.0.2 para renderização interativa.
+            Gráficos especializados de ML e estatística são implementados usando primitivas do ApexCharts.
+        </DAlertDescription>
+    </DAlert>
+</div>
+
+@code {
+    [Inject] private NavigationManager? Navigation { get; set; }
+
+    private void NavigateTo(string url)
+    {
+        Navigation?.NavigateTo(url);
+    }
+}

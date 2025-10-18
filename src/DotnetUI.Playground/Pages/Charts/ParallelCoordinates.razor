@@ -1,0 +1,78 @@
+@page "/charts/parallelcoordinates"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Parallel Coordinates - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Parallel Coordinates Plot</h1>
+        <p class="text-muted-foreground">Visualização de dados multidimensionais em eixos paralelos.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Multi-Dimensional Analysis</DCardTitle>
+                <DCardDescription>Análise de múltiplas variáveis em paralelo</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="MultiDimDataPoint" Title="Product Attributes Comparison">
+                        <ApexPointSeries TItem="MultiDimDataPoint" Items="multiDimData" Name="Price" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Product)" YAggregate="@(e => e.Average(x => x.Price))" />
+                        <ApexPointSeries TItem="MultiDimDataPoint" Items="multiDimData" Name="Quality" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Product)" YAggregate="@(e => e.Average(x => x.Quality))" />
+                        <ApexPointSeries TItem="MultiDimDataPoint" Items="multiDimData" Name="Performance" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Product)" YAggregate="@(e => e.Average(x => x.Performance))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Employee Performance Metrics</DCardTitle>
+                <DCardDescription>Múltiplas dimensões de avaliação</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="PerformanceDataPoint" Title="Performance Evaluation">
+                        <ApexPointSeries TItem="PerformanceDataPoint" Items="performanceData" Name="Technical" SeriesType="SeriesType.Radar"
+                                         XValue="@(e => e.Employee)" YAggregate="@(e => e.Average(x => x.Technical))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class MultiDimDataPoint {
+        public string Product { get; set; } = string.Empty;
+        public decimal Price { get; set; }
+        public decimal Quality { get; set; }
+        public decimal Performance { get; set; }
+    }
+
+    public class PerformanceDataPoint {
+        public string Employee { get; set; } = string.Empty;
+        public decimal Technical { get; set; }
+        public decimal Communication { get; set; }
+        public decimal Leadership { get; set; }
+    }
+
+    private List<MultiDimDataPoint> multiDimData = new() {
+        new() { Product = "A", Price = 75, Quality = 85, Performance = 80 },
+        new() { Product = "B", Price = 60, Quality = 70, Performance = 90 },
+        new() { Product = "C", Price = 90, Quality = 95, Performance = 75 },
+        new() { Product = "D", Price = 50, Quality = 60, Performance = 85 }
+    };
+
+    private List<PerformanceDataPoint> performanceData = new() {
+        new() { Employee = "Alice", Technical = 88, Communication = 92, Leadership = 78 },
+        new() { Employee = "Bob", Technical = 75, Communication = 80, Leadership = 85 },
+        new() { Employee = "Carol", Technical = 92, Communication = 88, Leadership = 90 },
+        new() { Employee = "Dave", Technical = 80, Communication = 75, Leadership = 72 }
+    };
+}

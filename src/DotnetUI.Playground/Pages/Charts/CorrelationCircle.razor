@@ -1,0 +1,71 @@
+@page "/charts/correlationcircle"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Correlation Circle - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Correlation Circle (PCA)</h1>
+        <p class="text-muted-foreground">Círculo de correlação para interpretar componentes principais.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>PCA Correlation Circle</DCardTitle>
+                <DCardDescription>Contribuição de variáveis nos componentes principais</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[550px]">
+                    <ApexChart TItem="CorrCircleDataPoint" Title="Variable Correlations with PCs" Options="corrCircleOptions">
+                        <ApexPointSeries TItem="CorrCircleDataPoint" Items="variableLoadings" Name="Variables" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.PC1)" YAggregate="@(e => e.Average(x => x.PC2))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Variable Contributions</DCardTitle>
+                <DCardDescription>Contribuição percentual de cada variável</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="ContributionDataPoint" Title="Variable Contributions to PC1">
+                        <ApexPointSeries TItem="ContributionDataPoint" Items="pc1Contributions" Name="Contribution %" SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Variable)" YAggregate="@(e => e.Sum(x => x.Contribution))" OrderByDescending="e => e.Y" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class CorrCircleDataPoint { public string PC1 { get; set; } = string.Empty; public decimal PC2 { get; set; } public string Variable { get; set; } = string.Empty; }
+    public class ContributionDataPoint { public string Variable { get; set; } = string.Empty; public decimal Contribution { get; set; } }
+
+    private List<CorrCircleDataPoint> variableLoadings = new() {
+        new() { PC1 = "0.85", PC2 = 0.35m, Variable = "Age" },
+        new() { PC1 = "0.75", PC2 = -0.45m, Variable = "Income" },
+        new() { PC1 = "-0.60", PC2 = 0.70m, Variable = "Education" },
+        new() { PC1 = "0.90", PC2 = 0.25m, Variable = "Experience" },
+        new() { PC1 = "-0.35", PC2 = -0.80m, Variable = "Location" }
+    };
+
+    private List<ContributionDataPoint> pc1Contributions = new() {
+        new() { Variable = "Experience", Contribution = 28m },
+        new() { Variable = "Age", Contribution = 25m },
+        new() { Variable = "Income", Contribution = 22m },
+        new() { Variable = "Education", Contribution = 15m },
+        new() { Variable = "Location", Contribution = 10m }
+    };
+
+    private ApexChartOptions<CorrCircleDataPoint> corrCircleOptions = new()
+    {
+        Xaxis = new XAxis { Min = -1, Max = 1, Title = new AxisTitle { Text = "PC1 Loading" } },
+        Yaxis = new List<YAxis> { new YAxis { Min = -1, Max = 1, Title = new AxisTitle { Text = "PC2 Loading" } } }
+    };
+}

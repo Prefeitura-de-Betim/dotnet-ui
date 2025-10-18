@@ -1,0 +1,78 @@
+@page "/charts/decisionboundary"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Decision Boundary Plot - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Decision Boundary Plot</h1>
+        <p class="text-muted-foreground">Visualização da fronteira de decisão de classificadores.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Linear SVM Decision Boundary</DCardTitle>
+                <DCardDescription>Separação linear entre classes</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="DecisionBoundaryDataPoint" Title="Linear Classifier Boundary">
+                        <ApexPointSeries TItem="DecisionBoundaryDataPoint" Items="class0Data" Name="Class 0" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.X1)" YAggregate="@(e => e.Average(x => x.X2))" />
+                        <ApexPointSeries TItem="DecisionBoundaryDataPoint" Items="class1Data" Name="Class 1" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.X1)" YAggregate="@(e => e.Average(x => x.X2))" />
+                        <ApexPointSeries TItem="DecisionBoundaryDataPoint" Items="decisionBoundary" Name="Decision Boundary" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.X1)" YAggregate="@(e => e.Average(x => x.X2))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Non-Linear Decision Boundary</DCardTitle>
+                <DCardDescription>Classificador com fronteira não-linear (RBF kernel)</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="DecisionBoundaryDataPoint" Title="Non-Linear Classifier">
+                        <ApexPointSeries TItem="DecisionBoundaryDataPoint" Items="nonLinearClass0" Name="Class A" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.X1)" YAggregate="@(e => e.Average(x => x.X2))" />
+                        <ApexPointSeries TItem="DecisionBoundaryDataPoint" Items="nonLinearClass1" Name="Class B" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.X1)" YAggregate="@(e => e.Average(x => x.X2))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class DecisionBoundaryDataPoint { public string X1 { get; set; } = string.Empty; public decimal X2 { get; set; } }
+
+    private List<DecisionBoundaryDataPoint> class0Data = new() {
+        new() { X1 = "1", X2 = 2m }, new() { X1 = "1.5", X2 = 2.5m }, new() { X1 = "2", X2 = 3m },
+        new() { X1 = "2.5", X2 = 3.5m }, new() { X1 = "3", X2 = 4m }, new() { X1 = "3.5", X2 = 4.5m }
+    };
+
+    private List<DecisionBoundaryDataPoint> class1Data = new() {
+        new() { X1 = "4", X2 = 5m }, new() { X1 = "4.5", X2 = 5.5m }, new() { X1 = "5", X2 = 6m },
+        new() { X1 = "5.5", X2 = 6.5m }, new() { X1 = "6", X2 = 7m }, new() { X1 = "6.5", X2 = 7.5m }
+    };
+
+    private List<DecisionBoundaryDataPoint> decisionBoundary = new() {
+        new() { X1 = "0", X2 = 3.5m }, new() { X1 = "7", X2 = 6m }
+    };
+
+    private List<DecisionBoundaryDataPoint> nonLinearClass0 = new() {
+        new() { X1 = "2", X2 = 2m }, new() { X1 = "2.5", X2 = 3m }, new() { X1 = "3", X2 = 2.5m },
+        new() { X1 = "3.5", X2 = 3.5m }, new() { X1 = "4", X2 = 3m }
+    };
+
+    private List<DecisionBoundaryDataPoint> nonLinearClass1 = new() {
+        new() { X1 = "1", X2 = 5m }, new() { X1 = "2", X2 = 6m }, new() { X1 = "5", X2 = 2m },
+        new() { X1 = "6", X2 = 5m }, new() { X1 = "5.5", X2 = 6.5m }
+    };
+}

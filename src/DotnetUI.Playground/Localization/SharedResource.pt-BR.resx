@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Menu de Navegação -->
+  <data name="Menu.GettingStarted" xml:space="preserve">
+    <value>Começando</value>
+  </data>
+  <data name="Menu.Introduction" xml:space="preserve">
+    <value>Introdução</value>
+  </data>
+  <data name="Menu.Components" xml:space="preserve">
+    <value>Componentes</value>
+  </data>
+  <data name="Menu.Blocks" xml:space="preserve">
+    <value>Blocos</value>
+  </data>
+  <data name="Menu.Overview" xml:space="preserve">
+    <value>Visão Geral</value>
+  </data>
+
+  <!-- Categorias de Componentes -->
+  <data name="Category.LayoutStructure" xml:space="preserve">
+    <value>Layout e Estrutura</value>
+  </data>
+  <data name="Category.Navigation" xml:space="preserve">
+    <value>Navegação</value>
+  </data>
+  <data name="Category.FormsInputs" xml:space="preserve">
+    <value>Formulários e Entradas</value>
+  </data>
+  <data name="Category.FeedbackOverlays" xml:space="preserve">
+    <value>Feedback e Sobreposições</value>
+  </data>
+  <data name="Category.DataDisplay" xml:space="preserve">
+    <value>Exibição de Dados</value>
+  </data>
+  <data name="Category.Actions" xml:space="preserve">
+    <value>Ações</value>
+  </data>
+  <data name="Category.Charts" xml:space="preserve">
+    <value>Gráficos</value>
+  </data>
+
+  <!-- Componentes -->
+  <data name="Component.Accordion" xml:space="preserve">
+    <value>Acordeão</value>
+  </data>
+  <data name="Component.Alert" xml:space="preserve">
+    <value>Alerta</value>
+  </data>
+  <data name="Component.AlertDialog" xml:space="preserve">
+    <value>Diálogo de Alerta</value>
+  </data>
+  <data name="Component.AspectRatio" xml:space="preserve">
+    <value>Proporção de Aspecto</value>
+  </data>
+  <data name="Component.Avatar" xml:space="preserve">
+    <value>Avatar</value>
+  </data>
+  <data name="Component.Badge" xml:space="preserve">
+    <value>Emblema</value>
+  </data>
+  <data name="Component.Breadcrumb" xml:space="preserve">
+    <value>Migalha de Pão</value>
+  </data>
+  <data name="Component.Button" xml:space="preserve">
+    <value>Botão</value>
+  </data>
+  <data name="Component.Calendar" xml:space="preserve">
+    <value>Calendário</value>
+  </data>
+  <data name="Component.Card" xml:space="preserve">
+    <value>Cartão</value>
+  </data>
+  <data name="Component.Carousel" xml:space="preserve">
+    <value>Carrossel</value>
+  </data>
+  <data name="Component.Checkbox" xml:space="preserve">
+    <value>Caixa de Seleção</value>
+  </data>
+  <data name="Component.Collapsible" xml:space="preserve">
+    <value>Recolhível</value>
+  </data>
+  <data name="Component.Combobox" xml:space="preserve">
+    <value>Caixa de Combinação</value>
+  </data>
+  <data name="Component.Command" xml:space="preserve">
+    <value>Comando</value>
+  </data>
+  <data name="Component.ContextMenu" xml:space="preserve">
+    <value>Menu de Contexto</value>
+  </data>
+  <data name="Component.DataTable" xml:space="preserve">
+    <value>Tabela de Dados</value>
+  </data>
+  <data name="Component.DatePicker" xml:space="preserve">
+    <value>Seletor de Data</value>
+  </data>
+  <data name="Component.Dialog" xml:space="preserve">
+    <value>Diálogo</value>
+  </data>
+  <data name="Component.Drawer" xml:space="preserve">
+    <value>Gaveta</value>
+  </data>
+  <data name="Component.DropdownMenu" xml:space="preserve">
+    <value>Menu Suspenso</value>
+  </data>
+  <data name="Component.Form" xml:space="preserve">
+    <value>Formulário</value>
+  </data>
+  <data name="Component.HoverCard" xml:space="preserve">
+    <value>Cartão Flutuante</value>
+  </data>
+  <data name="Component.Input" xml:space="preserve">
+    <value>Entrada</value>
+  </data>
+  <data name="Component.InputOTP" xml:space="preserve">
+    <value>Entrada OTP</value>
+  </data>
+  <data name="Component.Label" xml:space="preserve">
+    <value>Rótulo</value>
+  </data>
+  <data name="Component.Menubar" xml:space="preserve">
+    <value>Barra de Menu</value>
+  </data>
+  <data name="Component.NavigationMenu" xml:space="preserve">
+    <value>Menu de Navegação</value>
+  </data>
+  <data name="Component.Pagination" xml:space="preserve">
+    <value>Paginação</value>
+  </data>
+  <data name="Component.Popover" xml:space="preserve">
+    <value>Popover</value>
+  </data>
+  <data name="Component.Progress" xml:space="preserve">
+    <value>Progresso</value>
+  </data>
+  <data name="Component.RadioGroup" xml:space="preserve">
+    <value>Grupo de Rádio</value>
+  </data>
+  <data name="Component.Resizable" xml:space="preserve">
+    <value>Redimensionável</value>
+  </data>
+  <data name="Component.ScrollArea" xml:space="preserve">
+    <value>Área de Rolagem</value>
+  </data>
+  <data name="Component.Select" xml:space="preserve">
+    <value>Seleção</value>
+  </data>
+  <data name="Component.Separator" xml:space="preserve">
+    <value>Separador</value>
+  </data>
+  <data name="Component.Sheet" xml:space="preserve">
+    <value>Folha</value>
+  </data>
+  <data name="Component.Skeleton" xml:space="preserve">
+    <value>Esqueleto</value>
+  </data>
+  <data name="Component.Slider" xml:space="preserve">
+    <value>Controle Deslizante</value>
+  </data>
+  <data name="Component.Sonner" xml:space="preserve">
+    <value>Sonner</value>
+  </data>
+  <data name="Component.Switch" xml:space="preserve">
+    <value>Interruptor</value>
+  </data>
+  <data name="Component.Table" xml:space="preserve">
+    <value>Tabela</value>
+  </data>
+  <data name="Component.Tabs" xml:space="preserve">
+    <value>Abas</value>
+  </data>
+  <data name="Component.Textarea" xml:space="preserve">
+    <value>Área de Texto</value>
+  </data>
+  <data name="Component.Toast" xml:space="preserve">
+    <value>Notificação</value>
+  </data>
+  <data name="Component.Toggle" xml:space="preserve">
+    <value>Alternar</value>
+  </data>
+  <data name="Component.Tooltip" xml:space="preserve">
+    <value>Dica de Ferramenta</value>
+  </data>
+
+  <!-- Tipos de Gráficos -->
+  <data name="Chart.Area" xml:space="preserve">
+    <value>Gráfico de Área</value>
+  </data>
+  <data name="Chart.Bar" xml:space="preserve">
+    <value>Gráfico de Barras</value>
+  </data>
+  <data name="Chart.Bubble" xml:space="preserve">
+    <value>Gráfico de Bolhas</value>
+  </data>
+  <data name="Chart.Column" xml:space="preserve">
+    <value>Gráfico de Colunas</value>
+  </data>
+  <data name="Chart.ConfusionMatrix" xml:space="preserve">
+    <value>Matriz de Confusão</value>
+  </data>
+  <data name="Chart.Donut" xml:space="preserve">
+    <value>Gráfico de Rosca</value>
+  </data>
+  <data name="Chart.ErrorBar" xml:space="preserve">
+    <value>Gráfico de Barras de Erro</value>
+  </data>
+  <data name="Chart.Gain" xml:space="preserve">
+    <value>Gráfico de Ganho</value>
+  </data>
+  <data name="Chart.GroupedBar" xml:space="preserve">
+    <value>Gráfico de Barras Agrupadas</value>
+  </data>
+  <data name="Chart.Lift" xml:space="preserve">
+    <value>Gráfico de Elevação</value>
+  </data>
+  <data name="Chart.Line" xml:space="preserve">
+    <value>Gráfico de Linha</value>
+  </data>
+  <data name="Chart.Pie" xml:space="preserve">
+    <value>Gráfico de Pizza</value>
+  </data>
+  <data name="Chart.Radar" xml:space="preserve">
+    <value>Gráfico de Radar</value>
+  </data>
+  <data name="Chart.Scatter" xml:space="preserve">
+    <value>Gráfico de Dispersão</value>
+  </data>
+  <data name="Chart.StackedBar" xml:space="preserve">
+    <value>Gráfico de Barras Empilhadas</value>
+  </data>
+
+  <!-- Tipos de Blocos -->
+  <data name="Block.Authentication" xml:space="preserve">
+    <value>Autenticação</value>
+  </data>
+  <data name="Block.Dashboard" xml:space="preserve">
+    <value>Painel</value>
+  </data>
+  <data name="Block.Settings" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="Block.Pricing" xml:space="preserve">
+    <value>Preços</value>
+  </data>
+  <data name="Block.EmailList" xml:space="preserve">
+    <value>Lista de E-mails</value>
+  </data>
+</root>

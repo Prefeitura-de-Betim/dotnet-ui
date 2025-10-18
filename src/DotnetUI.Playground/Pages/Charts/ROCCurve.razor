@@ -1,0 +1,82 @@
+@page "/charts/roccurve"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>ROC Curve - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">ROC Curve</h1>
+        <p class="text-muted-foreground">Receiver Operating Characteristic - avaliação de modelos de classificação binária.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Binary Classification ROC</DCardTitle>
+                <DCardDescription>Curva ROC com AUC = 0.92</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="ROCDataPoint" Title="ROC Curve (AUC = 0.92)" Options="rocOptions">
+                        <ApexPointSeries TItem="ROCDataPoint" Items="rocCurveData" Name="ROC Curve" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.FPR)" YAggregate="@(e => e.Average(x => x.TPR))" />
+                        <ApexPointSeries TItem="ROCDataPoint" Items="randomClassifier" Name="Random Classifier" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.FPR)" YAggregate="@(e => e.Average(x => x.TPR))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Multi-Model ROC Comparison</DCardTitle>
+                <DCardDescription>Comparação de diferentes modelos</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="ROCDataPoint" Title="Model Comparison" Options="rocOptions">
+                        <ApexPointSeries TItem="ROCDataPoint" Items="model1ROC" Name="Model 1 (AUC=0.92)" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.FPR)" YAggregate="@(e => e.Average(x => x.TPR))" />
+                        <ApexPointSeries TItem="ROCDataPoint" Items="model2ROC" Name="Model 2 (AUC=0.85)" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.FPR)" YAggregate="@(e => e.Average(x => x.TPR))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class ROCDataPoint { public string FPR { get; set; } = string.Empty; public decimal TPR { get; set; } }
+
+    private List<ROCDataPoint> rocCurveData = new() {
+        new() { FPR = "0.00", TPR = 0.00m }, new() { FPR = "0.05", TPR = 0.65m },
+        new() { FPR = "0.10", TPR = 0.80m }, new() { FPR = "0.15", TPR = 0.88m },
+        new() { FPR = "0.20", TPR = 0.92m }, new() { FPR = "0.30", TPR = 0.96m },
+        new() { FPR = "0.50", TPR = 0.98m }, new() { FPR = "1.00", TPR = 1.00m }
+    };
+
+    private List<ROCDataPoint> randomClassifier = new() {
+        new() { FPR = "0.00", TPR = 0.00m }, new() { FPR = "1.00", TPR = 1.00m }
+    };
+
+    private List<ROCDataPoint> model1ROC = new() {
+        new() { FPR = "0.00", TPR = 0.00m }, new() { FPR = "0.05", TPR = 0.65m },
+        new() { FPR = "0.10", TPR = 0.80m }, new() { FPR = "0.20", TPR = 0.92m },
+        new() { FPR = "0.50", TPR = 0.98m }, new() { FPR = "1.00", TPR = 1.00m }
+    };
+
+    private List<ROCDataPoint> model2ROC = new() {
+        new() { FPR = "0.00", TPR = 0.00m }, new() { FPR = "0.10", TPR = 0.60m },
+        new() { FPR = "0.20", TPR = 0.75m }, new() { FPR = "0.30", TPR = 0.85m },
+        new() { FPR = "0.50", TPR = 0.90m }, new() { FPR = "1.00", TPR = 1.00m }
+    };
+
+    private ApexChartOptions<ROCDataPoint> rocOptions = new()
+    {
+        Xaxis = new XAxis { Title = new AxisTitle { Text = "False Positive Rate" } },
+        Yaxis = new List<YAxis> { new YAxis { Title = new AxisTitle { Text = "True Positive Rate" } } },
+        Stroke = new Stroke { Curve = Curve.Smooth }
+    };
+}

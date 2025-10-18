@@ -1,0 +1,248 @@
+@page "/colors"
+@using DotnetUI.Components
+
+<PageTitle>Colors - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Colors</h1>
+        <p class="text-muted-foreground">
+            Sistema de cores baseado em variáveis CSS para fácil personalização.
+        </p>
+    </div>
+
+    <div class="space-y-6">
+        <div>
+            <h2 class="text-2xl font-bold mb-4">Base Colors</h2>
+            <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Background</DCardTitle>
+                        <DCardDescription>Cor de fundo principal</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="h-24 rounded-md bg-background border flex items-center justify-center">
+                            <code class="text-xs">bg-background</code>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Foreground</DCardTitle>
+                        <DCardDescription>Cor do texto principal</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="h-24 rounded-md bg-foreground flex items-center justify-center">
+                            <code class="text-xs text-background">bg-foreground</code>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Card</DCardTitle>
+                        <DCardDescription>Cor de fundo de cards</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="h-24 rounded-md bg-card border flex items-center justify-center">
+                            <code class="text-xs">bg-card</code>
+                        </div>
+                    </DCardContent>
+                </DCard>
+            </div>
+        </div>
+
+        <div>
+            <h2 class="text-2xl font-bold mb-4">UI Colors</h2>
+            <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Primary</DCardTitle>
+                        <DCardDescription>Cor primária da marca</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="h-24 rounded-md bg-primary text-primary-foreground flex items-center justify-center">
+                            <code class="text-xs">bg-primary</code>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Secondary</DCardTitle>
+                        <DCardDescription>Cor secundária</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="h-24 rounded-md bg-secondary text-secondary-foreground flex items-center justify-center">
+                            <code class="text-xs">bg-secondary</code>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Accent</DCardTitle>
+                        <DCardDescription>Cor de destaque</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="h-24 rounded-md bg-accent text-accent-foreground flex items-center justify-center">
+                            <code class="text-xs">bg-accent</code>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Muted</DCardTitle>
+                        <DCardDescription>Cor suavizada</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="h-24 rounded-md bg-muted text-muted-foreground flex items-center justify-center">
+                            <code class="text-xs">bg-muted</code>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Destructive</DCardTitle>
+                        <DCardDescription>Cor para ações destrutivas</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="h-24 rounded-md bg-destructive text-destructive-foreground flex items-center justify-center">
+                            <code class="text-xs">bg-destructive</code>
+                        </div>
+                    </DCardContent>
+                </DCard>
+
+                <DCard>
+                    <DCardHeader>
+                        <DCardTitle>Border</DCardTitle>
+                        <DCardDescription>Cor das bordas</DCardDescription>
+                    </DCardHeader>
+                    <DCardContent>
+                        <div class="h-24 rounded-md border-4 border-border flex items-center justify-center">
+                            <code class="text-xs">border-border</code>
+                        </div>
+                    </DCardContent>
+                </DCard>
+            </div>
+        </div>
+
+        <div>
+            <h2 class="text-2xl font-bold mb-4">Tailwind Colors</h2>
+            <p class="text-muted-foreground mb-4">
+                Todas as cores do Tailwind CSS estão disponíveis para uso.
+            </p>
+
+            <div class="grid gap-4">
+                @foreach (var colorGroup in ColorGroups)
+                {
+                    <DCard>
+                        <DCardHeader>
+                            <DCardTitle>@colorGroup.Name</DCardTitle>
+                        </DCardHeader>
+                        <DCardContent>
+                            <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+                                @foreach (var shade in colorGroup.Shades)
+                                {
+                                    <div class="flex flex-col items-center gap-1">
+                                        <div class="h-12 w-12 rounded-md @shade.Class border"></div>
+                                        <span class="text-xs text-muted-foreground">@shade.Value</span>
+                                    </div>
+                                }
+                            </div>
+                        </DCardContent>
+                    </DCard>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<ColorGroup> ColorGroups = new()
+    {
+        new ColorGroup
+        {
+            Name = "Slate",
+            Shades = new()
+            {
+                new ColorShade { Value = "50", Class = "bg-slate-50" },
+                new ColorShade { Value = "100", Class = "bg-slate-100" },
+                new ColorShade { Value = "200", Class = "bg-slate-200" },
+                new ColorShade { Value = "300", Class = "bg-slate-300" },
+                new ColorShade { Value = "400", Class = "bg-slate-400" },
+                new ColorShade { Value = "500", Class = "bg-slate-500" },
+                new ColorShade { Value = "600", Class = "bg-slate-600" },
+                new ColorShade { Value = "700", Class = "bg-slate-700" },
+                new ColorShade { Value = "800", Class = "bg-slate-800" },
+                new ColorShade { Value = "900", Class = "bg-slate-900" }
+            }
+        },
+        new ColorGroup
+        {
+            Name = "Blue",
+            Shades = new()
+            {
+                new ColorShade { Value = "50", Class = "bg-blue-50" },
+                new ColorShade { Value = "100", Class = "bg-blue-100" },
+                new ColorShade { Value = "200", Class = "bg-blue-200" },
+                new ColorShade { Value = "300", Class = "bg-blue-300" },
+                new ColorShade { Value = "400", Class = "bg-blue-400" },
+                new ColorShade { Value = "500", Class = "bg-blue-500" },
+                new ColorShade { Value = "600", Class = "bg-blue-600" },
+                new ColorShade { Value = "700", Class = "bg-blue-700" },
+                new ColorShade { Value = "800", Class = "bg-blue-800" },
+                new ColorShade { Value = "900", Class = "bg-blue-900" }
+            }
+        },
+        new ColorGroup
+        {
+            Name = "Green",
+            Shades = new()
+            {
+                new ColorShade { Value = "50", Class = "bg-green-50" },
+                new ColorShade { Value = "100", Class = "bg-green-100" },
+                new ColorShade { Value = "200", Class = "bg-green-200" },
+                new ColorShade { Value = "300", Class = "bg-green-300" },
+                new ColorShade { Value = "400", Class = "bg-green-400" },
+                new ColorShade { Value = "500", Class = "bg-green-500" },
+                new ColorShade { Value = "600", Class = "bg-green-600" },
+                new ColorShade { Value = "700", Class = "bg-green-700" },
+                new ColorShade { Value = "800", Class = "bg-green-800" },
+                new ColorShade { Value = "900", Class = "bg-green-900" }
+            }
+        },
+        new ColorGroup
+        {
+            Name = "Red",
+            Shades = new()
+            {
+                new ColorShade { Value = "50", Class = "bg-red-50" },
+                new ColorShade { Value = "100", Class = "bg-red-100" },
+                new ColorShade { Value = "200", Class = "bg-red-200" },
+                new ColorShade { Value = "300", Class = "bg-red-300" },
+                new ColorShade { Value = "400", Class = "bg-red-400" },
+                new ColorShade { Value = "500", Class = "bg-red-500" },
+                new ColorShade { Value = "600", Class = "bg-red-600" },
+                new ColorShade { Value = "700", Class = "bg-red-700" },
+                new ColorShade { Value = "800", Class = "bg-red-800" },
+                new ColorShade { Value = "900", Class = "bg-red-900" }
+            }
+        }
+    };
+
+    public class ColorGroup
+    {
+        public string Name { get; set; } = string.Empty;
+        public List<ColorShade> Shades { get; set; } = new();
+    }
+
+    public class ColorShade
+    {
+        public string Value { get; set; } = string.Empty;
+        public string Class { get; set; } = string.Empty;
+    }
+}

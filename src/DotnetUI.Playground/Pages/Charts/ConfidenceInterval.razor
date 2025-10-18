@@ -1,0 +1,75 @@
+@page "/charts/confidenceinterval"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Confidence Interval Plot - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Confidence Interval Plot</h1>
+        <p class="text-muted-foreground">Visualização de intervalos de confiança estatísticos.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>95% Confidence Interval</DCardTitle>
+                <DCardDescription>Intervalo de confiança de 95% para estimativas</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="CIDataPoint" Title="95% CI for Mean Estimates" Options="ciOptions">
+                        <ApexPointSeries TItem="CIDataPoint" Items="ci95Data" Name="Point Estimate" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Time)" YAggregate="@(e => e.Average(x => x.Estimate))" />
+                        <ApexPointSeries TItem="CIDataPoint" Items="ci95Data" Name="Upper CI" SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Time)" YAggregate="@(e => e.Average(x => x.UpperCI))" />
+                        <ApexPointSeries TItem="CIDataPoint" Items="ci95Data" Name="Lower CI" SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Time)" YAggregate="@(e => e.Average(x => x.LowerCI))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Prediction Interval</DCardTitle>
+                <DCardDescription>Intervalo de predição para valores futuros</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="CIDataPoint" Title="Prediction Interval" Options="ciOptions">
+                        <ApexPointSeries TItem="CIDataPoint" Items="predictionData" Name="Prediction" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Time)" YAggregate="@(e => e.Average(x => x.Estimate))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class CIDataPoint { public string Time { get; set; } = string.Empty; public decimal Estimate { get; set; } public decimal UpperCI { get; set; } public decimal LowerCI { get; set; } }
+
+    private List<CIDataPoint> ci95Data = new() {
+        new() { Time = "Q1", Estimate = 50, UpperCI = 58, LowerCI = 42 },
+        new() { Time = "Q2", Estimate = 55, UpperCI = 63, LowerCI = 47 },
+        new() { Time = "Q3", Estimate = 62, UpperCI = 70, LowerCI = 54 },
+        new() { Time = "Q4", Estimate = 68, UpperCI = 76, LowerCI = 60 },
+        new() { Time = "Q5", Estimate = 75, UpperCI = 83, LowerCI = 67 },
+        new() { Time = "Q6", Estimate = 72, UpperCI = 80, LowerCI = 64 }
+    };
+
+    private List<CIDataPoint> predictionData = new() {
+        new() { Time = "Jan", Estimate = 45, UpperCI = 55, LowerCI = 35 },
+        new() { Time = "Feb", Estimate = 52, UpperCI = 62, LowerCI = 42 },
+        new() { Time = "Mar", Estimate = 58, UpperCI = 68, LowerCI = 48 },
+        new() { Time = "Apr", Estimate = 65, UpperCI = 75, LowerCI = 55 },
+        new() { Time = "May", Estimate = 70, UpperCI = 80, LowerCI = 60 }
+    };
+
+    private ApexChartOptions<CIDataPoint> ciOptions = new()
+    {
+        Stroke = new Stroke { Curve = Curve.Smooth },
+        Fill = new Fill { Type = new List<FillType> { FillType.Gradient }, Opacity = 0.3 }
+    };
+}

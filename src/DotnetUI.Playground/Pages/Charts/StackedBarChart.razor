@@ -1,0 +1,120 @@
+@page "/charts/stacked-bar"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Stacked Bar Chart - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Stacked Bar Chart</h1>
+        <p class="text-muted-foreground">
+            Gráfico de barras empilhadas para mostrar composição e totais.
+        </p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Stacked Bar Chart</DCardTitle>
+                <DCardDescription>Barras empilhadas mostrando partes do todo</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="MultiSeriesData" Title="Quarterly Revenue by Product" Options="stackedOptions">
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="stackedData"
+                                         Name="Product A"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q1))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="stackedData"
+                                         Name="Product B"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q2))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="stackedData"
+                                         Name="Product C"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q3))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>100% Stacked Bar</DCardTitle>
+                <DCardDescription>Barras empilhadas em porcentagem</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="MultiSeriesData" Title="Market Share Distribution" Options="percentOptions">
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="percentData"
+                                         Name="Company A"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q1))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="percentData"
+                                         Name="Company B"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q2))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="percentData"
+                                         Name="Company C"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q3))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class MultiSeriesData
+    {
+        public string Category { get; set; } = string.Empty;
+        public decimal Q1 { get; set; }
+        public decimal Q2 { get; set; }
+        public decimal Q3 { get; set; }
+    }
+
+    private List<MultiSeriesData> stackedData = new()
+    {
+        new() { Category = "Q1", Q1 = 44, Q2 = 55, Q3 = 41 },
+        new() { Category = "Q2", Q1 = 53, Q2 = 32, Q3 = 47 },
+        new() { Category = "Q3", Q1 = 57, Q2 = 52, Q3 = 35 },
+        new() { Category = "Q4", Q1 = 63, Q2 = 60, Q3 = 49 }
+    };
+
+    private List<MultiSeriesData> percentData = new()
+    {
+        new() { Category = "2021", Q1 = 30, Q2 = 45, Q3 = 25 },
+        new() { Category = "2022", Q1 = 35, Q2 = 40, Q3 = 25 },
+        new() { Category = "2023", Q1 = 40, Q2 = 35, Q3 = 25 }
+    };
+
+    private ApexChartOptions<MultiSeriesData> stackedOptions = new()
+    {
+        Chart = new Chart
+        {
+            Stacked = true
+        }
+    };
+
+    private ApexChartOptions<MultiSeriesData> percentOptions = new()
+    {
+        Chart = new Chart
+        {
+            Stacked = true,
+            StackType = StackType.Percent100
+        }
+    };
+}

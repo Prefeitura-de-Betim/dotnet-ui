@@ -1,0 +1,177 @@
+@page "/charts/bar"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Bar Chart - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Bar Chart</h1>
+        <p class="text-muted-foreground">
+            Gráfico de barras horizontal para comparação de dados categóricos.
+        </p>
+    </div>
+
+    <div class="grid gap-6">
+        <!-- Basic Bar Chart -->
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Basic Bar Chart</DCardTitle>
+                <DCardDescription>Gráfico de barras simples com dados de vendas</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="ChartDataPoint" Title="Sales by Product">
+                        <ApexPointSeries TItem="ChartDataPoint"
+                                         Items="basicData"
+                                         Name="Sales"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Label)"
+                                         YAggregate="@(e => e.Sum(x => x.Value))"
+                                         OrderByDescending="e => e.Y" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <!-- Horizontal Bar Chart -->
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Horizontal Bar Chart</DCardTitle>
+                <DCardDescription>Barras horizontais para melhor legibilidade de labels longos</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="ChartDataPoint" Title="Revenue by Region" Options="horizontalOptions">
+                        <ApexPointSeries TItem="ChartDataPoint"
+                                         Items="horizontalData"
+                                         Name="Revenue"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Label)"
+                                         YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <!-- Multi-Series Bar Chart -->
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Multi-Series Bar Chart</DCardTitle>
+                <DCardDescription>Comparação de múltiplas séries de dados</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="MultiSeriesData" Title="Quarterly Performance">
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="multiSeriesData"
+                                         Name="Q1"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q1))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="multiSeriesData"
+                                         Name="Q2"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q2))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="multiSeriesData"
+                                         Name="Q3"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q3))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <!-- Bar Chart with Custom Colors -->
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Custom Colored Bar Chart</DCardTitle>
+                <DCardDescription>Barras com cores personalizadas por categoria</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="ChartDataPoint" Title="Performance Metrics" Options="colorOptions">
+                        <ApexPointSeries TItem="ChartDataPoint"
+                                         Items="colorData"
+                                         Name="Score"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Label)"
+                                         YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    // Data Models
+    public class ChartDataPoint
+    {
+        public string Label { get; set; } = string.Empty;
+        public decimal Value { get; set; }
+    }
+
+    public class MultiSeriesData
+    {
+        public string Category { get; set; } = string.Empty;
+        public decimal Q1 { get; set; }
+        public decimal Q2 { get; set; }
+        public decimal Q3 { get; set; }
+    }
+
+    // Sample Data
+    private List<ChartDataPoint> basicData = new()
+    {
+        new() { Label = "Product A", Value = 44 },
+        new() { Label = "Product B", Value = 55 },
+        new() { Label = "Product C", Value = 41 },
+        new() { Label = "Product D", Value = 67 },
+        new() { Label = "Product E", Value = 22 }
+    };
+
+    private List<ChartDataPoint> horizontalData = new()
+    {
+        new() { Label = "North America", Value = 320 },
+        new() { Label = "South America", Value = 180 },
+        new() { Label = "Europe", Value = 290 },
+        new() { Label = "Asia", Value = 450 },
+        new() { Label = "Africa", Value = 120 }
+    };
+
+    private List<MultiSeriesData> multiSeriesData = new()
+    {
+        new() { Category = "Sales", Q1 = 42, Q2 = 51, Q3 = 61 },
+        new() { Category = "Revenue", Q1 = 35, Q2 = 42, Q3 = 48 },
+        new() { Category = "Profit", Q1 = 20, Q2 = 28, Q3 = 35 }
+    };
+
+    private List<ChartDataPoint> colorData = new()
+    {
+        new() { Label = "Excellent", Value = 85 },
+        new() { Label = "Good", Value = 70 },
+        new() { Label = "Average", Value = 55 },
+        new() { Label = "Poor", Value = 30 }
+    };
+
+    // Chart Options
+    private ApexChartOptions<ChartDataPoint> horizontalOptions = new()
+    {
+        PlotOptions = new PlotOptions
+        {
+            Bar = new PlotOptionsBar
+            {
+                Horizontal = true
+            }
+        }
+    };
+
+    private ApexChartOptions<ChartDataPoint> colorOptions = new()
+    {
+        Colors = new List<string> { "#10b981", "#3b82f6", "#f59e0b", "#ef4444" }
+    };
+}

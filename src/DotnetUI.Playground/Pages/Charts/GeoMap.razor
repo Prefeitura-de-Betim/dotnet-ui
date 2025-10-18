@@ -1,0 +1,65 @@
+@page "/charts/geomap"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>GeoMap / Choropleth - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">GeoMap / Choropleth Map</h1>
+        <p class="text-muted-foreground">Mapa geográfico com dados coloridos por região (mapa coroplético).</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Regional Sales Choropleth</DCardTitle>
+                <DCardDescription>Vendas por região geográfica</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="GeoDataPoint" Title="Sales by Region">
+                        <ApexPointSeries TItem="GeoDataPoint" Items="salesByRegion" Name="Sales" SeriesType="SeriesType.Treemap"
+                                         XValue="@(e => e.Region)" YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Population Density Map</DCardTitle>
+                <DCardDescription>Densidade populacional por estado</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="GeoDataPoint" Title="Population Density">
+                        <ApexPointSeries TItem="GeoDataPoint" Items="populationData" Name="Density (per km²)" SeriesType="SeriesType.Treemap"
+                                         XValue="@(e => e.Region)" YAggregate="@(e => e.Average(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class GeoDataPoint { public string Region { get; set; } = string.Empty; public decimal Value { get; set; } public string Country { get; set; } = string.Empty; }
+
+    private List<GeoDataPoint> salesByRegion = new() {
+        new() { Region = "North", Value = 1250, Country = "Brazil" },
+        new() { Region = "Northeast", Value = 980, Country = "Brazil" },
+        new() { Region = "Central-West", Value = 720, Country = "Brazil" },
+        new() { Region = "Southeast", Value = 2150, Country = "Brazil" },
+        new() { Region = "South", Value = 1420, Country = "Brazil" }
+    };
+
+    private List<GeoDataPoint> populationData = new() {
+        new() { Region = "São Paulo", Value = 188, Country = "Brazil" },
+        new() { Region = "Rio de Janeiro", Value = 365, Country = "Brazil" },
+        new() { Region = "Minas Gerais", Value = 33, Country = "Brazil" },
+        new() { Region = "Bahia", Value = 25, Country = "Brazil" },
+        new() { Region = "Paraná", Value = 52, Country = "Brazil" },
+        new() { Region = "Rio Grande do Sul", Value = 38, Country = "Brazil" }
+    };
+}

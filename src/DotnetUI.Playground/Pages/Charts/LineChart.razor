@@ -1,0 +1,179 @@
+@page "/charts/line"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Line Chart - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Line Chart</h1>
+        <p class="text-muted-foreground">
+            Gráfico de linhas para visualizar tendências e mudanças ao longo do tempo.
+        </p>
+    </div>
+
+    <div class="grid gap-6">
+        <!-- Basic Line Chart -->
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Basic Line Chart</DCardTitle>
+                <DCardDescription>Linha simples mostrando tendência temporal</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="ChartDataPoint" Title="Monthly Revenue">
+                        <ApexPointSeries TItem="ChartDataPoint"
+                                         Items="basicData"
+                                         Name="Revenue"
+                                         SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Label)"
+                                         YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <!-- Multi-Line Chart -->
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Multi-Line Chart</DCardTitle>
+                <DCardDescription>Múltiplas séries para comparação</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="MultiSeriesData" Title="Sales vs Revenue vs Profit">
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="multiData"
+                                         Name="Sales"
+                                         SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q1))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="multiData"
+                                         Name="Revenue"
+                                         SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q2))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="multiData"
+                                         Name="Profit"
+                                         SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q3))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <!-- Smooth Line Chart -->
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Smooth Line Chart</DCardTitle>
+                <DCardDescription>Linha suavizada com curvas</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="ChartDataPoint" Title="Temperature Trend" Options="smoothOptions">
+                        <ApexPointSeries TItem="ChartDataPoint"
+                                         Items="smoothData"
+                                         Name="Temperature"
+                                         SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Label)"
+                                         YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <!-- Stepped Line Chart -->
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Stepped Line Chart</DCardTitle>
+                <DCardDescription>Linha em degraus para dados discretos</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="ChartDataPoint" Title="Status Changes" Options="steppedOptions">
+                        <ApexPointSeries TItem="ChartDataPoint"
+                                         Items="steppedData"
+                                         Name="Status"
+                                         SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Label)"
+                                         YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class ChartDataPoint
+    {
+        public string Label { get; set; } = string.Empty;
+        public decimal Value { get; set; }
+    }
+
+    public class MultiSeriesData
+    {
+        public string Category { get; set; } = string.Empty;
+        public decimal Q1 { get; set; }
+        public decimal Q2 { get; set; }
+        public decimal Q3 { get; set; }
+    }
+
+    private List<ChartDataPoint> basicData = new()
+    {
+        new() { Label = "Jan", Value = 30 },
+        new() { Label = "Feb", Value = 40 },
+        new() { Label = "Mar", Value = 35 },
+        new() { Label = "Apr", Value = 50 },
+        new() { Label = "May", Value = 49 },
+        new() { Label = "Jun", Value = 60 },
+        new() { Label = "Jul", Value = 70 },
+        new() { Label = "Aug", Value = 91 }
+    };
+
+    private List<MultiSeriesData> multiData = new()
+    {
+        new() { Category = "Q1", Q1 = 42, Q2 = 35, Q3 = 20 },
+        new() { Category = "Q2", Q1 = 51, Q2 = 42, Q3 = 28 },
+        new() { Category = "Q3", Q1 = 61, Q2 = 48, Q3 = 35 },
+        new() { Category = "Q4", Q1 = 72, Q2 = 55, Q3 = 42 }
+    };
+
+    private List<ChartDataPoint> smoothData = new()
+    {
+        new() { Label = "00:00", Value = 20 },
+        new() { Label = "04:00", Value = 18 },
+        new() { Label = "08:00", Value = 22 },
+        new() { Label = "12:00", Value = 28 },
+        new() { Label = "16:00", Value = 26 },
+        new() { Label = "20:00", Value = 23 }
+    };
+
+    private List<ChartDataPoint> steppedData = new()
+    {
+        new() { Label = "Stage 1", Value = 10 },
+        new() { Label = "Stage 2", Value = 10 },
+        new() { Label = "Stage 3", Value = 20 },
+        new() { Label = "Stage 4", Value = 20 },
+        new() { Label = "Stage 5", Value = 30 }
+    };
+
+    private ApexChartOptions<ChartDataPoint> smoothOptions = new()
+    {
+        Stroke = new Stroke
+        {
+            Curve = Curve.Smooth
+        }
+    };
+
+    private ApexChartOptions<ChartDataPoint> steppedOptions = new()
+    {
+        Stroke = new Stroke
+        {
+            Curve = Curve.Stepline
+        }
+    };
+}

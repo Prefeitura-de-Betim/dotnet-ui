@@ -1,0 +1,85 @@
+@page "/charts/gainchart"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Gain Chart - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Gain Chart</h1>
+        <p class="text-muted-foreground">Curva de ganho acumulado para avaliação de modelos de classificação.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Cumulative Gain Chart</DCardTitle>
+                <DCardDescription>Ganho acumulado vs população</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="GainDataPoint" Title="Cumulative Gain Curve" Options="gainOptions">
+                        <ApexPointSeries TItem="GainDataPoint" Items="gainCurveData" Name="Model" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Population)" YAggregate="@(e => e.Average(x => x.CumulativeGain))" />
+                        <ApexPointSeries TItem="GainDataPoint" Items="perfectModel" Name="Perfect Model" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Population)" YAggregate="@(e => e.Average(x => x.CumulativeGain))" />
+                        <ApexPointSeries TItem="GainDataPoint" Items="randomModel" Name="Random" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Population)" YAggregate="@(e => e.Average(x => x.CumulativeGain))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Gain Table</DCardTitle>
+                <DCardDescription>Ganho por decil de população</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="GainDataPoint" Title="Gain by Decile">
+                        <ApexPointSeries TItem="GainDataPoint" Items="gainByDecile" Name="Cumulative Gain %" SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Population)" YAggregate="@(e => e.Average(x => x.CumulativeGain))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class GainDataPoint { public string Population { get; set; } = string.Empty; public decimal CumulativeGain { get; set; } }
+
+    private List<GainDataPoint> gainCurveData = new() {
+        new() { Population = "0%", CumulativeGain = 0m }, new() { Population = "10%", CumulativeGain = 35m },
+        new() { Population = "20%", CumulativeGain = 56m }, new() { Population = "30%", CumulativeGain = 69m },
+        new() { Population = "40%", CumulativeGain = 78m }, new() { Population = "50%", CumulativeGain = 85m },
+        new() { Population = "60%", CumulativeGain = 90m }, new() { Population = "70%", CumulativeGain = 94m },
+        new() { Population = "80%", CumulativeGain = 97m }, new() { Population = "90%", CumulativeGain = 99m },
+        new() { Population = "100%", CumulativeGain = 100m }
+    };
+
+    private List<GainDataPoint> perfectModel = new() {
+        new() { Population = "0%", CumulativeGain = 0m }, new() { Population = "20%", CumulativeGain = 100m },
+        new() { Population = "100%", CumulativeGain = 100m }
+    };
+
+    private List<GainDataPoint> randomModel = new() {
+        new() { Population = "0%", CumulativeGain = 0m }, new() { Population = "100%", CumulativeGain = 100m }
+    };
+
+    private List<GainDataPoint> gainByDecile = new() {
+        new() { Population = "D1", CumulativeGain = 35m }, new() { Population = "D2", CumulativeGain = 56m },
+        new() { Population = "D3", CumulativeGain = 69m }, new() { Population = "D4", CumulativeGain = 78m },
+        new() { Population = "D5", CumulativeGain = 85m }, new() { Population = "D6", CumulativeGain = 90m },
+        new() { Population = "D7", CumulativeGain = 94m }, new() { Population = "D8", CumulativeGain = 97m },
+        new() { Population = "D9", CumulativeGain = 99m }, new() { Population = "D10", CumulativeGain = 100m }
+    };
+
+    private ApexChartOptions<GainDataPoint> gainOptions = new()
+    {
+        Xaxis = new XAxis { Title = new AxisTitle { Text = "% of Population" } },
+        Yaxis = new List<YAxis> { new YAxis { Title = new AxisTitle { Text = "Cumulative % of Targets" } } },
+        Stroke = new Stroke { Curve = Curve.Smooth }
+    };
+}

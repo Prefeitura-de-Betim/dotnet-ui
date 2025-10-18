@@ -1,0 +1,40 @@
+@namespace DotnetUI.Components
+@inherits DTableOfContentsBase
+
+@if (Items.Any())
+{
+    <nav class="@ComputedClass" @attributes="UserAttributes">
+        <div class="space-y-2">
+            <p class="font-medium">On This Page</p>
+            <ul class="m-0 list-none space-y-2">
+                @foreach (var item in Items)
+                {
+                    <li class="@GetItemClass(item.Level)">
+                        <a href="#@item.Id"
+                           class="@GetLinkClass(item.Id)"
+                           @onclick="() => ScrollToSection(item.Id)"
+                           @onclick:preventDefault>
+                            @item.Text
+                        </a>
+                        @if (item.Children.Any())
+                        {
+                            <ul class="m-0 list-none space-y-2 mt-2">
+                                @foreach (var child in item.Children)
+                                {
+                                    <li class="@GetItemClass(child.Level)">
+                                        <a href="#@child.Id"
+                                           class="@GetLinkClass(child.Id)"
+                                           @onclick="() => ScrollToSection(child.Id)"
+                                           @onclick:preventDefault>
+                                            @child.Text
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    </nav>
+}

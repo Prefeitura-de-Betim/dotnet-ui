@@ -1,0 +1,73 @@
+@page "/charts/sankeyenergyflow"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Sankey Energy Flow - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Sankey Energy Flow</h1>
+        <p class="text-muted-foreground">Fluxo detalhado de energia entre fontes, transformadores e consumidores.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Power Plant Energy Distribution</DCardTitle>
+                <DCardDescription>Fluxo completo desde geração até consumo final</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="EnergyFlowDataPoint" Title="Energy Distribution Network">
+                        <ApexPointSeries TItem="EnergyFlowDataPoint" Items="energyFlowData" Name="Energy (MW)" SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Source)" YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Renewable Energy Flow</DCardTitle>
+                <DCardDescription>Distribuição de energia renovável</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="EnergyFlowDataPoint" Title="Renewable Sources" Options="sankeyOptions">
+                        <ApexPointSeries TItem="EnergyFlowDataPoint" Items="renewableData" Name="Power (MW)" SeriesType="SeriesType.Treemap"
+                                         XValue="@(e => e.Source)" YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class EnergyFlowDataPoint { public string Source { get; set; } = string.Empty; public string Target { get; set; } = string.Empty; public decimal Value { get; set; } }
+
+    private List<EnergyFlowDataPoint> energyFlowData = new() {
+        new() { Source = "Coal Plant", Target = "High Voltage", Value = 420 },
+        new() { Source = "Nuclear Plant", Target = "High Voltage", Value = 850 },
+        new() { Source = "Solar Farm", Target = "Medium Voltage", Value = 180 },
+        new() { Source = "Wind Farm", Target = "Medium Voltage", Value = 320 },
+        new() { Source = "High Voltage", Target = "Transmission", Value = 1270 },
+        new() { Source = "Medium Voltage", Target = "Transmission", Value = 500 },
+        new() { Source = "Transmission", Target = "Industrial", Value = 750 },
+        new() { Source = "Transmission", Target = "Residential", Value = 620 },
+        new() { Source = "Transmission", Target = "Commercial", Value = 400 }
+    };
+
+    private List<EnergyFlowDataPoint> renewableData = new() {
+        new() { Source = "Solar", Target = "Battery", Value = 220 },
+        new() { Source = "Wind", Target = "Battery", Value = 380 },
+        new() { Source = "Hydro", Target = "Grid Direct", Value = 540 },
+        new() { Source = "Battery", Target = "Peak Demand", Value = 600 },
+        new() { Source = "Grid Direct", Target = "Base Load", Value = 540 }
+    };
+
+    private ApexChartOptions<EnergyFlowDataPoint> sankeyOptions = new()
+    {
+        PlotOptions = new PlotOptions { Bar = new PlotOptionsBar { Horizontal = true } }
+    };
+}

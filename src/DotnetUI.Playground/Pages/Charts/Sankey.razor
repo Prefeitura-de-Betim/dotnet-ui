@@ -1,0 +1,67 @@
+@page "/charts/sankey"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Sankey Diagram - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Sankey Diagram</h1>
+        <p class="text-muted-foreground">Diagrama de fluxo para visualizar transferências e conexões entre entidades.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Energy Flow Sankey</DCardTitle>
+                <DCardDescription>Fluxo de energia de fontes para consumidores</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="SankeyDataPoint" Title="Energy Distribution Flow">
+                        <ApexPointSeries TItem="SankeyDataPoint" Items="sankeyData" Name="Flow" SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Source)" YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Budget Allocation Sankey</DCardTitle>
+                <DCardDescription>Fluxo de orçamento entre departamentos</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="SankeyDataPoint" Title="Budget Flow">
+                        <ApexPointSeries TItem="SankeyDataPoint" Items="budgetData" Name="Budget" SeriesType="SeriesType.Treemap"
+                                         XValue="@(e => e.Source)" YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class SankeyDataPoint { public string Source { get; set; } = string.Empty; public string Target { get; set; } = string.Empty; public decimal Value { get; set; } }
+
+    private List<SankeyDataPoint> sankeyData = new() {
+        new() { Source = "Solar", Target = "Grid", Value = 45 },
+        new() { Source = "Wind", Target = "Grid", Value = 38 },
+        new() { Source = "Hydro", Target = "Grid", Value = 52 },
+        new() { Source = "Grid", Target = "Industrial", Value = 68 },
+        new() { Source = "Grid", Target = "Residential", Value = 42 },
+        new() { Source = "Grid", Target = "Commercial", Value = 25 }
+    };
+
+    private List<SankeyDataPoint> budgetData = new() {
+        new() { Source = "Total Budget", Target = "R&D", Value = 300 },
+        new() { Source = "Total Budget", Target = "Marketing", Value = 200 },
+        new() { Source = "Total Budget", Target = "Operations", Value = 400 },
+        new() { Source = "R&D", Target = "Product Dev", Value = 180 },
+        new() { Source = "R&D", Target = "Innovation", Value = 120 },
+        new() { Source = "Marketing", Target = "Digital", Value = 120 },
+        new() { Source = "Marketing", Target = "Events", Value = 80 }
+    };
+}

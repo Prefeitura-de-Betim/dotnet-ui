@@ -1,0 +1,79 @@
+@page "/charts/tsneplot"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>T-SNE Plot - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">T-SNE Plot</h1>
+        <p class="text-muted-foreground">t-Distributed Stochastic Neighbor Embedding para visualização de alta dimensionalidade.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>T-SNE 2D Projection</DCardTitle>
+                <DCardDescription>Redução dimensional para visualização de clusters</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[500px]">
+                    <ApexChart TItem="TSNEDataPoint" Title="T-SNE Embedding" Options="tsneOptions">
+                        <ApexPointSeries TItem="TSNEDataPoint" Items="cluster1Points" Name="Cluster 1" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.X)" YAggregate="@(e => e.Average(x => x.Y))" />
+                        <ApexPointSeries TItem="TSNEDataPoint" Items="cluster2Points" Name="Cluster 2" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.X)" YAggregate="@(e => e.Average(x => x.Y))" />
+                        <ApexPointSeries TItem="TSNEDataPoint" Items="cluster3Points" Name="Cluster 3" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.X)" YAggregate="@(e => e.Average(x => x.Y))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>T-SNE High-Dimensional Data</DCardTitle>
+                <DCardDescription>Visualização de dados com muitas dimensões</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[500px]">
+                    <ApexChart TItem="TSNEDataPoint" Title="T-SNE Visualization" Options="tsneOptions">
+                        <ApexPointSeries TItem="TSNEDataPoint" Items="highDimData" Name="Data Points" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.X)" YAggregate="@(e => e.Average(x => x.Y))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class TSNEDataPoint { public string X { get; set; } = string.Empty; public decimal Y { get; set; } }
+
+    private List<TSNEDataPoint> cluster1Points = new() {
+        new() { X = "-5", Y = 8m }, new() { X = "-4", Y = 7m }, new() { X = "-6", Y = 9m },
+        new() { X = "-5.5", Y = 8.5m }, new() { X = "-4.5", Y = 7.5m }
+    };
+
+    private List<TSNEDataPoint> cluster2Points = new() {
+        new() { X = "5", Y = -8m }, new() { X = "6", Y = -7m }, new() { X = "4", Y = -9m },
+        new() { X = "5.5", Y = -8.5m }, new() { X = "4.5", Y = -7.5m }
+    };
+
+    private List<TSNEDataPoint> cluster3Points = new() {
+        new() { X = "0", Y = 0m }, new() { X = "1", Y = 1m }, new() { X = "-1", Y = -1m },
+        new() { X = "0.5", Y = 0.5m }, new() { X = "-0.5", Y = -0.5m }
+    };
+
+    private List<TSNEDataPoint> highDimData = new() {
+        new() { X = "-8", Y = 5m }, new() { X = "-6", Y = 7m }, new() { X = "-2", Y = 3m },
+        new() { X = "0", Y = -2m }, new() { X = "3", Y = -5m }, new() { X = "6", Y = -8m },
+        new() { X = "8", Y = 4m }, new() { X = "5", Y = 6m }
+    };
+
+    private ApexChartOptions<TSNEDataPoint> tsneOptions = new()
+    {
+        Xaxis = new XAxis { Title = new AxisTitle { Text = "T-SNE Dimension 1" } },
+        Yaxis = new List<YAxis> { new YAxis { Title = new AxisTitle { Text = "T-SNE Dimension 2" } } }
+    };
+}

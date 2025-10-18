@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\DotnetUI\DotnetUI.csproj" />
+    <ProjectReference Include="..\QosmosUI.Icons.Lucide\QosmosUI.Icons.Lucide.csproj" />
   </ItemGroup>
 
   <ItemGroup>

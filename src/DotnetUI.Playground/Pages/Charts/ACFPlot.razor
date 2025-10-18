@@ -1,0 +1,71 @@
+@page "/charts/acfplot"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>ACF Plot - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Autocorrelation Plot (ACF)</h1>
+        <p class="text-muted-foreground">Função de autocorrelação para identificar padrões temporais.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>ACF - Sales Data</DCardTitle>
+                <DCardDescription>Autocorrelação de vendas ao longo do tempo</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="ACFDataPoint" Title="Autocorrelation Function" Options="acfOptions">
+                        <ApexPointSeries TItem="ACFDataPoint" Items="salesACFData" Name="ACF" SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Lag)" YAggregate="@(e => e.Average(x => x.Correlation))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>ACF - Temperature Series</DCardTitle>
+                <DCardDescription>Autocorrelação de temperatura diária</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="ACFDataPoint" Title="Temperature ACF" Options="acfOptions">
+                        <ApexPointSeries TItem="ACFDataPoint" Items="temperatureACFData" Name="ACF" SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Lag)" YAggregate="@(e => e.Average(x => x.Correlation))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class ACFDataPoint { public string Lag { get; set; } = string.Empty; public decimal Correlation { get; set; } }
+
+    private List<ACFDataPoint> salesACFData = new() {
+        new() { Lag = "0", Correlation = 1.0m }, new() { Lag = "1", Correlation = 0.85m },
+        new() { Lag = "2", Correlation = 0.68m }, new() { Lag = "3", Correlation = 0.52m },
+        new() { Lag = "4", Correlation = 0.38m }, new() { Lag = "5", Correlation = 0.25m },
+        new() { Lag = "6", Correlation = 0.15m }, new() { Lag = "7", Correlation = 0.08m },
+        new() { Lag = "8", Correlation = 0.03m }, new() { Lag = "9", Correlation = -0.02m },
+        new() { Lag = "10", Correlation = -0.05m }
+    };
+
+    private List<ACFDataPoint> temperatureACFData = new() {
+        new() { Lag = "0", Correlation = 1.0m }, new() { Lag = "1", Correlation = 0.92m },
+        new() { Lag = "2", Correlation = 0.78m }, new() { Lag = "3", Correlation = 0.62m },
+        new() { Lag = "4", Correlation = 0.45m }, new() { Lag = "5", Correlation = 0.30m },
+        new() { Lag = "6", Correlation = 0.18m }, new() { Lag = "7", Correlation = 0.10m },
+        new() { Lag = "8", Correlation = 0.05m }, new() { Lag = "9", Correlation = 0.02m },
+        new() { Lag = "10", Correlation = -0.01m }
+    };
+
+    private ApexChartOptions<ACFDataPoint> acfOptions = new()
+    {
+        Yaxis = new List<YAxis> { new YAxis { Min = -1, Max = 1, Title = new AxisTitle { Text = "Correlation" } } }
+    };
+}

@@ -1,0 +1,93 @@
+@page "/charts/column"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Column Chart - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Column Chart</h1>
+        <p class="text-muted-foreground">
+            Gráfico de colunas verticais para comparação de dados ao longo de categorias ou tempo.
+        </p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Basic Column Chart</DCardTitle>
+                <DCardDescription>Colunas verticais simples</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="ChartDataPoint" Title="Monthly Sales">
+                        <ApexPointSeries TItem="ChartDataPoint"
+                                         Items="basicData"
+                                         Name="Sales"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Label)"
+                                         YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Grouped Column Chart</DCardTitle>
+                <DCardDescription>Múltiplas colunas agrupadas</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="MultiSeriesData" Title="Quarterly Comparison">
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="groupedData"
+                                         Name="2022"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q1))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="groupedData"
+                                         Name="2023"
+                                         SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q2))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class ChartDataPoint
+    {
+        public string Label { get; set; } = string.Empty;
+        public decimal Value { get; set; }
+    }
+
+    public class MultiSeriesData
+    {
+        public string Category { get; set; } = string.Empty;
+        public decimal Q1 { get; set; }
+        public decimal Q2 { get; set; }
+        public decimal Q3 { get; set; }
+    }
+
+    private List<ChartDataPoint> basicData = new()
+    {
+        new() { Label = "Jan", Value = 44 },
+        new() { Label = "Feb", Value = 55 },
+        new() { Label = "Mar", Value = 41 },
+        new() { Label = "Apr", Value = 67 },
+        new() { Label = "May", Value = 52 }
+    };
+
+    private List<MultiSeriesData> groupedData = new()
+    {
+        new() { Category = "Q1", Q1 = 40, Q2 = 50 },
+        new() { Category = "Q2", Q1 = 45, Q2 = 55 },
+        new() { Category = "Q3", Q1 = 50, Q2 = 60 },
+        new() { Category = "Q4", Q1 = 55, Q2 = 65 }
+    };
+}

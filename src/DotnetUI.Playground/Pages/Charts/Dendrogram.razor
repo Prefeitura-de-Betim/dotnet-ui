@@ -1,0 +1,60 @@
+@page "/charts/dendrogram"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Cluster Dendrogram - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Cluster Dendrogram</h1>
+        <p class="text-muted-foreground">Dendrograma hierárquico para análise de clustering.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Hierarchical Clustering Dendrogram</DCardTitle>
+                <DCardDescription>Árvore de agrupamento hierárquico</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="DendrogramDataPoint" Title="Cluster Hierarchy">
+                        <ApexPointSeries TItem="DendrogramDataPoint" Items="dendrogramData" Name="Distance" SeriesType="SeriesType.Treemap"
+                                         XValue="@(e => e.Node)" YAggregate="@(e => e.Sum(x => x.Height))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Dendrogram Cut Heights</DCardTitle>
+                <DCardDescription>Alturas de corte para diferentes números de clusters</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[350px]">
+                    <ApexChart TItem="DendrogramDataPoint" Title="Linkage Distances">
+                        <ApexPointSeries TItem="DendrogramDataPoint" Items="linkageDistances" Name="Distance" SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Node)" YAggregate="@(e => e.Average(x => x.Height))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class DendrogramDataPoint { public string Node { get; set; } = string.Empty; public decimal Height { get; set; } }
+
+    private List<DendrogramDataPoint> dendrogramData = new() {
+        new() { Node = "Cluster 1", Height = 25m }, new() { Node = "Cluster 2", Height = 18m },
+        new() { Node = "Cluster 3", Height = 22m }, new() { Node = "Cluster 4", Height = 30m },
+        new() { Node = "Cluster 5", Height = 15m }
+    };
+
+    private List<DendrogramDataPoint> linkageDistances = new() {
+        new() { Node = "Merge 1", Height = 5m }, new() { Node = "Merge 2", Height = 8m },
+        new() { Node = "Merge 3", Height = 12m }, new() { Node = "Merge 4", Height = 18m },
+        new() { Node = "Merge 5", Height = 25m }, new() { Node = "Merge 6", Height = 35m }
+    };
+}

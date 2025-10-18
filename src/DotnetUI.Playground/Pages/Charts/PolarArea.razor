@@ -1,0 +1,38 @@
+@page "/charts/polararea"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Polar Area - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Polar Area Chart</h1>
+        <p class="text-muted-foreground">Gráfico polar de área para dados circulares.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Monthly Activity Polar</DCardTitle>
+                <DCardDescription>Atividade distribuída em formato polar</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="ChartDataPoint" Title="Activity Pattern">
+                        <ApexPointSeries TItem="ChartDataPoint" Items="polarData" Name="Activity" SeriesType="SeriesType.PolarArea"
+                                         XValue="@(e => e.Label)" YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class ChartDataPoint { public string Label { get; set; } = string.Empty; public decimal Value { get; set; } }
+    private List<ChartDataPoint> polarData = new() {
+        new() { Label = "Jan", Value = 42 }, new() { Label = "Feb", Value = 47 },
+        new() { Label = "Mar", Value = 52 }, new() { Label = "Apr", Value = 58 },
+        new() { Label = "May", Value = 65 }, new() { Label = "Jun", Value = 70 }
+    };
+}

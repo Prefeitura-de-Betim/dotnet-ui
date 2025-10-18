@@ -1,0 +1,47 @@
+@page "/charts/radar"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Radar Chart - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Radar Chart</h1>
+        <p class="text-muted-foreground">Gráfico de radar (ou aranha) para comparar múltiplas variáveis em formato circular.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Skills Assessment Radar</DCardTitle>
+                <DCardDescription>Avaliação de habilidades em múltiplas dimensões</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="ChartDataPoint" Title="Skills Profile">
+                        <ApexPointSeries TItem="ChartDataPoint" Items="skillsData" Name="Current" SeriesType="SeriesType.Radar"
+                                         XValue="@(e => e.Label)" YAggregate="@(e => e.Sum(x => x.Value))" />
+                        <ApexPointSeries TItem="ChartDataPoint" Items="targetData" Name="Target" SeriesType="SeriesType.Radar"
+                                         XValue="@(e => e.Label)" YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class ChartDataPoint { public string Label { get; set; } = string.Empty; public decimal Value { get; set; } }
+
+    private List<ChartDataPoint> skillsData = new() {
+        new() { Label = "Programming", Value = 80 }, new() { Label = "Design", Value = 65 },
+        new() { Label = "Communication", Value = 90 }, new() { Label = "Management", Value = 70 },
+        new() { Label = "Testing", Value = 75 }, new() { Label = "DevOps", Value = 60 }
+    };
+
+    private List<ChartDataPoint> targetData = new() {
+        new() { Label = "Programming", Value = 90 }, new() { Label = "Design", Value = 80 },
+        new() { Label = "Communication", Value = 95 }, new() { Label = "Management", Value = 85 },
+        new() { Label = "Testing", Value = 85 }, new() { Label = "DevOps", Value = 80 }
+    };
+}

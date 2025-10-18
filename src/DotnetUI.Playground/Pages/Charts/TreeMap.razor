@@ -1,0 +1,39 @@
+@page "/charts/treemap"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>TreeMap - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">TreeMap</h1>
+        <p class="text-muted-foreground">Mapa hierárquico com retângulos proporcionais aos valores.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Market Share TreeMap</DCardTitle>
+                <DCardDescription>Participação de mercado por categoria</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="ChartDataPoint" Title="Market Distribution">
+                        <ApexPointSeries TItem="ChartDataPoint" Items="treemapData" Name="Share" SeriesType="SeriesType.Treemap"
+                                         XValue="@(e => e.Label)" YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class ChartDataPoint { public string Label { get; set; } = string.Empty; public decimal Value { get; set; } }
+
+    private List<ChartDataPoint> treemapData = new() {
+        new() { Label = "Technology", Value = 45 }, new() { Label = "Healthcare", Value = 30 },
+        new() { Label = "Finance", Value = 25 }, new() { Label = "Retail", Value = 20 },
+        new() { Label = "Manufacturing", Value = 15 }
+    };
+}

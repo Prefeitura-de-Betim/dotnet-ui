@@ -1,0 +1,79 @@
+@page "/charts/candlevolume"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Candle Volume Chart - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Candle Volume Chart</h1>
+        <p class="text-muted-foreground">Candlestick combinado com volume de negociação.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Stock Price with Volume</DCardTitle>
+                <DCardDescription>OHLC candlestick + volume bar chart</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[600px]">
+                    <ApexChart TItem="CandleVolumeDataPoint" Title="Price & Volume Analysis">
+                        <ApexPointSeries TItem="CandleVolumeDataPoint" Items="candleData" Name="Price" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Date)" YAggregate="@(e => e.Average(x => x.Close))" />
+                        <ApexPointSeries TItem="CandleVolumeDataPoint" Items="volumeData" Name="Volume" SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Date)" YAggregate="@(e => e.Sum(x => x.Volume))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Crypto Trading Chart</DCardTitle>
+                <DCardDescription>Candles com volume colorido por tendência</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[600px]">
+                    <ApexChart TItem="CandleVolumeDataPoint" Title="Crypto Market Analysis">
+                        <ApexPointSeries TItem="CandleVolumeDataPoint" Items="cryptoCandleData" Name="BTC/USD" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Date)" YAggregate="@(e => e.Average(x => x.Close))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class CandleVolumeDataPoint {
+        public string Date { get; set; } = string.Empty;
+        public decimal Open { get; set; }
+        public decimal High { get; set; }
+        public decimal Low { get; set; }
+        public decimal Close { get; set; }
+        public decimal Volume { get; set; }
+    }
+
+    private List<CandleVolumeDataPoint> candleData = new() {
+        new() { Date = "Day1", Open = 100m, High = 110m, Low = 95m, Close = 105m, Volume = 1000 },
+        new() { Date = "Day2", Open = 105m, High = 115m, Low = 100m, Close = 112m, Volume = 1200 },
+        new() { Date = "Day3", Open = 112m, High = 118m, Low = 108m, Close = 110m, Volume = 900 },
+        new() { Date = "Day4", Open = 110m, High = 120m, Low = 109m, Close = 118m, Volume = 1500 },
+        new() { Date = "Day5", Open = 118m, High = 125m, Low = 115m, Close = 122m, Volume = 1300 }
+    };
+
+    private List<CandleVolumeDataPoint> volumeData = new() {
+        new() { Date = "Day1", Volume = 1000 }, new() { Date = "Day2", Volume = 1200 },
+        new() { Date = "Day3", Volume = 900 }, new() { Date = "Day4", Volume = 1500 },
+        new() { Date = "Day5", Volume = 1300 }
+    };
+
+    private List<CandleVolumeDataPoint> cryptoCandleData = new() {
+        new() { Date = "12/01", Open = 45000m, High = 47000m, Low = 44000m, Close = 46500m, Volume = 2500 },
+        new() { Date = "12/02", Open = 46500m, High = 48500m, Low = 45500m, Close = 48000m, Volume = 3200 },
+        new() { Date = "12/03", Open = 48000m, High = 49000m, Low = 46500m, Close = 47000m, Volume = 2800 },
+        new() { Date = "12/04", Open = 47000m, High = 50000m, Low = 46800m, Close = 49500m, Volume = 3500 },
+        new() { Date = "12/05", Open = 49500m, High = 51000m, Low = 48500m, Close = 50200m, Volume = 3000 }
+    };
+}

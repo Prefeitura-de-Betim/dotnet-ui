@@ -1,0 +1,67 @@
+@page "/charts/errorbarchart"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Error Bar Chart - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Error Bar Chart</h1>
+        <p class="text-muted-foreground">Gráfico com barras de erro para representar incerteza ou variabilidade.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Measurement Error Bars</DCardTitle>
+                <DCardDescription>Médias com barras de erro (desvio padrão)</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="ErrorBarDataPoint" Title="Measurements with Standard Error">
+                        <ApexPointSeries TItem="ErrorBarDataPoint" Items="measurementData" Name="Mean Value" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Category)" YAggregate="@(e => e.Average(x => x.Mean))" />
+                        <ApexPointSeries TItem="ErrorBarDataPoint" Items="measurementData" Name="Upper Bound" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Category)" YAggregate="@(e => e.Average(x => x.UpperBound))" />
+                        <ApexPointSeries TItem="ErrorBarDataPoint" Items="measurementData" Name="Lower Bound" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Category)" YAggregate="@(e => e.Average(x => x.LowerBound))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Experiment Results with Error</DCardTitle>
+                <DCardDescription>Resultados experimentais com intervalo de confiança</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="ErrorBarDataPoint" Title="Experimental Results">
+                        <ApexPointSeries TItem="ErrorBarDataPoint" Items="experimentData" Name="Result" SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Category)" YAggregate="@(e => e.Average(x => x.Mean))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class ErrorBarDataPoint { public string Category { get; set; } = string.Empty; public decimal Mean { get; set; } public decimal UpperBound { get; set; } public decimal LowerBound { get; set; } }
+
+    private List<ErrorBarDataPoint> measurementData = new() {
+        new() { Category = "Group A", Mean = 45, UpperBound = 52, LowerBound = 38 },
+        new() { Category = "Group B", Mean = 58, UpperBound = 66, LowerBound = 50 },
+        new() { Category = "Group C", Mean = 52, UpperBound = 59, LowerBound = 45 },
+        new() { Category = "Group D", Mean = 68, UpperBound = 76, LowerBound = 60 },
+        new() { Category = "Group E", Mean = 72, UpperBound = 80, LowerBound = 64 }
+    };
+
+    private List<ErrorBarDataPoint> experimentData = new() {
+        new() { Category = "Trial 1", Mean = 82, UpperBound = 88, LowerBound = 76 },
+        new() { Category = "Trial 2", Mean = 75, UpperBound = 82, LowerBound = 68 },
+        new() { Category = "Trial 3", Mean = 90, UpperBound = 97, LowerBound = 83 },
+        new() { Category = "Trial 4", Mean = 85, UpperBound = 92, LowerBound = 78 }
+    };
+}

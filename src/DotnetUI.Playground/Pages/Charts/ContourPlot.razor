@@ -1,0 +1,60 @@
+@page "/charts/contourplot"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Contour Plot - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Contour Plot</h1>
+        <p class="text-muted-foreground">Linhas de contorno para visualizar superfícies 3D em 2D.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Elevation Contour Map</DCardTitle>
+                <DCardDescription>Curvas de nível de elevação do terreno</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="ContourDataPoint" Title="Terrain Elevation">
+                        <ApexPointSeries TItem="ContourDataPoint" Items="elevationData" Name="Elevation (m)" SeriesType="SeriesType.Heatmap"
+                                         XValue="@(e => e.X)" YAggregate="@(e => e.Average(x => x.Z))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Temperature Gradient Contour</DCardTitle>
+                <DCardDescription>Distribuição de temperatura em superfície</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="ContourDataPoint" Title="Temperature Distribution">
+                        <ApexPointSeries TItem="ContourDataPoint" Items="temperatureData" Name="Temp (°C)" SeriesType="SeriesType.Heatmap"
+                                         XValue="@(e => e.X)" YAggregate="@(e => e.Average(x => x.Z))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class ContourDataPoint { public string X { get; set; } = string.Empty; public string Y { get; set; } = string.Empty; public decimal Z { get; set; } }
+
+    private List<ContourDataPoint> elevationData = new() {
+        new() { X = "0", Y = "0", Z = 100 }, new() { X = "1", Y = "0", Z = 120 }, new() { X = "2", Y = "0", Z = 150 },
+        new() { X = "0", Y = "1", Z = 115 }, new() { X = "1", Y = "1", Z = 140 }, new() { X = "2", Y = "1", Z = 165 },
+        new() { X = "0", Y = "2", Z = 130 }, new() { X = "1", Y = "2", Z = 160 }, new() { X = "2", Y = "2", Z = 180 }
+    };
+
+    private List<ContourDataPoint> temperatureData = new() {
+        new() { X = "0", Y = "0", Z = 22 }, new() { X = "1", Y = "0", Z = 25 }, new() { X = "2", Y = "0", Z = 28 },
+        new() { X = "0", Y = "1", Z = 24 }, new() { X = "1", Y = "1", Z = 27 }, new() { X = "2", Y = "1", Z = 30 },
+        new() { X = "0", Y = "2", Z = 26 }, new() { X = "1", Y = "2", Z = 29 }, new() { X = "2", Y = "2", Z = 32 }
+    };
+}

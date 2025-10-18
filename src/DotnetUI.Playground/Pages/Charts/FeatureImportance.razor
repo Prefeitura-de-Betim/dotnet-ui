@@ -1,0 +1,72 @@
+@page "/charts/featureimportance"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Feature Importance - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Feature Importance Plot</h1>
+        <p class="text-muted-foreground">Importância de features para modelos de Machine Learning.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Random Forest Feature Importance</DCardTitle>
+                <DCardDescription>Top 10 features mais importantes</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="FeatureImportanceDataPoint" Title="Feature Importance (Gini)" Options="featureOptions">
+                        <ApexPointSeries TItem="FeatureImportanceDataPoint" Items="rfImportanceData" Name="Importance" SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Feature)" YAggregate="@(e => e.Sum(x => x.Importance))" OrderByDescending="e => e.Y" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>XGBoost Feature Importance</DCardTitle>
+                <DCardDescription>Importância baseada em ganho de informação</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[450px]">
+                    <ApexChart TItem="FeatureImportanceDataPoint" Title="XGBoost Feature Gain" Options="featureOptions">
+                        <ApexPointSeries TItem="FeatureImportanceDataPoint" Items="xgbImportanceData" Name="Gain" SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Feature)" YAggregate="@(e => e.Sum(x => x.Importance))" OrderByDescending="e => e.Y" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class FeatureImportanceDataPoint { public string Feature { get; set; } = string.Empty; public decimal Importance { get; set; } }
+
+    private List<FeatureImportanceDataPoint> rfImportanceData = new() {
+        new() { Feature = "Age", Importance = 0.28m },
+        new() { Feature = "Income", Importance = 0.22m },
+        new() { Feature = "Education", Importance = 0.18m },
+        new() { Feature = "Experience", Importance = 0.15m },
+        new() { Feature = "Location", Importance = 0.08m },
+        new() { Feature = "Gender", Importance = 0.05m },
+        new() { Feature = "Marital Status", Importance = 0.04m }
+    };
+
+    private List<FeatureImportanceDataPoint> xgbImportanceData = new() {
+        new() { Feature = "Credit Score", Importance = 0.32m },
+        new() { Feature = "Debt Ratio", Importance = 0.25m },
+        new() { Feature = "Annual Income", Importance = 0.20m },
+        new() { Feature = "Employment Length", Importance = 0.12m },
+        new() { Feature = "Num Accounts", Importance = 0.06m },
+        new() { Feature = "Late Payments", Importance = 0.05m }
+    };
+
+    private ApexChartOptions<FeatureImportanceDataPoint> featureOptions = new()
+    {
+        PlotOptions = new PlotOptions { Bar = new PlotOptionsBar { Horizontal = true } }
+    };
+}

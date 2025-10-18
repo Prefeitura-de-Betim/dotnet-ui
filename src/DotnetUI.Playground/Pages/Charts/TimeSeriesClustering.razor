@@ -1,0 +1,98 @@
+@page "/charts/timeseriesclustering"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Time Series Clustering - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Time Series Clustering Plot</h1>
+        <p class="text-muted-foreground">Agrupamento de séries temporais similares.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Clustered Time Series</DCardTitle>
+                <DCardDescription>3 clusters de padrões temporais similares</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[500px]">
+                    <ApexChart TItem="TSClusterDataPoint" Title="Time Series Clusters">
+                        <ApexPointSeries TItem="TSClusterDataPoint" Items="cluster1Series1" Name="Cluster 1 - A" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Time)" YAggregate="@(e => e.Average(x => x.Value))" />
+                        <ApexPointSeries TItem="TSClusterDataPoint" Items="cluster1Series2" Name="Cluster 1 - B" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Time)" YAggregate="@(e => e.Average(x => x.Value))" />
+                        <ApexPointSeries TItem="TSClusterDataPoint" Items="cluster2Series1" Name="Cluster 2 - A" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Time)" YAggregate="@(e => e.Average(x => x.Value))" />
+                        <ApexPointSeries TItem="TSClusterDataPoint" Items="cluster2Series2" Name="Cluster 2 - B" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Time)" YAggregate="@(e => e.Average(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Cluster Centroids</DCardTitle>
+                <DCardDescription>Representantes de cada cluster</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="TSClusterDataPoint" Title="Cluster Centers" Options="centroidOptions">
+                        <ApexPointSeries TItem="TSClusterDataPoint" Items="centroid1" Name="Centroid 1" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Time)" YAggregate="@(e => e.Average(x => x.Value))" />
+                        <ApexPointSeries TItem="TSClusterDataPoint" Items="centroid2" Name="Centroid 2" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Time)" YAggregate="@(e => e.Average(x => x.Value))" />
+                        <ApexPointSeries TItem="TSClusterDataPoint" Items="centroid3" Name="Centroid 3" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.Time)" YAggregate="@(e => e.Average(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class TSClusterDataPoint { public string Time { get; set; } = string.Empty; public decimal Value { get; set; } }
+
+    private List<TSClusterDataPoint> cluster1Series1 = new() {
+        new() { Time = "T1", Value = 10m }, new() { Time = "T2", Value = 12m }, new() { Time = "T3", Value = 15m },
+        new() { Time = "T4", Value = 18m }, new() { Time = "T5", Value = 22m }
+    };
+
+    private List<TSClusterDataPoint> cluster1Series2 = new() {
+        new() { Time = "T1", Value = 11m }, new() { Time = "T2", Value = 13m }, new() { Time = "T3", Value = 16m },
+        new() { Time = "T4", Value = 19m }, new() { Time = "T5", Value = 23m }
+    };
+
+    private List<TSClusterDataPoint> cluster2Series1 = new() {
+        new() { Time = "T1", Value = 50m }, new() { Time = "T2", Value = 45m }, new() { Time = "T3", Value = 42m },
+        new() { Time = "T4", Value = 38m }, new() { Time = "T5", Value = 35m }
+    };
+
+    private List<TSClusterDataPoint> cluster2Series2 = new() {
+        new() { Time = "T1", Value = 52m }, new() { Time = "T2", Value = 47m }, new() { Time = "T3", Value = 44m },
+        new() { Time = "T4", Value = 40m }, new() { Time = "T5", Value = 37m }
+    };
+
+    private List<TSClusterDataPoint> centroid1 = new() {
+        new() { Time = "T1", Value = 10.5m }, new() { Time = "T2", Value = 12.5m }, new() { Time = "T3", Value = 15.5m },
+        new() { Time = "T4", Value = 18.5m }, new() { Time = "T5", Value = 22.5m }
+    };
+
+    private List<TSClusterDataPoint> centroid2 = new() {
+        new() { Time = "T1", Value = 51m }, new() { Time = "T2", Value = 46m }, new() { Time = "T3", Value = 43m },
+        new() { Time = "T4", Value = 39m }, new() { Time = "T5", Value = 36m }
+    };
+
+    private List<TSClusterDataPoint> centroid3 = new() {
+        new() { Time = "T1", Value = 30m }, new() { Time = "T2", Value = 30m }, new() { Time = "T3", Value = 30m },
+        new() { Time = "T4", Value = 30m }, new() { Time = "T5", Value = 30m }
+    };
+
+    private ApexChartOptions<TSClusterDataPoint> centroidOptions = new()
+    {
+        Stroke = new Stroke { Width = 3, Curve = Curve.Smooth }
+    };
+}

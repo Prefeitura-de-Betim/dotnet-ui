@@ -1,0 +1,70 @@
+@page "/charts/sunburst"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Sunburst Chart - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Sunburst Chart</h1>
+        <p class="text-muted-foreground">Gráfico hierárquico em forma de sol para visualizar estruturas de árvore.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Organizational Hierarchy Sunburst</DCardTitle>
+                <DCardDescription>Estrutura hierárquica da organização</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[500px]">
+                    <ApexChart TItem="HierarchyDataPoint" Title="Organization Structure">
+                        <ApexPointSeries TItem="HierarchyDataPoint" Items="orgData" Name="Employees" SeriesType="SeriesType.Treemap"
+                                         XValue="@(e => e.Category)" YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Disk Usage Sunburst</DCardTitle>
+                <DCardDescription>Distribuição de espaço em disco por categoria</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[500px]">
+                    <ApexChart TItem="HierarchyDataPoint" Title="Storage Distribution">
+                        <ApexPointSeries TItem="HierarchyDataPoint" Items="diskData" Name="Space (GB)" SeriesType="SeriesType.Treemap"
+                                         XValue="@(e => e.Category)" YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class HierarchyDataPoint { public string Category { get; set; } = string.Empty; public string SubCategory { get; set; } = string.Empty; public decimal Value { get; set; } }
+
+    private List<HierarchyDataPoint> orgData = new() {
+        new() { Category = "Executive", SubCategory = "CEO", Value = 1 },
+        new() { Category = "Engineering", SubCategory = "Frontend", Value = 25 },
+        new() { Category = "Engineering", SubCategory = "Backend", Value = 30 },
+        new() { Category = "Engineering", SubCategory = "DevOps", Value = 12 },
+        new() { Category = "Sales", SubCategory = "B2B", Value = 18 },
+        new() { Category = "Sales", SubCategory = "B2C", Value = 15 },
+        new() { Category = "Marketing", SubCategory = "Digital", Value = 10 },
+        new() { Category = "Marketing", SubCategory = "Content", Value = 8 }
+    };
+
+    private List<HierarchyDataPoint> diskData = new() {
+        new() { Category = "Documents", SubCategory = "PDF", Value = 120 },
+        new() { Category = "Documents", SubCategory = "Word", Value = 85 },
+        new() { Category = "Media", SubCategory = "Video", Value = 450 },
+        new() { Category = "Media", SubCategory = "Images", Value = 280 },
+        new() { Category = "Media", SubCategory = "Audio", Value = 150 },
+        new() { Category = "Software", SubCategory = "Applications", Value = 320 },
+        new() { Category = "Software", SubCategory = "Games", Value = 580 },
+        new() { Category = "Other", SubCategory = "Misc", Value = 95 }
+    };
+}

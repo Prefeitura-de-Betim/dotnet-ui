@@ -1,0 +1,69 @@
+@page "/charts/pacfplot"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>PACF Plot - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Partial Autocorrelation Plot (PACF)</h1>
+        <p class="text-muted-foreground">Função de autocorrelação parcial para análise de séries temporais.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>PACF - Revenue Data</DCardTitle>
+                <DCardDescription>Autocorrelação parcial de receita mensal</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="PACFDataPoint" Title="Partial Autocorrelation Function" Options="pacfOptions">
+                        <ApexPointSeries TItem="PACFDataPoint" Items="revenuePACFData" Name="PACF" SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Lag)" YAggregate="@(e => e.Average(x => x.PartialCorrelation))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>PACF - Stock Prices</DCardTitle>
+                <DCardDescription>Autocorrelação parcial de preços de ações</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="PACFDataPoint" Title="Stock Price PACF" Options="pacfOptions">
+                        <ApexPointSeries TItem="PACFDataPoint" Items="stockPACFData" Name="PACF" SeriesType="SeriesType.Bar"
+                                         XValue="@(e => e.Lag)" YAggregate="@(e => e.Average(x => x.PartialCorrelation))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class PACFDataPoint { public string Lag { get; set; } = string.Empty; public decimal PartialCorrelation { get; set; } }
+
+    private List<PACFDataPoint> revenuePACFData = new() {
+        new() { Lag = "1", PartialCorrelation = 0.82m }, new() { Lag = "2", PartialCorrelation = 0.35m },
+        new() { Lag = "3", PartialCorrelation = 0.15m }, new() { Lag = "4", PartialCorrelation = 0.08m },
+        new() { Lag = "5", PartialCorrelation = 0.03m }, new() { Lag = "6", PartialCorrelation = -0.02m },
+        new() { Lag = "7", PartialCorrelation = -0.05m }, new() { Lag = "8", PartialCorrelation = -0.03m },
+        new() { Lag = "9", PartialCorrelation = 0.01m }, new() { Lag = "10", PartialCorrelation = 0.04m }
+    };
+
+    private List<PACFDataPoint> stockPACFData = new() {
+        new() { Lag = "1", PartialCorrelation = 0.75m }, new() { Lag = "2", PartialCorrelation = 0.42m },
+        new() { Lag = "3", PartialCorrelation = 0.22m }, new() { Lag = "4", PartialCorrelation = 0.10m },
+        new() { Lag = "5", PartialCorrelation = 0.05m }, new() { Lag = "6", PartialCorrelation = 0.02m },
+        new() { Lag = "7", PartialCorrelation = -0.01m }, new() { Lag = "8", PartialCorrelation = -0.04m },
+        new() { Lag = "9", PartialCorrelation = -0.02m }, new() { Lag = "10", PartialCorrelation = 0.01m }
+    };
+
+    private ApexChartOptions<PACFDataPoint> pacfOptions = new()
+    {
+        Yaxis = new List<YAxis> { new YAxis { Min = -1, Max = 1, Title = new AxisTitle { Text = "Partial Correlation" } } }
+    };
+}

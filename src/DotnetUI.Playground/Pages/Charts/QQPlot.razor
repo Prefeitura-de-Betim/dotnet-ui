@@ -1,0 +1,87 @@
+@page "/charts/qqplot"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>QQ Plot - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">QQ Plot (Quantile-Quantile)</h1>
+        <p class="text-muted-foreground">Comparação de quantis para verificar normalidade de distribuição.</p>
+    </div>
+
+    <div class="grid gap-6">
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Normal QQ Plot</DCardTitle>
+                <DCardDescription>Verificação de distribuição normal dos dados</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="QQDataPoint" Title="Normal Q-Q Plot" Options="qqOptions">
+                        <ApexPointSeries TItem="QQDataPoint" Items="normalQQData" Name="Sample Quantiles" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.TheoreticalQuantile)" YAggregate="@(e => e.Average(x => x.SampleQuantile))" />
+                        <ApexPointSeries TItem="QQDataPoint" Items="referenceLine" Name="Reference Line" SeriesType="SeriesType.Line"
+                                         XValue="@(e => e.TheoreticalQuantile)" YAggregate="@(e => e.Average(x => x.SampleQuantile))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Residuals QQ Plot</DCardTitle>
+                <DCardDescription>Análise de normalidade dos resíduos</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer MinHeight="min-h-[400px]">
+                    <ApexChart TItem="QQDataPoint" Title="Residuals Q-Q" Options="qqOptions">
+                        <ApexPointSeries TItem="QQDataPoint" Items="residualsQQData" Name="Residual Quantiles" SeriesType="SeriesType.Scatter"
+                                         XValue="@(e => e.TheoreticalQuantile)" YAggregate="@(e => e.Average(x => x.SampleQuantile))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class QQDataPoint { public string TheoreticalQuantile { get; set; } = string.Empty; public decimal SampleQuantile { get; set; } }
+
+    private List<QQDataPoint> normalQQData = new() {
+        new() { TheoreticalQuantile = "-2.5", SampleQuantile = -2.3m },
+        new() { TheoreticalQuantile = "-2.0", SampleQuantile = -1.9m },
+        new() { TheoreticalQuantile = "-1.5", SampleQuantile = -1.5m },
+        new() { TheoreticalQuantile = "-1.0", SampleQuantile = -1.0m },
+        new() { TheoreticalQuantile = "-0.5", SampleQuantile = -0.5m },
+        new() { TheoreticalQuantile = "0", SampleQuantile = 0m },
+        new() { TheoreticalQuantile = "0.5", SampleQuantile = 0.5m },
+        new() { TheoreticalQuantile = "1.0", SampleQuantile = 1.0m },
+        new() { TheoreticalQuantile = "1.5", SampleQuantile = 1.5m },
+        new() { TheoreticalQuantile = "2.0", SampleQuantile = 2.1m },
+        new() { TheoreticalQuantile = "2.5", SampleQuantile = 2.4m }
+    };
+
+    private List<QQDataPoint> referenceLine = new() {
+        new() { TheoreticalQuantile = "-2.5", SampleQuantile = -2.5m },
+        new() { TheoreticalQuantile = "2.5", SampleQuantile = 2.5m }
+    };
+
+    private List<QQDataPoint> residualsQQData = new() {
+        new() { TheoreticalQuantile = "-2.0", SampleQuantile = -2.2m },
+        new() { TheoreticalQuantile = "-1.5", SampleQuantile = -1.6m },
+        new() { TheoreticalQuantile = "-1.0", SampleQuantile = -1.1m },
+        new() { TheoreticalQuantile = "-0.5", SampleQuantile = -0.4m },
+        new() { TheoreticalQuantile = "0", SampleQuantile = 0.1m },
+        new() { TheoreticalQuantile = "0.5", SampleQuantile = 0.6m },
+        new() { TheoreticalQuantile = "1.0", SampleQuantile = 0.9m },
+        new() { TheoreticalQuantile = "1.5", SampleQuantile = 1.4m },
+        new() { TheoreticalQuantile = "2.0", SampleQuantile = 1.9m }
+    };
+
+    private ApexChartOptions<QQDataPoint> qqOptions = new()
+    {
+        Xaxis = new XAxis { Title = new AxisTitle { Text = "Theoretical Quantiles" } },
+        Yaxis = new List<YAxis> { new YAxis { Title = new AxisTitle { Text = "Sample Quantiles" } } }
+    };
+}

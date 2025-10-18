@@ -1,0 +1,193 @@
+@page "/charts/area"
+@using ApexCharts
+@using DotnetUI.Components
+
+<PageTitle>Area Chart - DotnetUI</PageTitle>
+
+<div class="container mx-auto py-8 space-y-8">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Area Chart</h1>
+        <p class="text-muted-foreground">
+            Gráfico de área para enfatizar magnitude de mudanças ao longo do tempo.
+        </p>
+    </div>
+
+    <div class="grid gap-6">
+        <!-- Basic Area Chart -->
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Basic Area Chart</DCardTitle>
+                <DCardDescription>Área simples mostrando volume ao longo do tempo</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="ChartDataPoint" Title="Sales Volume">
+                        <ApexPointSeries TItem="ChartDataPoint"
+                                         Items="basicData"
+                                         Name="Sales"
+                                         SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Label)"
+                                         YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <!-- Multi-Series Area Chart -->
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Multi-Series Area Chart</DCardTitle>
+                <DCardDescription>Múltiplas áreas empilhadas ou sobrepostas</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="MultiSeriesData" Title="Revenue Streams">
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="multiData"
+                                         Name="Stream A"
+                                         SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q1))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="multiData"
+                                         Name="Stream B"
+                                         SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q2))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="multiData"
+                                         Name="Stream C"
+                                         SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q3))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <!-- Stacked Area Chart -->
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Stacked Area Chart</DCardTitle>
+                <DCardDescription>Áreas empilhadas mostrando totais cumulativos</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="MultiSeriesData" Title="Traffic Sources" Options="stackedOptions">
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="stackedData"
+                                         Name="Direct"
+                                         SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q1))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="stackedData"
+                                         Name="Referral"
+                                         SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q2))" />
+                        <ApexPointSeries TItem="MultiSeriesData"
+                                         Items="stackedData"
+                                         Name="Organic"
+                                         SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Category)"
+                                         YAggregate="@(e => e.Sum(x => x.Q3))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+
+        <!-- Gradient Area Chart -->
+        <DCard>
+            <DCardHeader>
+                <DCardTitle>Gradient Area Chart</DCardTitle>
+                <DCardDescription>Área com preenchimento gradiente</DCardDescription>
+            </DCardHeader>
+            <DCardContent>
+                <DChartContainer>
+                    <ApexChart TItem="ChartDataPoint" Title="Growth Trend" Options="gradientOptions">
+                        <ApexPointSeries TItem="ChartDataPoint"
+                                         Items="gradientData"
+                                         Name="Growth"
+                                         SeriesType="SeriesType.Area"
+                                         XValue="@(e => e.Label)"
+                                         YAggregate="@(e => e.Sum(x => x.Value))" />
+                    </ApexChart>
+                </DChartContainer>
+            </DCardContent>
+        </DCard>
+    </div>
+</div>
+
+@code {
+    public class ChartDataPoint
+    {
+        public string Label { get; set; } = string.Empty;
+        public decimal Value { get; set; }
+    }
+
+    public class MultiSeriesData
+    {
+        public string Category { get; set; } = string.Empty;
+        public decimal Q1 { get; set; }
+        public decimal Q2 { get; set; }
+        public decimal Q3 { get; set; }
+    }
+
+    private List<ChartDataPoint> basicData = new()
+    {
+        new() { Label = "Jan", Value = 30 },
+        new() { Label = "Feb", Value = 40 },
+        new() { Label = "Mar", Value = 35 },
+        new() { Label = "Apr", Value = 50 },
+        new() { Label = "May", Value = 49 },
+        new() { Label = "Jun", Value = 60 }
+    };
+
+    private List<MultiSeriesData> multiData = new()
+    {
+        new() { Category = "Jan", Q1 = 20, Q2 = 15, Q3 = 10 },
+        new() { Category = "Feb", Q1 = 25, Q2 = 20, Q3 = 15 },
+        new() { Category = "Mar", Q1 = 30, Q2 = 25, Q3 = 20 },
+        new() { Category = "Apr", Q1 = 35, Q2 = 30, Q3 = 25 }
+    };
+
+    private List<MultiSeriesData> stackedData = new()
+    {
+        new() { Category = "Q1", Q1 = 44, Q2 = 55, Q3 = 41 },
+        new() { Category = "Q2", Q1 = 53, Q2 = 32, Q3 = 47 },
+        new() { Category = "Q3", Q1 = 57, Q2 = 52, Q3 = 35 },
+        new() { Category = "Q4", Q1 = 63, Q2 = 60, Q3 = 49 }
+    };
+
+    private List<ChartDataPoint> gradientData = new()
+    {
+        new() { Label = "2019", Value = 45 },
+        new() { Label = "2020", Value = 52 },
+        new() { Label = "2021", Value = 68 },
+        new() { Label = "2022", Value = 85 },
+        new() { Label = "2023", Value = 92 }
+    };
+
+    private ApexChartOptions<MultiSeriesData> stackedOptions = new()
+    {
+        Chart = new Chart
+        {
+            Stacked = true
+        }
+    };
+
+    private ApexChartOptions<ChartDataPoint> gradientOptions = new()
+    {
+        Fill = new Fill
+        {
+            Type = FillType.Gradient,
+            Gradient = new FillGradient
+            {
+                ShadeIntensity = 1,
+                OpacityFrom = 0.7,
+                OpacityTo = 0.3
+            }
+        }
+    };
+}
