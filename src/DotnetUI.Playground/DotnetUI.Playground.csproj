@@ -8,12 +8,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\DotnetUI\DotnetUI.csproj" />
-    <ProjectReference Include="..\QosmosUI.Icons.Lucide\QosmosUI.Icons.Lucide.csproj" />
+    <ProjectReference Include="..\DotnetUI.Icons.Lucide\DotnetUI.Icons.Lucide.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="QosmosUI.Icons" Version="1.0.1" />
-  </ItemGroup>
 
   <Target Name="Npm" BeforeTargets="TailwindCss" Condition="!Exists('node_modules')">
     <Exec Command="npm install" />

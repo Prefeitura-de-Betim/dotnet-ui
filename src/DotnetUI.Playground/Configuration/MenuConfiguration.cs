@@ -19,13 +19,103 @@ public static class MenuConfiguration
                 }
             },
 
-            // Components
+            // Components - Atomic Design
             new()
             {
                 Id = "components",
                 TitleKey = "Menu.Components",
                 Categories = new List<MenuCategory>
                 {
+                    // Atoms - Basic building blocks
+                    new()
+                    {
+                        Id = "atoms",
+                        TitleKey = "Category.Atoms",
+                        Items = new List<MenuItem>
+                        {
+                            new() { TitleKey = "Component.AspectRatio", Url = "/aspect-ratio" },
+                            new() { TitleKey = "Component.Avatar", Url = "/avatar" },
+                            new() { TitleKey = "Component.Badge", Url = "/badge" },
+                            new() { TitleKey = "Component.Button", Url = "/button" },
+                            new() { TitleKey = "Component.Checkbox", Url = "/checkbox" },
+                            new() { TitleKey = "Component.Input", Url = "/input" },
+                            new() { TitleKey = "Component.Label", Url = "/label" },
+                            new() { TitleKey = "Component.Progress", Url = "/progress" },
+                            new() { TitleKey = "Component.ScrollArea", Url = "/scroll-area" },
+                            new() { TitleKey = "Component.Separator", Url = "/separator" },
+                            new() { TitleKey = "Component.Skeleton", Url = "/skeleton" },
+                            new() { TitleKey = "Component.Slider", Url = "/slider" },
+                            new() { TitleKey = "Component.Switch", Url = "/switch" },
+                            new() { TitleKey = "Component.Textarea", Url = "/textarea" },
+                            new() { TitleKey = "Component.Toggle", Url = "/toggle" },
+                            new() { TitleKey = "Component.Tooltip", Url = "/tooltip" }
+                        }
+                    },
+
+                    // Molecules - Simple components that combine atoms
+                    new()
+                    {
+                        Id = "molecules",
+                        TitleKey = "Category.Molecules",
+                        Items = new List<MenuItem>
+                        {
+                            new() { TitleKey = "Component.Alert", Url = "/alert" },
+                            new() { TitleKey = "Component.Breadcrumb", Url = "/breadcrumb" },
+                            new() { TitleKey = "Component.Calendar", Url = "/calendar" },
+                            new() { TitleKey = "Component.Card", Url = "/card" },
+                            new() { TitleKey = "Component.Collapsible", Url = "/collapsible" },
+                            new() { TitleKey = "Component.DatePicker", Url = "/date-picker" },
+                            new() { TitleKey = "Component.HoverCard", Url = "/hover-card" },
+                            new() { TitleKey = "Component.InputOTP", Url = "/input-otp" },
+                            new() { TitleKey = "Component.Pagination", Url = "/pagination" },
+                            new() { TitleKey = "Component.Popover", Url = "/popover" },
+                            new() { TitleKey = "Component.RadioGroup", Url = "/radio-group" },
+                            new() { TitleKey = "Component.Resizable", Url = "/resizable" },
+                            new() { TitleKey = "Component.Select", Url = "/select" },
+                            new() { TitleKey = "Component.Toast", Url = "/toast" }
+                        }
+                    },
+
+                    // Organisms - Complex components
+                    new()
+                    {
+                        Id = "organisms",
+                        TitleKey = "Category.Organisms",
+                        Items = new List<MenuItem>
+                        {
+                            new() { TitleKey = "Component.Accordion", Url = "/accordion" },
+                            new() { TitleKey = "Component.AlertDialog", Url = "/alert-dialog" },
+                            new() { TitleKey = "Component.Carousel", Url = "/carousel" },
+                            new() { TitleKey = "Component.Combobox", Url = "/combobox" },
+                            new() { TitleKey = "Component.Command", Url = "/command" },
+                            new() { TitleKey = "Component.ContextMenu", Url = "/context-menu" },
+                            new() { TitleKey = "Component.DataTable", Url = "/data-table" },
+                            new() { TitleKey = "Component.Dialog", Url = "/dialog" },
+                            new() { TitleKey = "Component.Drawer", Url = "/drawer" },
+                            new() { TitleKey = "Component.DropdownMenu", Url = "/dropdown-menu" },
+                            new() { TitleKey = "Component.Form", Url = "/form" },
+                            new() { TitleKey = "Component.Menubar", Url = "/menubar" },
+                            new() { TitleKey = "Component.NavigationMenu", Url = "/navigation-menu" },
+                            new() { TitleKey = "Component.Sheet", Url = "/sheet" },
+                            new() { TitleKey = "Component.Sonner", Url = "/sonner" },
+                            new() { TitleKey = "Component.Table", Url = "/table" },
+                            new() { TitleKey = "Component.Tabs", Url = "/tabs" }
+                        }
+                    },
+
+                    // Layout - Page structure components
+                    new()
+                    {
+                        Id = "layout",
+                        TitleKey = "Category.Layout",
+                        Items = new List<MenuItem>
+                        {
+                            new() { TitleKey = "Component.Footer", Url = "/footer" },
+                            new() { TitleKey = "Component.Header", Url = "/header" },
+                            new() { TitleKey = "Component.Sidebar", Url = "/sidebar" }
+                        }
+                    },
+
                     // Layout & Structure
                     new()
                     {

@@ -1,0 +1,8 @@
+@namespace DotnetUI.Components
+@inherits DFooterBase
+
+<footer @attributes="AdditionalAttributes" class="@ComputedClass">
+    <div class="container flex flex-col items-center justify-between gap-4 md:h-24 md:flex-row">
+        @ChildContent
+    </div>
+</footer>

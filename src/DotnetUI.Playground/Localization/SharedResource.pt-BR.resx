@@ -77,6 +77,21 @@
   </data>
 
   <!-- Categorias de Componentes -->
+  <data name="Category.Atoms" xml:space="preserve">
+    <value>Átomos</value>
+  </data>
+  <data name="Category.Molecules" xml:space="preserve">
+    <value>Moléculas</value>
+  </data>
+  <data name="Category.Organisms" xml:space="preserve">
+    <value>Organismos</value>
+  </data>
+  <data name="Category.Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Category.Charts" xml:space="preserve">
+    <value>Gráficos</value>
+  </data>
   <data name="Category.LayoutStructure" xml:space="preserve">
     <value>Layout e Estrutura</value>
   </data>
@@ -94,9 +109,6 @@
   </data>
   <data name="Category.Actions" xml:space="preserve">
     <value>Ações</value>
-  </data>
-  <data name="Category.Charts" xml:space="preserve">
-    <value>Gráficos</value>
   </data>
 
   <!-- Componentes -->
@@ -163,8 +175,14 @@
   <data name="Component.DropdownMenu" xml:space="preserve">
     <value>Menu Suspenso</value>
   </data>
+  <data name="Component.Footer" xml:space="preserve">
+    <value>Rodapé</value>
+  </data>
   <data name="Component.Form" xml:space="preserve">
     <value>Formulário</value>
+  </data>
+  <data name="Component.Header" xml:space="preserve">
+    <value>Cabeçalho</value>
   </data>
   <data name="Component.HoverCard" xml:space="preserve">
     <value>Cartão Flutuante</value>
@@ -210,6 +228,9 @@
   </data>
   <data name="Component.Sheet" xml:space="preserve">
     <value>Folha</value>
+  </data>
+  <data name="Component.Sidebar" xml:space="preserve">
+    <value>Barra Lateral</value>
   </data>
   <data name="Component.Skeleton" xml:space="preserve">
     <value>Esqueleto</value>

@@ -82,7 +82,7 @@
                             {
                                 <button @onclick="@(() => SelectLabel(label.Name))"
                                         class="@GetLabelButtonClass(label.Name)">
-                                    <LuTag class="mr-2 h-4 w-4" style="color: @label.Color" />
+                                    <LuTag class="mr-2 h-4 w-4" style="@($"color:{label.Color}")" />
                                     <span class="flex-1 text-left">@label.Name</span>
                                     @if (label.Count > 0)
                                     {
@@ -180,7 +180,7 @@
                                                                 @if (label != null)
                                                                 {
                                                                     <DBadge Variant="DBadgeVariant.Outline" Class="text-xs">
-                                                                        <span class="w-2 h-2 rounded-full mr-1" style="background-color: @label.Color"></span>
+                                                                        <span class="w-2 h-2 rounded-full mr-1" style="@($"background-color:{label.Color}")"></span>
                                                                         @label.Name
                                                                     </DBadge>
                                                                 }

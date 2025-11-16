@@ -2,7 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src\DotnetUI.Playground\DotnetUI.Playground.csproj" Type="Classic C#" />
     <Project Path="src\DotnetUI\DotnetUI.csproj" Type="Classic C#" />
-    <Project Path="src\QosmosUI.Icons\QosmosUI.Icons.csproj" Type="Classic C#" />
-    <Project Path="src\QosmosUI.Icons.Lucide\QosmosUI.Icons.Lucide.csproj" Type="Classic C#" />
+    <Project Path="src\DotnetUI.Icons\DotnetUI.Icons.csproj" Type="Classic C#" />
+    <Project Path="src\DotnetUI.Icons.Lucide\DotnetUI.Icons.Lucide.csproj" Type="Classic C#" />
   </Folder>
 </Solution>
