@@ -1,46 +1,15 @@
-<p align="center">
-  <img src="DotnetUI.svg" alt="DotnetUI" width="160" />
-  <h1 align="center">DotnetUI</h1>
-</p>
+# dotnet-ui
 
-<p align="center">
-  <a href="https://github.com/dotnet-ui/dotnet-ui/actions">
-    <img src="https://img.shields.io/github/actions/workflow/status/dotnet-ui/dotnet-ui/dotnet.yml?branch=main&logo=github&style=flat-square" alt="Build Status">
-  </a>
-  <!--
-  <a href="https://www.nuget.org/packages/DotnetUI/">
-    <img src="https://img.shields.io/nuget/v/DotnetUI?color=512bd4&label=nuget&logo=nuget&style=flat-square" alt="NuGet">
-  </a>
-  <a href="https://www.nuget.org/packages/DotnetUI/">
-    <img src="https://img.shields.io/nuget/dt/DotnetUI?color=512bd4&logo=nuget&style=flat-square" alt="Downloads">
-  </a>
-  -->
-  <a href="https://github.com/dotnet-ui/dotnet-ui/blob/main/LICENSE.md">
-    <img src="https://img.shields.io/github/license/dotnet-ui/dotnet-ui?style=flat-square" alt="License">
-  </a>
-  <!--
-  <a href="https://discord.gg/dotnetui">
-    <img src="https://img.shields.io/discord/{ID_SERVER}?color=%237289da&logo=discord&logoColor=white&style=flat-square" alt="Discord">
-  </a>
-  -->
-</p>
+Este repositorio foi descontinuado.
 
----
+O codigo anterior continha uma biblioteca generica de componentes Blazor e playground. Ela nao faz parte da base ativa dos portais atuais da Prefeitura de Betim.
 
-<p align="center">
-  A comprehensive Blazor UI component library built with Tailwind CSS, recreating shadcn/ui components in C# for .NET developers.
-</p>
+## Substituicao
 
----
+Novas interfaces devem usar os componentes e padroes dos monorepos ativos.
 
-## Documentation
+## Historico
 
-Visit ~~[WIP]()~~  to view the documentation.
+O historico Git foi preservado para consulta e auditoria.
 
-## Contributing
-
-Please read the [contributing guide](CONTRIBUTING.md).
-
-## License
-
-Licensed under the [MIT license](LICENSE).
+Nao abra novas funcionalidades neste repositorio.

@@ -1,9 +1,0 @@
-@namespace DotnetUI.Components
-@inherits DCollapsibleContentBase
-
-@if (Collapsible?.Open == true)
-{
-    <div @attributes="AdditionalAttributes" class="@ComputedClass">
-        @ChildContent
-    </div>
-}

@@ -1,8 +1,0 @@
-@namespace DotnetUI.Components
-@inherits DAccordionItemBase
-
-<div @attributes="AdditionalAttributes" class="@ComputedClass" data-state="@(IsOpen ? "open" : "closed")">
-    <CascadingValue Value="this">
-        @ChildContent
-    </CascadingValue>
-</div>

@@ -1,9 +1,0 @@
-@namespace DotnetUI.Components
-@inherits DMenubarContentBase
-
-@if (MenubarMenu?.Open == true)
-{
-    <div @attributes="AdditionalAttributes" class="@ComputedClass">
-        @ChildContent
-    </div>
-}

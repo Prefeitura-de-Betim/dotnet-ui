@@ -1,9 +1,0 @@
-@namespace DotnetUI.Components
-@inherits DHoverCardContentBase
-
-@if (HoverCard?.Open == true)
-{
-    <div @attributes="AdditionalAttributes" class="@ComputedClass">
-        @ChildContent
-    </div>
-}
